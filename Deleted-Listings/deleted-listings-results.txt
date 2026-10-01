@@ -1,0 +1,8 @@
+Number of listings that were deleted from:
+Dec 2025 → March 2026: 9622
+
+Total listings in Dec 2025: 36261
+Total listings in March 2026: 30555
+
+Matching IDs: 26639
+December listings missing from March: 9622

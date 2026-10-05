@@ -9,8 +9,15 @@ Total columns: 19
 Number of Unique IDs in December 2025: 36261
 Number of Unique IDs in March 2026: 30555
 
-Number of listings missing:
-December 2025 listings absent from March 2026: 9622
-March 2026 listings absent from December 2025: 3916
+Number of listings missing from:
+Dec 2025 → March 2026: 9622
+March listings absent from December: 3916
 
 Matching IDs: 26639
+
+December 2025:
+Collection start: 2025-12-04
+Collection end: 2025-12-11
+
+March 2026:
+No last_scraped column. Check the original download link.

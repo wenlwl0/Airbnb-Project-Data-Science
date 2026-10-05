@@ -25,12 +25,27 @@ print("Number of Unique IDs in March 2026:", df2["id"].nunique())
 eliminated_listings = ids1 - ids2
 
 # Counts the number of those IDs
-print("\nNumber of listings missing:")
-print("December 2025 listings absent from March 2026:", len(eliminated_listings))
+print("\nNumber of listings missing from:")
+print("Dec 2025 → March 2026:", len(eliminated_listings))
 
 # Finds IDs present in March but absent in December
 march_only_listings = ids2 - ids1
-print("March 2026 listings absent from December 2025:", len(march_only_listings))
+print("March listings absent from December:", len(march_only_listings))
 
 # Checks how many IDs appear in both datasets
 print("\nMatching IDs:", len(ids1 & ids2))
+
+# Finds the earliest and latest collection dates in each dataset
+for name, df in [("December 2025", df1), ("March 2026", df2)]:
+    print(f"\n{name}:")
+
+    if "last_scraped" in df.columns:
+        dates = pd.to_datetime(df["last_scraped"], errors="coerce").dropna()
+
+        if not dates.empty:
+            print("Collection start:", dates.min().date())
+            print("Collection end:", dates.max().date())
+        else:
+            print("No valid collection dates found.")
+    else:
+        print("No last_scraped column. Check the original download link.")

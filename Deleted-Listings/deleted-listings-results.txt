@@ -1,8 +1,16 @@
-Number of listings that were deleted from:
-Dec 2025 → March 2026: 9622
+December 2025:
+Total rows: 36261
+Total columns: 85
 
-Total listings in Dec 2025: 36261
-Total listings in March 2026: 30555
+March 2026:
+Total rows: 30555
+Total columns: 19
+
+Number of Unique IDs in December 2025: 36261
+Number of Unique IDs in March 2026: 30555
+
+Number of listings missing:
+December 2025 listings absent from March 2026: 9622
+March 2026 listings absent from December 2025: 3916
 
 Matching IDs: 26639
-December listings missing from March: 9622

@@ -3,21 +3,22 @@ Total rows: 36261
 Total columns: 85
 
 March 2026:
-Total rows: 30555
-Total columns: 19
+Total rows: 35979
+Total columns: 90
 
 Number of Unique IDs in December 2025: 36261
-Number of Unique IDs in March 2026: 30555
+Number of Unique IDs in March 2026: 35979
 
 Number of listings missing from:
-Dec 2025 → March 2026: 9622
-March listings absent from December: 3916
+Dec 2025 → March 2026: 2449
+March listings absent from December: 2167
 
-Matching IDs: 26639
+Matching IDs: 33812
 
 December 2025:
 Collection start: 2025-12-04
 Collection end: 2025-12-11
 
 March 2026:
-No last_scraped column. Check the original download link.
+Collection start: 2026-03-16
+Collection end: 2026-03-17

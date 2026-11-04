@@ -1286,6 +1286,7 @@ def main() -> None:
         OUTPUT_DIR,
     )
     importance_path = OUTPUT_DIR / "listing_churn_top20_importance.png"
+    all_importance_path = OUTPUT_DIR / "listing_churn_all_importance.png"
     report_path = OUTPUT_DIR / "listing_churn_top20_relationships.pdf"
     relationship_dir = OUTPUT_DIR / "listing_churn_density"
     relationship_dir.mkdir(exist_ok=True)
@@ -1320,6 +1321,23 @@ def main() -> None:
     axis.grid(axis="x", alpha=0.25)
     figure.tight_layout()
     figure.savefig(importance_path, dpi=180, bbox_inches="tight")
+    plt.close(figure)
+
+    ranked_all = importance.sort_values()
+    figure, axis = plt.subplots(
+        figsize=(11, max(9, len(importance) * 0.32)),
+    )
+    axis.barh(ranked_all.index, ranked_all.to_numpy(), color="#4C78A8")
+    axis.xaxis.set_major_formatter(PercentFormatter(xmax=1))
+    axis.set_xlabel("Share of total random-forest impurity importance")
+    axis.set_title(
+        "All Listing Churn Features\n"
+        "December 2025 baseline → September 2026 follow-up"
+    )
+    axis.tick_params(axis="y", labelsize=8)
+    axis.grid(axis="x", alpha=0.25)
+    figure.tight_layout()
+    figure.savefig(all_importance_path, dpi=180, bbox_inches="tight")
     plt.close(figure)
 
     for rank, (feature, feature_importance) in enumerate(
@@ -1410,6 +1428,7 @@ def main() -> None:
         "descriptive_statistics": descriptive_statistics,
         "one_hot_encoding": one_hot_summary,
         "importance_image": "/outputs/listing_churn_top20_importance.png",
+        "all_importance_image": "/outputs/listing_churn_all_importance.png",
         "relationship_charts": relationship_charts,
         "amenity_minimum_listing_count": MIN_AMENITY_LISTINGS,
         "amenity_unique_label_count": unique_amenity_count,
@@ -1427,6 +1446,7 @@ def main() -> None:
     print("Top 20 features:")
     print(top_features.to_string(float_format=lambda value: f"{value:.4%}"))
     print(f"Saved importance chart: {importance_path}")
+    print(f"Saved all-feature importance chart: {all_importance_path}")
     print(f"Saved relationship charts: {report_path}")
     print(f"Saved dashboard data: {dashboard_data_path}")
     print(

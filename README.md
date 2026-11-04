@@ -2,9 +2,9 @@
 
 Install the Python dependencies with `python3 -m pip install -r requirements.txt`,
 then run `python3 listing_churn_analysis.py` to train the churn model and
-generate the feature-importance chart, feature-distribution report, geography
-charts, amenity charts, dashboard data, and listing-pattern frequency CSV in
-`outputs/`.
+generate the top-20 and all-feature importance charts, feature-distribution
+report, geography charts, amenity charts, dashboard data, and listing-pattern
+frequency CSV in `outputs/`.
 
 The churn model compares the December 2025 and September 2026 snapshots.
 Feature and amenity relationships are shown as overlaid density curves: red

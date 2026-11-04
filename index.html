@@ -632,6 +632,26 @@
             alt="Horizontal bar chart ranking the 20 most important features for listing churn."
           />
         </article>
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <h3 class="panel-title">All listing features</h3>
+              <p class="panel-subtitle">
+                Every predictor column included in the churn model, ranked by importance.
+              </p>
+            </div>
+            <a class="text-link" id="allImportanceLink" href="/outputs/listing_churn_all_importance.png" target="_blank" rel="noreferrer">
+              Open chart ↗
+            </a>
+          </div>
+          <img
+            class="importance-image"
+            id="allImportanceImage"
+            src="/outputs/listing_churn_all_importance.png"
+            alt="Horizontal bar chart ranking every predictor feature used by the listing churn model."
+            loading="lazy"
+          />
+        </article>
       </section>
 
       <section aria-labelledby="relationships-heading">
@@ -875,6 +895,10 @@
             data.holdout_auc.toFixed(3);
           document.querySelector("#importanceImage").src = data.importance_image;
           document.querySelector("#importanceLink").href = data.importance_image;
+          document.querySelector("#allImportanceImage").src =
+            data.all_importance_image;
+          document.querySelector("#allImportanceLink").href =
+            data.all_importance_image;
 
           const cards = data.relationship_charts.map((chart) => {
             const card = document.createElement("article");

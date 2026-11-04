@@ -1069,6 +1069,7 @@
     ]
   },
   "importance_image": "/outputs/listing_churn_top20_importance.png",
+  "all_importance_image": "/outputs/listing_churn_all_importance.png",
   "relationship_charts": [
     {
       "rank": 1,

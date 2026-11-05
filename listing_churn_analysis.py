@@ -22,11 +22,12 @@ from matplotlib.ticker import PercentFormatter
 from scipy.stats import gaussian_kde
 from sklearn.compose import ColumnTransformer
 from sklearn.ensemble import RandomForestClassifier
+from sklearn.linear_model import LogisticRegression
 from sklearn.impute import SimpleImputer
 from sklearn.metrics import roc_auc_score
 from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import OneHotEncoder
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 
 ROOT = Path(__file__).resolve().parent
@@ -225,6 +226,50 @@ def prepare_features(data: pd.DataFrame) -> pd.DataFrame:
     return features.dropna(axis="columns", how="all")
 
 
+def build_churn_model(
+    numeric_columns: list[str],
+    categorical_columns: list[str],
+) -> Pipeline:
+    numeric_pipeline = Pipeline(
+        steps=[
+            ("imputer", SimpleImputer(strategy="median", add_indicator=True)),
+        ],
+    )
+    categorical_pipeline = Pipeline(
+        steps=[
+            ("imputer", SimpleImputer(strategy="constant", fill_value="Missing")),
+            (
+                "onehot",
+                OneHotEncoder(
+                    handle_unknown="infrequent_if_exist",
+                    min_frequency=25,
+                ),
+            ),
+        ],
+    )
+    preprocessor = ColumnTransformer(
+        transformers=[
+            ("numeric", numeric_pipeline, numeric_columns),
+            ("categorical", categorical_pipeline, categorical_columns),
+        ],
+    )
+    return Pipeline(
+        steps=[
+            ("preprocessor", preprocessor),
+            (
+                "classifier",
+                RandomForestClassifier(
+                    n_estimators=300,
+                    min_samples_leaf=10,
+                    class_weight="balanced_subsample",
+                    random_state=RANDOM_STATE,
+                    n_jobs=-1,
+                ),
+            ),
+        ],
+    )
+
+
 def _aggregate_feature_importance(
     transformed_names: np.ndarray,
     importances: np.ndarray,
@@ -317,6 +362,7 @@ def build_descriptive_statistics(
             quartiles = values.quantile([0.25, 0.5, 0.75])
             group_summaries[label] = {
                 "count": int(values.size),
+                "mean": float(values.mean()),
                 "q1": float(quartiles.loc[0.25]),
                 "median": float(quartiles.loc[0.5]),
                 "q3": float(quartiles.loc[0.75]),
@@ -334,6 +380,10 @@ def build_descriptive_statistics(
                 "importance": float(top_features.loc[feature]),
                 "retained": group_summaries["retained"],
                 "disappeared": group_summaries["disappeared"],
+                "mean_difference": (
+                    group_summaries["disappeared"]["mean"]
+                    - group_summaries["retained"]["mean"]
+                ),
                 "median_difference": (
                     group_summaries["disappeared"]["median"]
                     - group_summaries["retained"]["median"]
@@ -1064,23 +1114,89 @@ def build_geography_analysis(
 def build_listing_presence_history(output_dir: Path) -> dict[str, object]:
     snapshot_ids: list[set[str]] = []
     snapshot_counts: list[dict[str, object]] = []
+    snapshot_missingness: list[dict[str, object]] = []
     for month, path in SNAPSHOT_FILES:
         if not path.is_file():
             raise FileNotFoundError(f"Required listing snapshot not found: {path}")
-        listing_id_column = pd.read_csv(
+        column_names = pd.read_csv(path, nrows=0).columns.tolist()
+        missing_counts = pd.Series(0, index=column_names, dtype="int64")
+        ids: set[str] = set()
+        row_count = 0
+        for chunk in pd.read_csv(
             path,
-            usecols=["id"],
+            chunksize=5000,
             dtype={"id": "string"},
-        )["id"]
-        if listing_id_column.isna().any():
-            raise ValueError(f"Snapshot {path.name} contains missing listing IDs.")
-        if listing_id_column.duplicated().any():
-            raise ValueError(f"Snapshot {path.name} contains duplicate listing IDs.")
-        ids = set(listing_id_column)
+        ):
+            listing_id_column = chunk["id"]
+            if listing_id_column.isna().any():
+                raise ValueError(
+                    f"Snapshot {path.name} contains missing listing IDs.",
+                )
+            duplicate_ids = set(listing_id_column) & ids
+            if listing_id_column.duplicated().any() or duplicate_ids:
+                raise ValueError(
+                    f"Snapshot {path.name} contains duplicate listing IDs.",
+                )
+            ids.update(listing_id_column)
+            missing_counts = missing_counts.add(
+                chunk.isna().sum(),
+                fill_value=0,
+            ).astype("int64")
+            row_count += len(chunk)
+
+        if not row_count:
+            raise ValueError(f"Snapshot {path.name} contains no rows.")
         snapshot_ids.append(ids)
-        snapshot_counts.append(
-            {"month": month, "listing_count": len(ids)},
+        snapshot_counts.append({
+            "month": month,
+            "listing_count": len(ids),
+            "row_count": row_count,
+            "column_count": len(column_names),
+        })
+        snapshot_missingness.append(
+            {
+                "month": month,
+                "row_count": row_count,
+                "columns": [
+                    {
+                        "column": column,
+                        "missing_count": int(missing_counts[column]),
+                        "missing_rate": (
+                            float(missing_counts[column] / row_count)
+                        ),
+                    }
+                    for column in column_names
+                ],
+            },
         )
+
+    disappearance_intervals = [
+        {
+            "from_month": SNAPSHOT_FILES[index][0],
+            "to_month": SNAPSHOT_FILES[index + 1][0],
+            "from_count": len(snapshot_ids[index]),
+            "disappeared_count": len(
+                snapshot_ids[index] - snapshot_ids[index + 1],
+            ),
+            "disappeared_rate": (
+                len(snapshot_ids[index] - snapshot_ids[index + 1])
+                / len(snapshot_ids[index])
+            ),
+        }
+        for index in range(len(snapshot_ids) - 1)
+    ]
+    disappearance_intervals.append(
+        {
+            "from_month": SNAPSHOT_FILES[0][0],
+            "to_month": SNAPSHOT_FILES[-1][0],
+            "from_count": len(snapshot_ids[0]),
+            "disappeared_count": len(snapshot_ids[0] - snapshot_ids[-1]),
+            "disappeared_rate": (
+                len(snapshot_ids[0] - snapshot_ids[-1])
+                / len(snapshot_ids[0])
+            ),
+        },
+    )
 
     all_listing_ids = set.union(*snapshot_ids)
     if not all_listing_ids:
@@ -1153,6 +1269,8 @@ def build_listing_presence_history(output_dir: Path) -> dict[str, object]:
     return {
         "months": [month for month, _ in SNAPSHOT_FILES],
         "snapshots": snapshot_counts,
+        "column_missingness": snapshot_missingness,
+        "disappearance_intervals": disappearance_intervals,
         "unique_listing_count": len(all_listing_ids),
         "disappeared_then_reappeared_count": reappeared_count,
         "disappeared_then_reappeared_share": (
@@ -1178,6 +1296,312 @@ def build_listing_presence_history(output_dir: Path) -> dict[str, object]:
     }
 
 
+def build_supplemental_eda(
+    baseline: pd.DataFrame,
+    target: pd.Series,
+) -> dict[str, object]:
+    snapshot_ids: list[set[str]] = []
+    for _, path in SNAPSHOT_FILES:
+        ids = pd.read_csv(
+            path,
+            usecols=["id"],
+            dtype={"id": "string"},
+        )["id"]
+        if ids.isna().any() or ids.duplicated().any():
+            raise ValueError(f"Snapshot {path.name} has invalid listing IDs.")
+        snapshot_ids.append(set(ids))
+
+    lifecycle_transitions: list[dict[str, object]] = []
+    previously_observed: set[str] = set()
+    for index in range(len(snapshot_ids) - 1):
+        before = snapshot_ids[index]
+        after = snapshot_ids[index + 1]
+        appeared = after - before
+        returned = appeared & previously_observed
+        lifecycle_transitions.append(
+            {
+                "from_month": SNAPSHOT_FILES[index][0],
+                "to_month": SNAPSHOT_FILES[index + 1][0],
+                "present_in_both": len(before & after),
+                "disappeared_from_snapshot": len(before - after),
+                "first_observed": len(appeared - returned),
+                "returned_after_gap": len(returned),
+            },
+        )
+        previously_observed.update(before)
+
+    host_data = baseline[["id", "host_id"]].copy()
+    host_data["disappeared"] = target.to_numpy(dtype=np.int8)
+    if host_data["host_id"].isna().any():
+        host_data["host_id"] = host_data["host_id"].fillna("Missing host ID")
+    host_summary = host_data.groupby("host_id", sort=False).agg(
+        listing_count=("id", "size"),
+        disappeared_count=("disappeared", "sum"),
+    )
+    host_summary["outcome"] = np.select(
+        [
+            host_summary["disappeared_count"].eq(0),
+            host_summary["disappeared_count"].eq(
+                host_summary["listing_count"],
+            ),
+        ],
+        ["All observed in Sep", "None observed in Sep"],
+        default="Some absent in Sep",
+    )
+    portfolio_summary: list[dict[str, object]] = []
+    for portfolio, group in host_summary.groupby(
+        "listing_count",
+        sort=True,
+    ):
+        portfolio_listings = int(group["listing_count"].sum())
+        disappeared_listings = int(group["disappeared_count"].sum())
+        portfolio_summary.append(
+            {
+                "listings_per_host": int(portfolio),
+                "host_count": int(len(group)),
+                "listing_count": portfolio_listings,
+                "disappeared_listing_count": disappeared_listings,
+                "listing_disappearance_rate": (
+                    disappeared_listings / portfolio_listings
+                ),
+                "hosts_with_any_disappeared": int(
+                    group["disappeared_count"].gt(0).sum(),
+                ),
+                "host_disappearance_rate": float(
+                    group["disappeared_count"].gt(0).mean(),
+                ),
+            },
+        )
+    host_outcomes = [
+        {
+            "outcome": str(outcome),
+            "host_count": int(count),
+            "share_of_hosts": float(count / len(host_summary)),
+        }
+        for outcome in (
+            "All observed in Sep",
+            "Some absent in Sep",
+            "None observed in Sep",
+        )
+        for count in [int(host_summary["outcome"].eq(outcome).sum())]
+    ]
+
+    availability_data = baseline[["has_availability"]].copy()
+    availability_data["disappeared"] = target.to_numpy(dtype=np.int8)
+    availability_data["status"] = (
+        availability_data["has_availability"]
+        .map({"t": "Reported available", "f": "Reported unavailable"})
+        .fillna("Missing")
+    )
+    availability_summary = (
+        availability_data.groupby("status", sort=False)
+        .agg(
+            listing_count=("disappeared", "size"),
+            disappeared_count=("disappeared", "sum"),
+            disappearance_rate=("disappeared", "mean"),
+        )
+        .reset_index()
+    )
+    availability_missingness = [
+        {
+            "outcome": outcome,
+            "listing_count": int((target == outcome_value).sum()),
+            "missing_has_availability": int(
+                (
+                    availability_data["status"].eq("Missing")
+                    & target.eq(outcome_value).to_numpy()
+                ).sum(),
+            ),
+            "missing_share": float(
+                (
+                    availability_data["status"].eq("Missing")
+                    & target.eq(outcome_value).to_numpy()
+                ).sum()
+                / (target == outcome_value).sum()
+            ),
+        }
+        for outcome, outcome_value in (("Retained in Sep", 0), ("Absent in Sep", 1))
+    ]
+
+    march_path = SNAPSHOT_FILES[1][1]
+    march = pd.read_csv(
+        march_path,
+        usecols=[
+            "id",
+            "price",
+            "room_type",
+            "neighbourhood_group_cleansed",
+        ],
+        dtype={"id": "string"},
+    )
+    march["price"] = pd.to_numeric(
+        march["price"]
+        .astype("string")
+        .str.replace(r"[$,]", "", regex=True),
+        errors="coerce",
+    )
+    march = march.dropna(subset=["price"]).copy()
+    if march.empty:
+        raise ValueError("No March listing prices are available for adjusted EDA.")
+    march["disappeared"] = (~march["id"].isin(snapshot_ids[-1])).astype(
+        np.int8,
+    )
+    march["log_price"] = np.log1p(march["price"])
+    march["room_type"] = march["room_type"].fillna("Unknown").astype(str)
+    march["borough"] = march["neighbourhood_group_cleansed"].fillna(
+        "Unknown",
+    ).astype(str)
+    price_band_labels = [
+        "Q1 · lowest",
+        "Q2",
+        "Q3",
+        "Q4 · highest",
+    ]
+    march["price_band"] = pd.qcut(
+        march["price"],
+        q=4,
+        labels=price_band_labels,
+        duplicates="drop",
+    )
+    price_bands = [
+        {
+            "price_band": str(label),
+            "minimum_price": float(group["price"].min()),
+            "median_price": float(group["price"].median()),
+            "maximum_price": float(group["price"].max()),
+            "listing_count": int(len(group)),
+        }
+        for label, group in march.groupby("price_band", observed=True)
+    ]
+
+    model_features = ["log_price", "room_type", "borough"]
+    preprocessor = ColumnTransformer(
+        transformers=[
+            ("price", StandardScaler(), ["log_price"]),
+            (
+                "categories",
+                OneHotEncoder(handle_unknown="ignore"),
+                ["room_type", "borough"],
+            ),
+        ],
+    )
+    adjusted_model = Pipeline(
+        steps=[
+            ("preprocessor", preprocessor),
+            (
+                "classifier",
+                LogisticRegression(max_iter=1000, solver="liblinear"),
+            ),
+        ],
+    )
+    adjusted_model.fit(march[model_features], march["disappeared"])
+
+    minimum_adjusted_cell_count = 50
+    observed_cells = march.groupby(
+        ["price_band", "borough", "room_type"],
+        observed=True,
+        sort=False,
+    ).agg(
+        listing_count=("disappeared", "size"),
+        disappeared_count=("disappeared", "sum"),
+        observed_disappearance_rate=("disappeared", "mean"),
+    )
+    adjusted_cells: list[dict[str, object]] = []
+    price_medians = {
+        row["price_band"]: row["median_price"] for row in price_bands
+    }
+    for (price_band, borough, room_type), cell in observed_cells.iterrows():
+        if int(cell["listing_count"]) < minimum_adjusted_cell_count:
+            continue
+        prediction = adjusted_model.predict_proba(
+            pd.DataFrame(
+                {
+                    "log_price": [
+                        float(np.log1p(price_medians[str(price_band)])),
+                    ],
+                    "room_type": [str(room_type)],
+                    "borough": [str(borough)],
+                },
+            ),
+        )[0, 1]
+        adjusted_cells.append(
+            {
+                "price_band": str(price_band),
+                "borough": str(borough),
+                "room_type": str(room_type),
+                "listing_count": int(cell["listing_count"]),
+                "disappeared_count": int(cell["disappeared_count"]),
+                "observed_disappearance_rate": float(
+                    cell["observed_disappearance_rate"],
+                ),
+                "adjusted_disappearance_rate": float(prediction),
+            },
+        )
+    adjusted_cells.sort(
+        key=lambda row: (
+            price_band_labels.index(str(row["price_band"])),
+            str(row["borough"]),
+            str(row["room_type"]),
+        ),
+    )
+
+    return {
+        "interpretation_note": (
+            "Snapshot absence measures whether a listing ID was observed in "
+            "a later dataset. It does not show whether the listing was "
+            "booked, available for particular dates, or removed permanently."
+        ),
+        "lifecycle": {
+            "transitions": lifecycle_transitions,
+            "definition_note": (
+                "First observed and returned counts describe IDs appearing "
+                "in the current snapshot after being absent from the previous "
+                "one; they do not prove a new listing or reactivation."
+            ),
+        },
+        "host_portfolio": {
+            "portfolio_size_definition": (
+                "Exact number of listing IDs per host in Dec 2025; no "
+                "portfolio-size ranges are combined."
+            ),
+            "exact_portfolio_sizes": portfolio_summary,
+            "host_outcomes": host_outcomes,
+            "host_count": int(len(host_summary)),
+        },
+        "adjusted_risk_matrix": {
+            "baseline_month": "Mar 2026",
+            "followup_month": "Sep 2026",
+            "model_sample_count": int(len(march)),
+            "minimum_cell_count": minimum_adjusted_cell_count,
+            "adjustment_note": (
+                "Logistic-regression estimates jointly account for log "
+                "March price, room type, and borough. Each cell estimate is "
+                "at the median March price for its price quartile. These are "
+                "descriptive associations, not causal effects."
+            ),
+            "price_bands": price_bands,
+            "cells": adjusted_cells,
+        },
+        "availability_audit": {
+            "baseline_month": "Dec 2025",
+            "followup_month": "Sep 2026",
+            "field": "has_availability",
+            "status_counts": [
+                {
+                    "status": str(row["status"]),
+                    "listing_count": int(row["listing_count"]),
+                    "disappeared_count": int(row["disappeared_count"]),
+                    "disappearance_rate": float(
+                        row["disappearance_rate"],
+                    ),
+                }
+                for _, row in availability_summary.iterrows()
+            ],
+            "missing_by_outcome": availability_missingness,
+        },
+    }
+
+
 def main() -> None:
     baseline = pd.read_csv(BASELINE_PATH, dtype={"id": "string"})
     followup_ids = set(
@@ -1200,44 +1624,7 @@ def main() -> None:
     if not numeric_columns and not categorical_columns:
         raise ValueError("No usable predictor columns remain after preparation.")
 
-    numeric_pipeline = Pipeline(
-        steps=[
-            ("imputer", SimpleImputer(strategy="median", add_indicator=True)),
-        ],
-    )
-    categorical_pipeline = Pipeline(
-        steps=[
-            ("imputer", SimpleImputer(strategy="constant", fill_value="Missing")),
-            (
-                "onehot",
-                OneHotEncoder(
-                    handle_unknown="infrequent_if_exist",
-                    min_frequency=25,
-                ),
-            ),
-        ],
-    )
-    preprocessor = ColumnTransformer(
-        transformers=[
-            ("numeric", numeric_pipeline, numeric_columns),
-            ("categorical", categorical_pipeline, categorical_columns),
-        ],
-    )
-    model = Pipeline(
-        steps=[
-            ("preprocessor", preprocessor),
-            (
-                "classifier",
-                RandomForestClassifier(
-                    n_estimators=300,
-                    min_samples_leaf=10,
-                    class_weight="balanced_subsample",
-                    random_state=RANDOM_STATE,
-                    n_jobs=-1,
-                ),
-            ),
-        ],
-    )
+    model = build_churn_model(numeric_columns, categorical_columns)
 
     x_train, x_test, y_train, y_test = train_test_split(
         features,
@@ -1249,6 +1636,31 @@ def main() -> None:
     model.fit(x_train, y_train)
     predictions = model.predict_proba(x_test)[:, 1]
     auc = roc_auc_score(y_test, predictions)
+    availability_feature_present = "has_availability" in features.columns
+    if not availability_feature_present:
+        raise ValueError(
+            "The prepared baseline features do not contain has_availability.",
+        )
+    numeric_without_availability = [
+        column for column in numeric_columns if column != "has_availability"
+    ]
+    categorical_without_availability = [
+        column for column in categorical_columns if column != "has_availability"
+    ]
+    model_without_availability = build_churn_model(
+        numeric_without_availability,
+        categorical_without_availability,
+    )
+    model_without_availability.fit(
+        x_train.drop(columns=["has_availability"]),
+        y_train,
+    )
+    predictions_without_availability = model_without_availability.predict_proba(
+        x_test.drop(columns=["has_availability"]),
+    )[:, 1]
+    auc_without_availability = float(
+        roc_auc_score(y_test, predictions_without_availability),
+    )
 
     fitted_preprocessor = model.named_steps["preprocessor"]
     transformed_names = fitted_preprocessor.get_feature_names_out()
@@ -1280,6 +1692,53 @@ def main() -> None:
 
     OUTPUT_DIR.mkdir(exist_ok=True)
     listing_history = build_listing_presence_history(OUTPUT_DIR)
+    supplemental_eda = build_supplemental_eda(baseline, target)
+    availability_missingness = {
+        item["outcome"]: item
+        for item in supplemental_eda["availability_audit"]["missing_by_outcome"]
+    }
+    retained_missing = availability_missingness["Retained in Sep"]
+    absent_missing = availability_missingness["Absent in Sep"]
+    supplemental_eda["availability_leakage"] = {
+        "feature": "has_availability",
+        "feature_snapshot": "Dec 2025",
+        "target_snapshot": "Sep 2026",
+        "target_definition": (
+            "Listing ID absent from the September snapshot, not booked "
+            "nights or confirmed listing removal."
+        ),
+        "direct_temporal_leakage_assessment": (
+            "The feature is read from the December baseline, before the "
+            "September presence outcome is measured, so this code does not "
+            "show direct use of a future target value. Data provenance must "
+            "still be confirmed to rule out future-derived availability "
+            "metadata."
+        ),
+        "proxy_or_collection_leakage_assessment": (
+            "Potentially high: missing availability metadata is strongly "
+            "associated with whether an ID is observed in September and may "
+            "encode scrape coverage or collection behavior."
+        ),
+        "holdout_auc_with_feature": float(auc),
+        "holdout_auc_without_feature": auc_without_availability,
+        "holdout_auc_difference": (
+            float(auc - auc_without_availability)
+            if auc_without_availability is not None
+            else None
+        ),
+        "missing_rate_retained": float(retained_missing["missing_share"]),
+        "missing_rate_absent": float(absent_missing["missing_share"]),
+        "train_test_split": (
+            "Same stratified random 75/25 split and Random Forest settings "
+            "for both AUC values."
+        ),
+        "recommendation": (
+            "Treat the current result as a proxy-risk warning, not proven "
+            "target leakage. Validate field timing and scrape missingness; "
+            "report performance with and without this feature and test on "
+            "a later time-based holdout before using predictions."
+        ),
+    }
     geography_analysis = build_geography_analysis(
         baseline,
         target,
@@ -1425,6 +1884,7 @@ def main() -> None:
         "holdout_auc": float(auc),
         "geography": geography_analysis,
         "listing_history": listing_history,
+        "supplemental_eda": supplemental_eda,
         "descriptive_statistics": descriptive_statistics,
         "one_hot_encoding": one_hot_summary,
         "importance_image": "/outputs/listing_churn_top20_importance.png",

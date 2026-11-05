@@ -138,7 +138,7 @@
 
       .metrics {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(4, 1fr);
         gap: 16px;
         margin-top: -1px;
       }
@@ -378,6 +378,18 @@
         font-size: 22px;
       }
 
+      .host-persistence-chart {
+        overflow-x: auto;
+        padding: 8px 18px 0;
+      }
+
+      .host-persistence-chart svg {
+        display: block;
+        width: 100%;
+        min-width: 620px;
+        height: auto;
+      }
+
       .pattern-table {
         width: 100%;
         border-collapse: collapse;
@@ -450,12 +462,6 @@
         padding-top: 0;
       }
 
-      .stats-intro {
-        margin: 0 18px 18px;
-        color: var(--muted);
-        font-size: 13px;
-      }
-
       .stats-table {
         width: 100%;
         border-collapse: collapse;
@@ -497,6 +503,10 @@
         background: #f1f5f8;
         color: #35506b;
         font-size: 11px;
+      }
+
+      .price-density-section {
+        margin-top: 18px;
       }
 
       footer {
@@ -569,17 +579,11 @@
         <div class="topbar">
           <div class="brand">
             <span class="brand-mark" aria-hidden="true">⌂</span>
-            <span>LISTING INTELLIGENCE</span>
           </div>
-          <span class="local-tag">Local analysis</span>
         </div>
         <div class="hero-content">
           <p class="eyebrow">Airbnb · Churn analysis</p>
-          <h1>What separates listings that stay from listings that disappear?</h1>
-          <p class="hero-copy">
-            Compare the feature distributions of disappeared listings in red
-            with retained listings in green using overlaid density curves.
-          </p>
+          <h1>Group A8</h1>
           <div class="period">
             December 2025 <span aria-hidden="true">→</span> September 2026
           </div>
@@ -588,21 +592,97 @@
     </header>
 
     <main class="shell">
-      <section class="metrics" aria-label="Model summary">
+      <section class="metrics" aria-label="Listing counts by snapshot">
         <article class="metric">
-          <span class="metric-label">December baseline listings</span>
-          <strong class="metric-value" id="baselineCount">36,261</strong>
-          <span class="metric-note">Unique listings in the starting snapshot</span>
+          <span class="metric-label">December 2025 listings</span>
+          <strong class="metric-value" id="snapshotCount0">36,261</strong>
+          <span class="metric-note">Unique listings in snapshot</span>
         </article>
-        <article class="metric churn">
-          <span class="metric-label">Absent by September</span>
-          <strong class="metric-value" id="churnCount">10,870 (30.0%)</strong>
-          <span class="metric-note">Churn label used for this analysis</span>
+        <article class="metric">
+          <span class="metric-label">March 2026 listings</span>
+          <strong class="metric-value" id="snapshotCount1">35,979</strong>
+          <span class="metric-note">Unique listings in snapshot</span>
         </article>
-        <article class="metric retained">
-          <span class="metric-label">Retained through September</span>
-          <strong class="metric-value" id="retainedCount">25,391 (70.0%)</strong>
-          <span class="metric-note">Listings present in both snapshots</span>
+        <article class="metric">
+          <span class="metric-label">June 2026 listings</span>
+          <strong class="metric-value" id="snapshotCount2">30,259</strong>
+          <span class="metric-note">Unique listings in snapshot</span>
+        </article>
+        <article class="metric">
+          <span class="metric-label">September 2026 listings</span>
+          <strong class="metric-value" id="snapshotCount3">29,918</strong>
+          <span class="metric-note">Unique listings in snapshot</span>
+        </article>
+      </section>
+
+      <section aria-labelledby="dataset-size-heading">
+        <div class="section-heading">
+          <div>
+            <h2 id="dataset-size-heading">Dataset dimensions</h2>
+            <p>Rows and columns in each monthly listing dataset.</p>
+          </div>
+        </div>
+        <article class="panel">
+          <div class="stats-block">
+            <div class="stats-table-wrap">
+              <table class="stats-table">
+                <thead><tr><th>Dataset snapshot</th><th>Rows</th><th>Columns</th></tr></thead>
+                <tbody id="datasetSizesBody">
+                  <tr><td colspan="3" class="loading-message">Loading dataset dimensions…</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section aria-labelledby="interval-churn-heading">
+        <div class="section-heading">
+          <div>
+            <h2 id="interval-churn-heading">Listings disappeared between snapshots</h2>
+            <p>Disappearance is the number of IDs present in the first snapshot but absent from the next, divided by the first snapshot count.</p>
+          </div>
+        </div>
+        <article class="panel">
+          <div class="stats-block">
+            <div class="stats-table-wrap">
+              <table class="stats-table">
+                <thead><tr><th>Interval</th><th>Listings disappeared</th><th>Share of starting snapshot</th></tr></thead>
+                <tbody id="disappearanceIntervalsBody">
+                  <tr><td colspan="3" class="loading-message">Loading disappearance rates…</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section aria-labelledby="missingness-heading">
+        <div class="section-heading">
+          <div>
+            <h2 id="missingness-heading">Column missingness by dataset</h2>
+            <p>Each cell shows missing-value count and percent of rows for that snapshot.</p>
+          </div>
+        </div>
+        <article class="panel">
+          <div class="stats-block">
+            <div class="stats-table-wrap">
+              <table class="stats-table">
+                <thead>
+                  <tr>
+                    <th>Column</th>
+                    <th>Dec 2025 missing</th>
+                    <th>Mar 2026 missing</th>
+                    <th>Jun 2026 missing</th>
+                    <th>Sep 2026 missing</th>
+                  </tr>
+                </thead>
+                <tbody id="columnMissingnessBody">
+                  <tr><td colspan="5" class="loading-message">Loading column missingness…</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
         </article>
       </section>
 
@@ -613,25 +693,6 @@
             <p>Random forest importance aggregated to the original feature level.</p>
           </div>
         </div>
-        <article class="panel">
-          <div class="panel-head">
-            <div>
-              <h3 class="panel-title">Top 20 predictors</h3>
-              <p class="panel-subtitle">
-                Holdout ROC AUC: <span id="modelAuc">0.897</span> · Higher values indicate greater model importance.
-              </p>
-            </div>
-            <a class="text-link" id="importanceLink" href="/outputs/listing_churn_top20_importance.png" target="_blank" rel="noreferrer">
-              Open chart ↗
-            </a>
-          </div>
-          <img
-            class="importance-image"
-            id="importanceImage"
-            src="/outputs/listing_churn_top20_importance.png"
-            alt="Horizontal bar chart ranking the 20 most important features for listing churn."
-          />
-        </article>
         <article class="panel">
           <div class="panel-head">
             <div>
@@ -690,6 +751,27 @@
         </article>
       </section>
 
+      <section class="price-density-section" aria-labelledby="price-density-heading">
+        <div class="section-heading">
+          <div>
+            <h2 id="price-density-heading">Price and churn density (Mar → Sep 2026)</h2>
+            <p>Comparing March listing prices against September survival status across the same inventory.</p>
+          </div>
+        </div>
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <h3 class="panel-title">Price density by listing outcome</h3>
+            </div>
+          </div>
+          <img
+            class="importance-image"
+            src="/outputs/price_churn_density_mar_sep.svg"
+            alt="Density chart showing listing price in March 2026 for retained versus disappeared listings by September 2026."
+          />
+        </article>
+      </section>
+
       <section aria-labelledby="geography-heading">
         <div class="section-heading">
           <div>
@@ -721,9 +803,6 @@
         <div class="section-heading">
           <div>
             <h2 id="amenities-heading">Amenities most associated with churn</h2>
-            <p>
-              Overlaid density curves compare binary amenity indicators for retained and disappeared listings.
-            </p>
           </div>
         </div>
         <article class="panel">
@@ -745,13 +824,6 @@
           <div id="amenityChart" class="amenity-chart" aria-live="polite">
             <p class="loading-message">Loading amenity density curves…</p>
           </div>
-          <p class="binary-data-note">
-            The CSV contains a listing ID, the churn label, and one binary
-            <code>amenity__…</code> column per amenity present on at least 100
-            listings. A value of 1 means that listing reports the amenity; 0
-            means it does not. The 20 amenity density plots are ordered by churn
-            rate among listings reporting that amenity.
-          </p>
         </article>
       </section>
 
@@ -771,9 +843,6 @@
             <a class="text-link" id="historyDownload" href="/outputs/listing_presence_patterns.csv" download>
               Download pattern frequencies ↧
             </a>
-          </div>
-          <div id="historySummary" class="history-summary" aria-live="polite">
-            <p class="loading-message">Loading pattern frequencies…</p>
           </div>
           <div class="pattern-summary">
             <div class="pattern-table-wrap">
@@ -802,9 +871,6 @@
               <p class="panel-subtitle">Top numeric model features, ranked by aggregated random-forest importance.</p>
             </div>
           </div>
-          <p class="stats-intro">
-            Medians and interquartile ranges (IQR) are robust to highly skewed listing metrics. The median difference is disappeared minus retained.
-          </p>
           <div class="stats-block">
             <div class="stats-table-wrap">
               <table class="stats-table">
@@ -812,13 +878,16 @@
                   <tr>
                     <th>Feature</th>
                     <th>Model importance</th>
+                    <th>Retained mean</th>
+                    <th>Disappeared mean</th>
+                    <th>Mean difference</th>
                     <th>Retained median [IQR]</th>
                     <th>Disappeared median [IQR]</th>
                     <th>Median difference</th>
                   </tr>
                 </thead>
                 <tbody id="numericStatsBody">
-                  <tr><td colspan="5" class="loading-message">Loading descriptive statistics…</td></tr>
+                  <tr><td colspan="8" class="loading-message">Loading descriptive statistics…</td></tr>
                 </tbody>
               </table>
             </div>
@@ -830,7 +899,6 @@
         <div class="section-heading">
           <div>
             <h2 id="one-hot-heading">One-hot encoding</h2>
-            <p>How categorical listing fields become model-ready indicators.</p>
           </div>
         </div>
         <article class="panel">
@@ -840,41 +908,63 @@
               <p class="panel-subtitle">Sorted by each field’s aggregated model importance.</p>
             </div>
           </div>
-          <p class="one-hot-intro">
-            One-hot encoding creates a separate 0/1 indicator for each category, avoiding an artificial numeric order (for example, room type or borough). A value of 1 means the listing matches that category. Categories appearing fewer than 25 times during training are grouped as infrequent.
-          </p>
           <div class="stats-block">
             <div class="stats-table-wrap">
               <table class="stats-table">
                 <thead>
                   <tr>
                     <th>Original field</th>
-                    <th>Categories</th>
-                    <th>Generated indicators</th>
                     <th>Example indicator columns</th>
                   </tr>
                 </thead>
                 <tbody id="oneHotStatsBody">
-                  <tr><td colspan="4" class="loading-message">Loading one-hot encoding details…</td></tr>
+                  <tr><td colspan="2" class="loading-message">Loading one-hot encoding details…</td></tr>
                 </tbody>
               </table>
             </div>
           </div>
         </article>
       </section>
+
+      <section aria-labelledby="host-persistence-heading">
+        <div class="section-heading">
+          <div>
+            <h2 id="host-persistence-heading">Host portfolio persistence</h2>
+            <p>For each exact December portfolio size, the chart shows the percentage of listing IDs not observed in September. Absence from a snapshot does not confirm a listing was removed.</p>
+          </div>
+        </div>
+        <article class="panel">
+          <div class="stats-block">
+            <div id="hostPersistenceChart" class="host-persistence-chart" role="img" aria-label="Listing-ID disappearance percentage by exact December host portfolio size">
+              <p class="loading-message">Loading host portfolio chart…</p>
+            </div>
+            <p class="stats-intro">Each point is an exact portfolio size, not a size range. The horizontal axis is logarithmic; points represent sizes with at least 10 hosts in blue and fewer than 10 hosts in coral.</p>
+            <div class="stats-table-wrap">
+              <table class="stats-table">
+                <thead>
+                  <tr><th>Exact Dec listings per host</th><th>Hosts</th><th>Dec listing IDs</th><th>IDs absent in Sep</th><th>Listing-ID disappearance</th></tr>
+                </thead>
+                <tbody id="hostPortfolioEdaBody"><tr><td colspan="5" class="loading-message">Loading host portfolio details…</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+      </section>
+
     </main>
 
-    <footer>
-      <div class="shell">
-        Churn feature dashboard · December 2025 baseline / September 2026 follow-up
-      </div>
-    </footer>
     <script>
       const chartGrid = document.querySelector("#relationshipCharts");
       const geographyCharts = document.querySelector("#geographyCharts");
       const amenityChart = document.querySelector("#amenityChart");
       const formatCount = (value) => Number(value).toLocaleString("en-US");
-
+      const formatPercent = (value) => `${(Number(value) * 100).toFixed(1)}%`;
+      const formatCurrency = (value) =>
+        new Intl.NumberFormat("en-US", {
+          style: "currency",
+          currency: "USD",
+          maximumFractionDigits: 0,
+        }).format(Number(value));
       fetch("/outputs/listing_churn_dashboard.json")
         .then((response) => {
           if (!response.ok) {
@@ -883,18 +973,6 @@
           return response.json();
         })
         .then((data) => {
-          const churnRate = (data.churned_count / data.baseline_count) * 100;
-          const retainedRate = (data.retained_count / data.baseline_count) * 100;
-          document.querySelector("#baselineCount").textContent =
-            formatCount(data.baseline_count);
-          document.querySelector("#churnCount").textContent =
-            `${formatCount(data.churned_count)} (${churnRate.toFixed(1)}%)`;
-          document.querySelector("#retainedCount").textContent =
-            `${formatCount(data.retained_count)} (${retainedRate.toFixed(1)}%)`;
-          document.querySelector("#modelAuc").textContent =
-            data.holdout_auc.toFixed(3);
-          document.querySelector("#importanceImage").src = data.importance_image;
-          document.querySelector("#importanceLink").href = data.importance_image;
           document.querySelector("#allImportanceImage").src =
             data.all_importance_image;
           document.querySelector("#allImportanceLink").href =
@@ -1017,10 +1095,22 @@
           chartGrid.textContent = `Could not load the chart data: ${error.message}`;
         });
 
-      const historySummary = document.querySelector("#historySummary");
       const historyPatternBody = document.querySelector("#historyPatternBody");
+      const columnMissingnessBody = document.querySelector(
+        "#columnMissingnessBody",
+      );
       const numericStatsBody = document.querySelector("#numericStatsBody");
       const oneHotStatsBody = document.querySelector("#oneHotStatsBody");
+      const datasetSizesBody = document.querySelector("#datasetSizesBody");
+      const disappearanceIntervalsBody = document.querySelector(
+        "#disappearanceIntervalsBody",
+      );
+      const hostPortfolioEdaBody = document.querySelector(
+        "#hostPortfolioEdaBody",
+      );
+      const hostPersistenceChart = document.querySelector(
+        "#hostPersistenceChart",
+      );
 
       fetch("/outputs/listing_churn_dashboard.json")
         .then((response) => {
@@ -1031,31 +1121,175 @@
         })
         .then((dashboard) => {
           const history = dashboard.listing_history;
-          const stats = [
-            ["Unique presence patterns", formatCount(history.presence_patterns.length)],
-            [
-              "Reappeared after a gap",
-              `${formatCount(history.disappeared_then_reappeared_count)} (${(history.disappeared_then_reappeared_share * 100).toFixed(1)}%)`,
-            ],
-            [
-              "Returned in later snapshot",
-              history.reappeared_by_disappearance_interval
-                .map((item) => `${item.interval}: ${formatCount(item.returned_in_later_snapshot_count)}`)
-                .join(" · "),
-            ],
-          ];
-          historySummary.replaceChildren(
-            ...stats.map(([label, value]) => {
-              const card = document.createElement("div");
-              card.className = "history-stat";
-              const title = document.createElement("span");
-              title.textContent = label;
-              const number = document.createElement("strong");
-              number.textContent = value;
-              card.append(title, number);
-              return card;
+          datasetSizesBody.replaceChildren(
+            ...history.snapshots.map((snapshot, index) => {
+              const row = document.createElement("tr");
+              const values = [
+                snapshot.month,
+                formatCount(snapshot.row_count),
+                formatCount(snapshot.column_count),
+              ];
+              values.forEach((value) => {
+                const cell = document.createElement("td");
+                cell.textContent = value;
+                row.append(cell);
+              });
+              const count = document.querySelector(`#snapshotCount${index}`);
+              if (count) {
+                count.textContent = formatCount(snapshot.listing_count);
+              }
+              return row;
             }),
           );
+          disappearanceIntervalsBody.replaceChildren(
+            ...history.disappearance_intervals.map((interval) => {
+              const row = document.createElement("tr");
+              const values = [
+                `${interval.from_month} → ${interval.to_month}`,
+                formatCount(interval.disappeared_count),
+                `${(interval.disappeared_rate * 100).toFixed(1)}%`,
+              ];
+              values.forEach((value) => {
+                const cell = document.createElement("td");
+                cell.textContent = value;
+                row.append(cell);
+              });
+              return row;
+            }),
+          );
+          const portfolioSizes =
+            dashboard.supplemental_eda.host_portfolio.exact_portfolio_sizes;
+          if (!portfolioSizes.length) {
+            throw new Error("Host portfolio persistence data is empty.");
+          }
+          hostPortfolioEdaBody.replaceChildren(
+            ...portfolioSizes.map((group) => {
+              const row = document.createElement("tr");
+              [
+                formatCount(group.listings_per_host),
+                formatCount(group.host_count),
+                formatCount(group.listing_count),
+                formatCount(group.disappeared_listing_count),
+                formatPercent(group.listing_disappearance_rate),
+              ].forEach((value) => {
+                const cell = document.createElement("td");
+                cell.textContent = value;
+                row.append(cell);
+              });
+              return row;
+            }),
+          );
+          const svgNamespace = "http://www.w3.org/2000/svg";
+          const svg = document.createElementNS(svgNamespace, "svg");
+          const width = 900;
+          const height = 400;
+          const margin = { top: 24, right: 24, bottom: 58, left: 66 };
+          const plotWidth = width - margin.left - margin.right;
+          const plotHeight = height - margin.top - margin.bottom;
+          const maxPortfolio = Math.max(
+            ...portfolioSizes.map((item) => item.listings_per_host),
+          );
+          const yMaximum = Math.max(
+            10,
+            Math.ceil(
+              Math.max(...portfolioSizes.map((item) => item.listing_disappearance_rate)) *
+                100 /
+                10,
+            ) * 10,
+          );
+          const xPosition = (value) =>
+            margin.left +
+            (Math.log(value) / Math.log(maxPortfolio) || 0) * plotWidth;
+          const yPosition = (value) =>
+            margin.top + (1 - value / (yMaximum / 100)) * plotHeight;
+          svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+          const addSvgElement = (name, attributes, text) => {
+            const element = document.createElementNS(svgNamespace, name);
+            Object.entries(attributes).forEach(([key, value]) => {
+              element.setAttribute(key, String(value));
+            });
+            if (text) element.textContent = text;
+            svg.append(element);
+            return element;
+          };
+          for (let percent = 0; percent <= yMaximum; percent += 10) {
+            const y = yPosition(percent / 100);
+            addSvgElement("line", {
+              x1: margin.left,
+              x2: width - margin.right,
+              y1: y,
+              y2: y,
+              stroke: "#e4e9ef",
+            });
+            addSvgElement(
+              "text",
+              {
+                x: margin.left - 10,
+                y: y + 4,
+                "text-anchor": "end",
+                fill: "#647184",
+                "font-size": 12,
+              },
+              `${percent}%`,
+            );
+          }
+          const xTicks = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, maxPortfolio]
+            .filter((tick, index, ticks) =>
+              tick <= maxPortfolio && ticks.indexOf(tick) === index,
+            );
+          xTicks.forEach((tick) => {
+            const x = xPosition(tick);
+            addSvgElement("line", {
+              x1: x,
+              x2: x,
+              y1: margin.top,
+              y2: height - margin.bottom,
+              stroke: "#f0f2f5",
+            });
+            addSvgElement(
+              "text",
+              {
+                x,
+                y: height - margin.bottom + 22,
+                "text-anchor": "middle",
+                fill: "#647184",
+                "font-size": 12,
+              },
+              formatCount(tick),
+            );
+          });
+          addSvgElement("text", {
+            x: margin.left + plotWidth / 2,
+            y: height - 12,
+            "text-anchor": "middle",
+            fill: "#1d2735",
+            "font-size": 13,
+          }, "Exact December listings per host (log scale)");
+          addSvgElement("text", {
+            x: 16,
+            y: margin.top + plotHeight / 2,
+            transform: `rotate(-90 16 ${margin.top + plotHeight / 2})`,
+            "text-anchor": "middle",
+            fill: "#1d2735",
+            "font-size": 13,
+          }, "Listing IDs absent in September");
+          portfolioSizes.forEach((item) => {
+            const point = addSvgElement("circle", {
+              cx: xPosition(item.listings_per_host),
+              cy: yPosition(item.listing_disappearance_rate),
+              r: item.host_count >= 10 ? 5 : 4,
+              fill: item.host_count >= 10 ? "#466f9f" : "#e45756",
+              opacity: item.host_count >= 10 ? 0.85 : 0.55,
+              tabindex: 0,
+            });
+            const title = document.createElementNS(svgNamespace, "title");
+            title.textContent =
+              `${formatCount(item.listings_per_host)} listings/host: ` +
+              `${formatPercent(item.listing_disappearance_rate)} absent; ` +
+              `${formatCount(item.host_count)} hosts`;
+            point.append(title);
+          });
+          hostPersistenceChart.replaceChildren(svg);
           document.querySelector("#historyDownload").href = history.csv_path;
 
           historyPatternBody.replaceChildren(
@@ -1079,6 +1313,38 @@
               const frequencyCell = document.createElement("td");
               frequencyCell.textContent = formatCount(pattern.frequency);
               row.append(patternCell, frequencyCell);
+              return row;
+            }),
+          );
+          const missingnessBySnapshot = history.column_missingness.map(
+            (snapshot) => ({
+              ...snapshot,
+              columns: new Map(
+                snapshot.columns.map((column) => [column.column, column]),
+              ),
+            }),
+          );
+          const allColumns = [
+            ...new Set(
+              history.column_missingness.flatMap((snapshot) =>
+                snapshot.columns.map((column) => column.column),
+              ),
+            ),
+          ];
+          columnMissingnessBody.replaceChildren(
+            ...allColumns.map((columnName) => {
+              const row = document.createElement("tr");
+              const nameCell = document.createElement("td");
+              nameCell.textContent = columnName;
+              row.append(nameCell);
+              missingnessBySnapshot.forEach((snapshot) => {
+                const cell = document.createElement("td");
+                const values = snapshot.columns.get(columnName);
+                cell.textContent = values
+                  ? `${formatCount(values.missing_count)} (${formatPercent(values.missing_rate)})`
+                  : "Not in dataset";
+                row.append(cell);
+              });
               return row;
             }),
           );
@@ -1115,6 +1381,9 @@
               const values = [
                 feature.label,
                 `${(feature.importance * 100).toFixed(2)}%`,
+                formatMeasure(feature.retained.mean, feature.unit),
+                formatMeasure(feature.disappeared.mean, feature.unit),
+                formatMeasure(feature.mean_difference, feature.unit),
                 formatGroup(feature.retained, feature.unit),
                 formatGroup(feature.disappeared, feature.unit),
                 formatMeasure(feature.median_difference, feature.unit),
@@ -1134,10 +1403,6 @@
               const row = document.createElement("tr");
               const nameCell = document.createElement("td");
               nameCell.textContent = feature.feature;
-              const categoryCell = document.createElement("td");
-              categoryCell.textContent = formatCount(feature.category_count);
-              const encodedCell = document.createElement("td");
-              encodedCell.textContent = formatCount(feature.encoded_column_count);
               const examplesCell = document.createElement("td");
               const examples = document.createElement("div");
               examples.className = "one-hot-examples";
@@ -1147,16 +1412,24 @@
                 examples.append(code);
               });
               examplesCell.append(examples);
-              row.append(nameCell, categoryCell, encodedCell, examplesCell);
+              row.append(nameCell, examplesCell);
               return row;
             }),
           );
         })
         .catch((error) => {
-          historySummary.textContent =
-            `Could not load dashboard statistics: ${error.message}`;
+          datasetSizesBody.textContent =
+            `Could not load dataset dimensions: ${error.message}`;
+          disappearanceIntervalsBody.textContent =
+            `Could not load disappearance rates: ${error.message}`;
+          hostPortfolioEdaBody.textContent =
+            `Could not load host portfolio details: ${error.message}`;
+          hostPersistenceChart.textContent =
+            `Could not load host portfolio chart: ${error.message}`;
           historyPatternBody.textContent =
             `Could not load dashboard statistics: ${error.message}`;
+          columnMissingnessBody.textContent =
+            `Could not load column missingness: ${error.message}`;
           numericStatsBody.textContent =
             `Could not load descriptive statistics: ${error.message}`;
           oneHotStatsBody.textContent =

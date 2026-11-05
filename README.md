@@ -15,7 +15,21 @@ reported by at least 100 baseline listings.
 The dashboard also groups listings by their unique four-snapshot presence
 pattern across December 2025, March 2026, June 2026, and September 2026. Each
 pattern appears once with the number of listings matching it; individual
-listing IDs are not shown in this summary or its CSV.
+listing IDs are not shown in this summary or its CSV. The dashboard visualizes
+the pattern counts as horizontal bars and reports missing-value counts and
+row percentages for every column in each snapshot. A column absent from a
+snapshot is labeled as not present in that dataset.
+
+Supplemental dashboard EDA visualizes listing-ID disappearance by exact host
+portfolio size, without combining portfolio sizes into ranges. The final
+`has_availability` audit compares the same holdout ROC AUC with and without
+that December baseline feature and reports its missingness by September
+presence outcome. A field recorded before the outcome is not direct temporal
+leakage by construction, but availability-field missingness may proxy for
+collection coverage. These analyses describe snapshot visibility only: an ID
+missing in a later scrape does not establish that a listing was booked,
+unavailable for particular dates, or permanently removed. The random holdout
+ablation does not establish future-period generalization or causality.
 
 At the bottom, descriptive statistics compare the top numeric predictors
 between retained and disappeared listings using medians and interquartile

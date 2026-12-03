@@ -76,6 +76,47 @@ LIST_FEATURE_NAMES = {
 CLASS_NAMES = {0: "Retained", 1: "Disappeared"}
 CLASS_COLORS = {0: "#2F9D68", 1: "#E45756"}
 
+NUMERIC_COLUMNS = {
+    "host_listings_count",
+    "host_total_listings_count",
+    "accommodates",
+    "bathrooms",
+    "bathrooms_number",
+    "bedrooms",
+    "beds",
+    "price",
+    "minimum_nights",
+    "maximum_nights",
+    "minimum_minimum_nights",
+    "maximum_minimum_nights",
+    "minimum_maximum_nights",
+    "maximum_maximum_nights",
+    "minimum_nights_avg_ntm",
+    "maximum_nights_avg_ntm",
+    "calendar_updated",
+    "availability_30",
+    "availability_60",
+    "availability_90",
+    "availability_365",
+    "number_of_reviews",
+    "number_of_reviews_ltm",
+    "number_of_reviews_l30d",
+    "availability_eoy",
+    "number_of_reviews_ly",
+    "estimated_occupancy_l365d",
+    "estimated_revenue_l365d",
+    "review_scores_rating",
+    "review_scores_accuracy",
+    "review_scores_cleanliness",
+    "review_scores_checkin",
+    "review_scores_communication",
+    "review_scores_location",
+    "review_scores_value",
+    "reviews_per_month",
+    "latitude",
+    "longitude",
+}
+
 
 def _list_length(value: object) -> float:
     if not isinstance(value, str):
@@ -89,6 +130,136 @@ def _list_length(value: object) -> float:
 
 def _amenity_key(value: str) -> str:
     return value.strip().casefold()
+
+
+def clean_listing_snapshot(
+    data: pd.DataFrame,
+    *,
+    snapshot_name: str,
+) -> tuple[pd.DataFrame, dict[str, object]]:
+    """Clean a listing snapshot while preserving rows for missing-value imputation."""
+    original_row_count = len(data)
+    cleaned = data.copy()
+    cleaned.columns = [str(column).strip() for column in cleaned.columns]
+
+    duplicate_row_count = int(cleaned.duplicated().sum())
+    if duplicate_row_count:
+        cleaned = cleaned.drop_duplicates().copy()
+
+    invalid_id_count = 0
+    duplicate_id_count = 0
+    if "id" in cleaned:
+        cleaned["id"] = cleaned["id"].astype("string").str.strip().replace("", pd.NA)
+        invalid_id_count = int(cleaned["id"].isna().sum())
+        duplicate_id_count = int(cleaned["id"].duplicated(keep="first").sum())
+        cleaned = cleaned.loc[cleaned["id"].notna()].copy()
+        cleaned = cleaned.drop_duplicates(subset=["id"], keep="first")
+    else:
+        raise ValueError(f"{snapshot_name} snapshot is missing the required id column.")
+
+    object_columns = cleaned.select_dtypes(include=["object", "string"]).columns
+    for column in object_columns:
+        if column == "id":
+            continue
+        normalized = (
+            cleaned[column]
+            .astype("string")
+            .str.strip()
+            .replace({"": pd.NA, "nan": pd.NA, "NaN": pd.NA, "None": pd.NA})
+        )
+        cleaned[column] = normalized.astype(object).where(normalized.notna(), np.nan)
+
+    coerced_counts: dict[str, int] = {}
+    for column in NUMERIC_COLUMNS & set(cleaned.columns):
+        if column == "calendar_updated":
+            continue
+        original_missing = int(cleaned[column].isna().sum())
+        if column == "price":
+            values = cleaned[column].astype("string").str.replace(
+                r"[$,\s]",
+                "",
+                regex=True,
+            )
+        else:
+            values = cleaned[column]
+        converted = pd.to_numeric(values, errors="coerce")
+        coercion_count = int(converted.isna().sum() - original_missing)
+        if coercion_count > 0:
+            coerced_counts[column] = max(coercion_count, 0)
+        cleaned[column] = converted
+
+    for column in PERCENT_COLUMNS & set(cleaned.columns):
+        cleaned[column] = pd.to_numeric(
+            cleaned[column].astype("string").str.rstrip("%"),
+            errors="coerce",
+        )
+
+    for column in DATE_COLUMNS & set(cleaned.columns):
+        cleaned[column] = pd.to_datetime(cleaned[column], errors="coerce")
+
+    outlier_counts: dict[str, int] = {}
+
+    if "latitude" in cleaned:
+        invalid = cleaned["latitude"].notna() & (
+            cleaned["latitude"].lt(-90) | cleaned["latitude"].gt(90)
+        )
+        outlier_counts["latitude"] = int(invalid.sum())
+        cleaned.loc[invalid, "latitude"] = np.nan
+
+    if "longitude" in cleaned:
+        invalid = cleaned["longitude"].notna() & (
+            cleaned["longitude"].lt(-180) | cleaned["longitude"].gt(180)
+        )
+        outlier_counts["longitude"] = int(invalid.sum())
+        cleaned.loc[invalid, "longitude"] = np.nan
+
+    nights_columns = {
+        column
+        for column in cleaned.columns
+        if "nights" in column
+    }
+    for column in nights_columns:
+        if pd.api.types.is_numeric_dtype(cleaned[column]):
+            invalid = cleaned[column].notna() & (
+                cleaned[column].lt(1) | cleaned[column].gt(3650)
+            )
+            outlier_counts[column] = int(invalid.sum())
+            cleaned.loc[invalid, column] = np.nan
+
+    for column in [
+        "review_scores_rating",
+        "review_scores_accuracy",
+        "review_scores_cleanliness",
+        "review_scores_checkin",
+        "review_scores_communication",
+        "review_scores_location",
+        "review_scores_value",
+    ]:
+        if column in cleaned:
+            invalid = cleaned[column].notna() & (
+                cleaned[column].lt(0) | cleaned[column].gt(5)
+            )
+            outlier_counts[column] = int(invalid.sum())
+            cleaned.loc[invalid, column] = np.nan
+
+    if "price" in cleaned:
+        invalid = cleaned["price"].notna() & cleaned["price"].le(0)
+        outlier_counts["price"] = int(invalid.sum())
+        cleaned.loc[invalid, "price"] = np.nan
+
+    cleaned = cleaned.replace([np.inf, -np.inf], np.nan)
+
+    report = {
+        "snapshot": snapshot_name,
+        "input_row_count": original_row_count,
+        "cleaned_row_count": len(cleaned),
+        "duplicate_rows_removed": duplicate_row_count,
+        "invalid_ids_removed": invalid_id_count,
+        "duplicate_ids_removed": duplicate_id_count,
+        "numeric_coercions": coerced_counts,
+        "outliers_set_to_missing": outlier_counts,
+    }
+    return cleaned, report
 
 
 def build_amenity_indicators(
@@ -1115,6 +1286,7 @@ def build_listing_presence_history(output_dir: Path) -> dict[str, object]:
     snapshot_ids: list[set[str]] = []
     snapshot_counts: list[dict[str, object]] = []
     snapshot_missingness: list[dict[str, object]] = []
+    snapshot_cleaning_reports: list[dict[str, object]] = []
     for month, path in SNAPSHOT_FILES:
         if not path.is_file():
             raise FileNotFoundError(f"Required listing snapshot not found: {path}")
@@ -1169,6 +1341,11 @@ def build_listing_presence_history(output_dir: Path) -> dict[str, object]:
                 ],
             },
         )
+        _, cleaning_report = clean_listing_snapshot(
+            pd.read_csv(path, dtype={"id": "string"}),
+            snapshot_name=month,
+        )
+        snapshot_cleaning_reports.append(cleaning_report)
 
     disappearance_intervals = [
         {
@@ -1270,6 +1447,7 @@ def build_listing_presence_history(output_dir: Path) -> dict[str, object]:
         "months": [month for month, _ in SNAPSHOT_FILES],
         "snapshots": snapshot_counts,
         "column_missingness": snapshot_missingness,
+        "cleaning": snapshot_cleaning_reports,
         "disappearance_intervals": disappearance_intervals,
         "unique_listing_count": len(all_listing_ids),
         "disappeared_then_reappeared_count": reappeared_count,
@@ -1603,10 +1781,15 @@ def build_supplemental_eda(
 
 
 def main() -> None:
-    baseline = pd.read_csv(BASELINE_PATH, dtype={"id": "string"})
-    followup_ids = set(
-        pd.read_csv(FOLLOWUP_PATH, usecols=["id"], dtype={"id": "string"})["id"],
+    baseline, baseline_cleaning_report = clean_listing_snapshot(
+        pd.read_csv(BASELINE_PATH, dtype={"id": "string"}),
+        snapshot_name="Dec 2025",
     )
+    followup, followup_cleaning_report = clean_listing_snapshot(
+        pd.read_csv(FOLLOWUP_PATH, dtype={"id": "string"}),
+        snapshot_name="Sep 2026",
+    )
+    followup_ids = set(followup["id"].dropna())
     target = (~baseline["id"].isin(followup_ids)).astype("int8")
     amenity_indicators, amenity_rankings, unique_amenity_count = (
         build_amenity_indicators(
@@ -1882,6 +2065,10 @@ def main() -> None:
         "retained_count": int((target == 0).sum()),
         "churned_count": int((target == 1).sum()),
         "holdout_auc": float(auc),
+        "cleaning": {
+            "baseline": baseline_cleaning_report,
+            "followup": followup_cleaning_report,
+        },
         "geography": geography_analysis,
         "listing_history": listing_history,
         "supplemental_eda": supplemental_eda,

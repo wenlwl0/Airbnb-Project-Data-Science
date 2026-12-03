@@ -2,7 +2,67 @@
   "baseline_count": 36261,
   "retained_count": 25391,
   "churned_count": 10870,
-  "holdout_auc": 0.897894378905502,
+  "holdout_auc": 0.8972248477210669,
+  "cleaning": {
+    "baseline": {
+      "snapshot": "Dec 2025",
+      "input_row_count": 36261,
+      "cleaned_row_count": 36261,
+      "duplicate_rows_removed": 0,
+      "invalid_ids_removed": 0,
+      "duplicate_ids_removed": 0,
+      "numeric_coercions": {},
+      "outliers_set_to_missing": {
+        "latitude": 0,
+        "longitude": 0,
+        "minimum_nights": 0,
+        "minimum_maximum_nights": 6,
+        "maximum_nights": 6,
+        "maximum_maximum_nights": 22,
+        "maximum_minimum_nights": 0,
+        "minimum_minimum_nights": 7,
+        "maximum_nights_avg_ntm": 22,
+        "minimum_nights_avg_ntm": 7,
+        "review_scores_rating": 0,
+        "review_scores_accuracy": 0,
+        "review_scores_cleanliness": 0,
+        "review_scores_checkin": 0,
+        "review_scores_communication": 0,
+        "review_scores_location": 0,
+        "review_scores_value": 0,
+        "price": 0
+      }
+    },
+    "followup": {
+      "snapshot": "Sep 2026",
+      "input_row_count": 29918,
+      "cleaned_row_count": 29918,
+      "duplicate_rows_removed": 0,
+      "invalid_ids_removed": 0,
+      "duplicate_ids_removed": 0,
+      "numeric_coercions": {},
+      "outliers_set_to_missing": {
+        "latitude": 0,
+        "longitude": 0,
+        "minimum_nights": 0,
+        "minimum_maximum_nights": 15,
+        "maximum_nights": 27,
+        "maximum_maximum_nights": 27,
+        "maximum_minimum_nights": 0,
+        "minimum_minimum_nights": 0,
+        "maximum_nights_avg_ntm": 27,
+        "minimum_nights_avg_ntm": 0,
+        "review_scores_rating": 0,
+        "review_scores_accuracy": 0,
+        "review_scores_cleanliness": 0,
+        "review_scores_checkin": 0,
+        "review_scores_communication": 0,
+        "review_scores_location": 0,
+        "review_scores_value": 0,
+        "price": 0
+      }
+    }
+  },
   "geography": {
     "overall_churn_rate": 0.29977110394087314,
     "coordinate_listing_count": 36261,
@@ -2192,6 +2252,124 @@
         ]
       }
     ],
+    "cleaning": [
+      {
+        "snapshot": "Dec 2025",
+        "input_row_count": 36261,
+        "cleaned_row_count": 36261,
+        "duplicate_rows_removed": 0,
+        "invalid_ids_removed": 0,
+        "duplicate_ids_removed": 0,
+        "numeric_coercions": {},
+        "outliers_set_to_missing": {
+          "latitude": 0,
+          "longitude": 0,
+          "minimum_nights": 0,
+          "minimum_maximum_nights": 6,
+          "maximum_nights": 6,
+          "maximum_maximum_nights": 22,
+          "maximum_minimum_nights": 0,
+          "minimum_minimum_nights": 7,
+          "maximum_nights_avg_ntm": 22,
+          "minimum_nights_avg_ntm": 7,
+          "review_scores_rating": 0,
+          "review_scores_accuracy": 0,
+          "review_scores_cleanliness": 0,
+          "review_scores_checkin": 0,
+          "review_scores_communication": 0,
+          "review_scores_location": 0,
+          "review_scores_value": 0,
+          "price": 0
+        }
+      },
+      {
+        "snapshot": "Mar 2026",
+        "input_row_count": 35979,
+        "cleaned_row_count": 35979,
+        "duplicate_rows_removed": 0,
+        "invalid_ids_removed": 0,
+        "duplicate_ids_removed": 0,
+        "numeric_coercions": {},
+        "outliers_set_to_missing": {
+          "latitude": 0,
+          "longitude": 0,
+          "minimum_nights": 0,
+          "minimum_maximum_nights": 9,
+          "maximum_nights": 24,
+          "maximum_maximum_nights": 24,
+          "maximum_minimum_nights": 0,
+          "minimum_minimum_nights": 0,
+          "maximum_nights_avg_ntm": 24,
+          "minimum_nights_avg_ntm": 0,
+          "review_scores_rating": 0,
+          "review_scores_accuracy": 0,
+          "review_scores_cleanliness": 0,
+          "review_scores_checkin": 0,
+          "review_scores_communication": 0,
+          "review_scores_location": 0,
+          "review_scores_value": 0,
+          "price": 0
+        }
+      },
+      {
+        "snapshot": "Jun 2026",
+        "input_row_count": 30259,
+        "cleaned_row_count": 30259,
+        "duplicate_rows_removed": 0,
+        "invalid_ids_removed": 0,
+        "duplicate_ids_removed": 0,
+        "numeric_coercions": {},
+        "outliers_set_to_missing": {
+          "latitude": 0,
+          "longitude": 0,
+          "minimum_nights": 0,
+          "minimum_maximum_nights": 16,
+          "maximum_nights": 29,
+          "maximum_maximum_nights": 29,
+          "maximum_minimum_nights": 0,
+          "minimum_minimum_nights": 0,
+          "maximum_nights_avg_ntm": 29,
+          "minimum_nights_avg_ntm": 0,
+          "review_scores_rating": 0,
+          "review_scores_accuracy": 0,
+          "review_scores_cleanliness": 0,
+          "review_scores_checkin": 0,
+          "review_scores_communication": 0,
+          "review_scores_location": 0,
+          "review_scores_value": 0,
+          "price": 0
+        }
+      },
+      {
+        "snapshot": "Sep 2026",
+        "input_row_count": 29918,
+        "cleaned_row_count": 29918,
+        "duplicate_rows_removed": 0,
+        "invalid_ids_removed": 0,
+        "duplicate_ids_removed": 0,
+        "numeric_coercions": {},
+        "outliers_set_to_missing": {
+          "latitude": 0,
+          "longitude": 0,
+          "minimum_nights": 0,
+          "minimum_maximum_nights": 15,
+          "maximum_nights": 27,
+          "maximum_maximum_nights": 27,
+          "maximum_minimum_nights": 0,
+          "minimum_minimum_nights": 0,
+          "maximum_nights_avg_ntm": 27,
+          "minimum_nights_avg_ntm": 0,
+          "review_scores_rating": 0,
+          "review_scores_accuracy": 0,
+          "review_scores_cleanliness": 0,
+          "review_scores_checkin": 0,
+          "review_scores_communication": 0,
+          "review_scores_location": 0,
+          "review_scores_value": 0,
+          "price": 0
+        }
+      }
+    ],
     "disappearance_intervals": [
       {
         "from_month": "Dec 2025",
@@ -3338,9 +3516,9 @@
       "target_definition": "Listing ID absent from the September snapshot, not booked nights or confirmed listing removal.",
       "direct_temporal_leakage_assessment": "The feature is read from the December baseline, before the September presence outcome is measured, so this code does not show direct use of a future target value. Data provenance must still be confirmed to rule out future-derived availability metadata.",
       "proxy_or_collection_leakage_assessment": "Potentially high: missing availability metadata is strongly associated with whether an ID is observed in September and may encode scrape coverage or collection behavior.",
-      "holdout_auc_with_feature": 0.897894378905502,
-      "holdout_auc_without_feature": 0.8441690800391147,
-      "holdout_auc_difference": 0.05372529886638733,
+      "holdout_auc_with_feature": 0.8972248477210669,
+      "holdout_auc_without_feature": 0.8433070122727292,
+      "holdout_auc_difference": 0.053917835448337725,
       "missing_rate_retained": 0.014217636170296562,
       "missing_rate_absent": 0.4850965961361546,
       "train_test_split": "Same stratified random 75/25 split and Random Forest settings for both AUC values.",
@@ -3355,7 +3533,7 @@
         "feature": "last_review_age_days",
         "label": "Days since last review",
         "unit": "days",
-        "importance": 0.027856045891576857,
+        "importance": 0.028585083622981896,
         "retained": {
           "count": 19049,
           "mean": 884.817733214342,
@@ -3374,10 +3552,32 @@
         "median_difference": 875.0
       },
       {
+        "feature": "host_acceptance_rate",
+        "label": "Host acceptance rate",
+        "unit": "percent",
+        "importance": 0.02448886645925804,
+        "retained": {
+          "count": 16841,
+          "mean": 77.35562021257645,
+          "q1": 62.0,
+          "median": 91.0,
+          "q3": 100.0
+        },
+        "disappeared": {
+          "count": 4679,
+          "mean": 69.13443043385338,
+          "q1": 42.0,
+          "median": 85.0,
+          "q3": 99.0
+        },
+        "mean_difference": -8.221189778723073,
+        "median_difference": -6.0
+      },
+      {
         "feature": "availability_365",
         "label": "Availability in next 365 days",
         "unit": "days",
-        "importance": 0.026355597266401708,
+        "importance": 0.024410754877943856,
         "retained": {
           "count": 25391,
           "mean": 186.71470205978497,
@@ -3399,7 +3599,7 @@
         "feature": "amenity_count",
         "label": "Number of amenities",
         "unit": "count",
-        "importance": 0.024975704809190803,
+        "importance": 0.024051607582410407,
         "retained": {
           "count": 25391,
           "mean": 28.30349336379032,
@@ -3418,54 +3618,10 @@
         "median_difference": -12.0
       },
       {
-        "feature": "host_acceptance_rate",
-        "label": "Host acceptance rate",
-        "unit": "percent",
-        "importance": 0.022257524435312613,
-        "retained": {
-          "count": 16841,
-          "mean": 77.35562021257645,
-          "q1": 62.0,
-          "median": 91.0,
-          "q3": 100.0
-        },
-        "disappeared": {
-          "count": 4679,
-          "mean": 69.13443043385338,
-          "q1": 42.0,
-          "median": 85.0,
-          "q3": 99.0
-        },
-        "mean_difference": -8.221189778723073,
-        "median_difference": -6.0
-      },
-      {
-        "feature": "availability_90",
-        "label": "Availability in next 90 days",
-        "unit": "days",
-        "importance": 0.021585171951541096,
-        "retained": {
-          "count": 25391,
-          "mean": 46.41928242290575,
-          "q1": 0.0,
-          "median": 59.0,
-          "q3": 87.0
-        },
-        "disappeared": {
-          "count": 10870,
-          "mean": 30.497608095676174,
-          "q1": 0.0,
-          "median": 0.0,
-          "q3": 75.0
-        },
-        "mean_difference": -15.921674327229578,
-        "median_difference": -59.0
-      },
-      {
         "feature": "first_review_age_days",
         "label": "Days since first review",
         "unit": "days",
-        "importance": 0.02046861888283675,
+        "importance": 0.02380363576333192,
         "retained": {
           "count": 19049,
           "mean": 1917.7259173709906,
@@ -3484,54 +3640,10 @@
         "median_difference": 731.0
       },
       {
-        "feature": "hosts_time_as_host_years",
-        "label": "Hosts time as host years",
-        "unit": "value",
-        "importance": 0.018446049033113424,
-        "retained": {
-          "count": 24816,
-          "mean": 6.547026112185686,
-          "q1": 3.0,
-          "median": 7.0,
-          "q3": 10.0
-        },
-        "disappeared": {
-          "count": 10596,
-          "mean": 7.012080030200075,
-          "q1": 5.0,
-          "median": 8.0,
-          "q3": 9.0
-        },
-        "mean_difference": 0.4650539180143891,
-        "median_difference": 1.0
-      },
-      {
-        "feature": "host_tenure_days",
-        "label": "Host tenure",
-        "unit": "days",
-        "importance": 0.018402735064975004,
-        "retained": {
-          "count": 25384,
-          "mean": 3101.656397730854,
-          "q1": 1940.0,
-          "median": 3320.5,
-          "q3": 4150.0
-        },
-        "disappeared": {
-          "count": 10866,
-          "mean": 3276.7161789066813,
-          "q1": 2446.0,
-          "median": 3514.5,
-          "q3": 4197.75
-        },
-        "mean_difference": 175.05978117582708,
-        "median_difference": 194.0
-      },
-      {
         "feature": "number_of_reviews",
         "label": "Number of reviews",
         "unit": "count",
-        "importance": 0.018045018254879874,
+        "importance": 0.02066838974873161,
         "retained": {
           "count": 25391,
           "mean": 33.72659603796621,
@@ -3550,33 +3662,99 @@
         "median_difference": -5.0
       },
       {
-        "feature": "host_total_listings_count",
-        "label": "Host total listings",
-        "unit": "count",
-        "importance": 0.017709028258019968,
+        "feature": "reviews_per_month",
+        "label": "Reviews per month",
+        "unit": "reviews_per_month",
+        "importance": 0.019605037735063814,
+        "retained": {
+          "count": 19049,
+          "mean": 0.9001816368313296,
+          "q1": 0.1,
+          "median": 0.3,
+          "q3": 1.01
+        },
+        "disappeared": {
+          "count": 5863,
+          "mean": 0.5092120075046904,
+          "q1": 0.03,
+          "median": 0.12,
+          "q3": 0.43
+        },
+        "mean_difference": -0.39096962932663915,
+        "median_difference": -0.18
+      },
+      {
+        "feature": "hosts_time_as_host_years",
+        "label": "Hosts time as host years",
+        "unit": "value",
+        "importance": 0.019462378871824892,
+        "retained": {
+          "count": 24816,
+          "mean": 6.547026112185686,
+          "q1": 3.0,
+          "median": 7.0,
+          "q3": 10.0
+        },
+        "disappeared": {
+          "count": 10596,
+          "mean": 7.012080030200075,
+          "q1": 5.0,
+          "median": 8.0,
+          "q3": 9.0
+        },
+        "mean_difference": 0.4650539180143891,
+        "median_difference": 1.0
+      },
+      {
+        "feature": "availability_90",
+        "label": "Availability in next 90 days",
+        "unit": "days",
+        "importance": 0.019277468698210117,
+        "retained": {
+          "count": 25391,
+          "mean": 46.41928242290575,
+          "q1": 0.0,
+          "median": 59.0,
+          "q3": 87.0
+        },
+        "disappeared": {
+          "count": 10870,
+          "mean": 30.497608095676174,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 75.0
+        },
+        "mean_difference": -15.921674327229578,
+        "median_difference": -59.0
+      },
+      {
+        "feature": "host_tenure_days",
+        "label": "Host tenure",
+        "unit": "days",
+        "importance": 0.01858243832954306,
         "retained": {
           "count": 25384,
-          "mean": 398.05030728017647,
-          "q1": 2.0,
-          "median": 4.0,
-          "q3": 16.0
+          "mean": 3101.656397730854,
+          "q1": 1940.0,
+          "median": 3320.5,
+          "q3": 4150.0
         },
         "disappeared": {
           "count": 10866,
-          "mean": 318.29928216455,
-          "q1": 1.0,
-          "median": 2.0,
-          "q3": 12.0
+          "mean": 3276.7161789066813,
+          "q1": 2446.0,
+          "median": 3514.5,
+          "q3": 4197.75
         },
-        "mean_difference": -79.75102511562648,
-        "median_difference": -2.0
+        "mean_difference": 175.05978117582708,
+        "median_difference": 194.0
       }
     ],
     "categorical_segments": [
       {
         "feature": "has_availability",
         "label": "Has availability",
-        "importance": 0.31300363880761933,
+        "importance": 0.2955513600116334,
         "category": "Missing",
         "listing_count": 5634,
         "churned_count": 5273,
@@ -3587,7 +3765,7 @@
       {
         "feature": "has_availability",
         "label": "Has availability",
-        "importance": 0.31300363880761933,
+        "importance": 0.2955513600116334,
         "category": "Yes",
         "listing_count": 30222,
         "churned_count": 5575,
@@ -3598,7 +3776,7 @@
       {
         "feature": "has_availability",
         "label": "Has availability",
-        "importance": 0.31300363880761933,
+        "importance": 0.2955513600116334,
         "category": "No",
         "listing_count": 405,
         "churned_count": 22,
@@ -3609,7 +3787,7 @@
       {
         "feature": "instant_bookable",
         "label": "Instant bookable",
-        "importance": 0.014577650560257987,
+        "importance": 0.01648931852472582,
         "category": "No",
         "listing_count": 28597,
         "churned_count": 9339,
@@ -3620,7 +3798,7 @@
       {
         "feature": "instant_bookable",
         "label": "Instant bookable",
-        "importance": 0.014577650560257987,
+        "importance": 0.01648931852472582,
         "category": "Yes",
         "listing_count": 7664,
         "churned_count": 1531,
@@ -3631,7 +3809,7 @@
       {
         "feature": "host_response_time",
         "label": "Host response time",
-        "importance": 0.013897560597549027,
+        "importance": null,
         "category": "Missing",
         "listing_count": 15173,
         "churned_count": 6205,
@@ -3642,7 +3820,7 @@
       {
         "feature": "host_response_time",
         "label": "Host response time",
-        "importance": 0.013897560597549027,
+        "importance": null,
         "category": "within an hour",
         "listing_count": 13772,
         "churned_count": 3287,
@@ -3653,7 +3831,7 @@
       {
         "feature": "host_response_time",
         "label": "Host response time",
-        "importance": 0.013897560597549027,
+        "importance": null,
         "category": "a few days or more",
         "listing_count": 1239,
         "churned_count": 255,
@@ -3664,7 +3842,7 @@
       {
         "feature": "host_response_time",
         "label": "Host response time",
-        "importance": 0.013897560597549027,
+        "importance": null,
         "category": "within a few hours",
         "listing_count": 3917,
         "churned_count": 745,
@@ -3675,7 +3853,7 @@
       {
         "feature": "host_response_time",
         "label": "Host response time",
-        "importance": 0.013897560597549027,
+        "importance": null,
         "category": "within a day",
         "listing_count": 2160,
         "churned_count": 378,
@@ -3813,7 +3991,7 @@
         "feature": "has_availability",
         "category_count": 3,
         "encoded_column_count": 3,
-        "importance": 0.31300363880761933,
+        "importance": 0.2955513600116334,
         "example_columns": [
           "has_availability_Missing",
           "has_availability_f",
@@ -3821,10 +3999,20 @@
         ]
       },
       {
+        "feature": "instant_bookable",
+        "category_count": 2,
+        "encoded_column_count": 2,
+        "importance": 0.01648931852472582,
+        "example_columns": [
+          "instant_bookable_f",
+          "instant_bookable_t"
+        ]
+      },
+      {
         "feature": "host_neighbourhood",
         "category_count": 482,
         "encoded_column_count": 104,
-        "importance": 0.014712602694865677,
+        "importance": 0.01500784204921199,
         "example_columns": [
           "host_neighbourhood_Alphabet City",
           "host_neighbourhood_Arverne",
@@ -3834,20 +4022,10 @@
         ]
       },
       {
-        "feature": "instant_bookable",
-        "category_count": 2,
-        "encoded_column_count": 2,
-        "importance": 0.014577650560257987,
-        "example_columns": [
-          "instant_bookable_f",
-          "instant_bookable_t"
-        ]
-      },
-      {
         "feature": "host_response_time",
         "category_count": 5,
         "encoded_column_count": 5,
-        "importance": 0.013897560597549027,
+        "importance": 0.01378121730655375,
         "example_columns": [
           "host_response_time_Missing",
           "host_response_time_a few days or more",
@@ -3860,7 +4038,7 @@
         "feature": "property_type",
         "category_count": 71,
         "encoded_column_count": 25,
-        "importance": 0.010144018245862073,
+        "importance": 0.009839647933088093,
         "example_columns": [
           "property_type_Entire condo",
           "property_type_Entire guest suite",
@@ -3870,23 +4048,10 @@
         ]
       },
       {
-        "feature": "neighbourhood_cleansed",
-        "category_count": 222,
-        "encoded_column_count": 113,
-        "importance": 0.007296966339565945,
-        "example_columns": [
-          "neighbourhood_cleansed_Allerton",
-          "neighbourhood_cleansed_Arverne",
-          "neighbourhood_cleansed_Astoria",
-          "neighbourhood_cleansed_Battery Park City",
-          "neighbourhood_cleansed_Bay Ridge"
-        ]
-      },
-      {
         "feature": "neighbourhood_group_cleansed",
         "category_count": 5,
         "encoded_column_count": 5,
-        "importance": 0.007277553484702949,
+        "importance": 0.007677781402809918,
         "example_columns": [
           "neighbourhood_group_cleansed_Bronx",
           "neighbourhood_group_cleansed_Brooklyn",
@@ -3896,10 +4061,23 @@
         ]
       },
       {
+        "feature": "neighbourhood_cleansed",
+        "category_count": 222,
+        "encoded_column_count": 113,
+        "importance": 0.007112892397871067,
+        "example_columns": [
+          "neighbourhood_cleansed_Allerton",
+          "neighbourhood_cleansed_Arverne",
+          "neighbourhood_cleansed_Astoria",
+          "neighbourhood_cleansed_Battery Park City",
+          "neighbourhood_cleansed_Bay Ridge"
+        ]
+      },
+      {
         "feature": "bathrooms_text",
         "category_count": 32,
         "encoded_column_count": 18,
-        "importance": 0.006711835826472384,
+        "importance": 0.006742920987028407,
         "example_columns": [
           "bathrooms_text_0 baths",
           "bathrooms_text_0 shared baths",
@@ -3912,7 +4090,7 @@
         "feature": "neighbourhood",
         "category_count": 2,
         "encoded_column_count": 120,
-        "importance": 0.006309932078126594,
+        "importance": 0.006033818676127595,
         "example_columns": [
           "neighbourhood_Missing",
           "neighbourhood_Neighborhood highlights",
@@ -3925,7 +4103,7 @@
         "feature": "host_is_superhost",
         "category_count": 2,
         "encoded_column_count": 2,
-        "importance": 0.00514800826018764,
+        "importance": 0.005363596554116149,
         "example_columns": [
           "host_is_superhost_f",
           "host_is_superhost_t"
@@ -3935,7 +4113,7 @@
         "feature": "room_type",
         "category_count": 4,
         "encoded_column_count": 4,
-        "importance": 0.004328471726793492,
+        "importance": 0.00515382345179418,
         "example_columns": [
           "room_type_Entire home/apt",
           "room_type_Hotel room",
@@ -3947,7 +4125,7 @@
         "feature": "host_identity_verified",
         "category_count": 3,
         "encoded_column_count": 3,
-        "importance": 0.0033654518757728954,
+        "importance": 0.0037285930217438984,
         "example_columns": [
           "host_identity_verified_f",
           "host_identity_verified_t",
@@ -3958,7 +4136,7 @@
         "feature": "host_has_profile_pic",
         "category_count": 3,
         "encoded_column_count": 3,
-        "importance": 0.0006014867095930446,
+        "importance": 0.0007100316944827017,
         "example_columns": [
           "host_has_profile_pic_f",
           "host_has_profile_pic_t",
@@ -3973,121 +4151,121 @@
     {
       "rank": 1,
       "feature": "has_availability",
-      "importance": 0.31300363880761933,
+      "importance": 0.2955513600116334,
       "image": "/outputs/listing_churn_density/01.png"
     },
     {
       "rank": 2,
       "feature": "last_review_age_days",
-      "importance": 0.027856045891576857,
+      "importance": 0.028585083622981896,
       "image": "/outputs/listing_churn_density/02.png"
     },
     {
       "rank": 3,
-      "feature": "availability_365",
-      "importance": 0.026355597266401708,
+      "feature": "host_acceptance_rate",
+      "importance": 0.02448886645925804,
       "image": "/outputs/listing_churn_density/03.png"
     },
     {
       "rank": 4,
-      "feature": "amenity_count",
-      "importance": 0.024975704809190803,
+      "feature": "availability_365",
+      "importance": 0.024410754877943856,
       "image": "/outputs/listing_churn_density/04.png"
     },
     {
       "rank": 5,
-      "feature": "host_acceptance_rate",
-      "importance": 0.022257524435312613,
+      "feature": "amenity_count",
+      "importance": 0.024051607582410407,
       "image": "/outputs/listing_churn_density/05.png"
     },
     {
       "rank": 6,
-      "feature": "availability_90",
-      "importance": 0.021585171951541096,
+      "feature": "first_review_age_days",
+      "importance": 0.02380363576333192,
       "image": "/outputs/listing_churn_density/06.png"
     },
     {
       "rank": 7,
-      "feature": "first_review_age_days",
-      "importance": 0.02046861888283675,
+      "feature": "number_of_reviews",
+      "importance": 0.02066838974873161,
       "image": "/outputs/listing_churn_density/07.png"
     },
     {
       "rank": 8,
-      "feature": "hosts_time_as_host_years",
-      "importance": 0.018446049033113424,
+      "feature": "reviews_per_month",
+      "importance": 0.019605037735063814,
       "image": "/outputs/listing_churn_density/08.png"
     },
     {
       "rank": 9,
-      "feature": "host_tenure_days",
-      "importance": 0.018402735064975004,
+      "feature": "hosts_time_as_host_years",
+      "importance": 0.019462378871824892,
       "image": "/outputs/listing_churn_density/09.png"
     },
     {
       "rank": 10,
-      "feature": "number_of_reviews",
-      "importance": 0.018045018254879874,
+      "feature": "availability_90",
+      "importance": 0.019277468698210117,
       "image": "/outputs/listing_churn_density/10.png"
     },
     {
       "rank": 11,
-      "feature": "host_total_listings_count",
-      "importance": 0.017709028258019968,
+      "feature": "host_tenure_days",
+      "importance": 0.01858243832954306,
       "image": "/outputs/listing_churn_density/11.png"
     },
     {
       "rank": 12,
-      "feature": "host_listings_count",
-      "importance": 0.01644389318434979,
+      "feature": "host_total_listings_count",
+      "importance": 0.018242792159801915,
       "image": "/outputs/listing_churn_density/12.png"
     },
     {
       "rank": 13,
-      "feature": "reviews_per_month",
-      "importance": 0.016216988091701544,
+      "feature": "beds",
+      "importance": 0.016859187446761258,
       "image": "/outputs/listing_churn_density/13.png"
     },
     {
       "rank": 14,
-      "feature": "availability_60",
-      "importance": 0.01612629831866691,
+      "feature": "instant_bookable",
+      "importance": 0.01648931852472582,
       "image": "/outputs/listing_churn_density/14.png"
     },
     {
       "rank": 15,
-      "feature": "calculated_host_listings_count",
-      "importance": 0.01607256396017861,
+      "feature": "availability_60",
+      "importance": 0.016359923694220273,
       "image": "/outputs/listing_churn_density/15.png"
     },
     {
       "rank": 16,
-      "feature": "calculated_host_listings_count_private_rooms",
-      "importance": 0.014988781911361453,
+      "feature": "calculated_host_listings_count",
+      "importance": 0.01632845839436727,
       "image": "/outputs/listing_churn_density/16.png"
     },
     {
       "rank": 17,
-      "feature": "host_neighbourhood",
-      "importance": 0.014712602694865677,
+      "feature": "host_listings_count",
+      "importance": 0.0156698222123499,
       "image": "/outputs/listing_churn_density/17.png"
     },
     {
       "rank": 18,
-      "feature": "instant_bookable",
-      "importance": 0.014577650560257987,
+      "feature": "host_neighbourhood",
+      "importance": 0.01500784204921199,
       "image": "/outputs/listing_churn_density/18.png"
     },
     {
       "rank": 19,
-      "feature": "review_scores_rating",
-      "importance": 0.014293306291078646,
+      "feature": "calculated_host_listings_count_private_rooms",
+      "importance": 0.014563567797349339,
       "image": "/outputs/listing_churn_density/19.png"
     },
     {
       "rank": 20,
-      "feature": "host_response_time",
-      "importance": 0.013897560597549027,
+      "feature": "host_response_rate",
+      "importance": 0.014463956019626297,
       "image": "/outputs/listing_churn_density/20.png"
     }
   ],

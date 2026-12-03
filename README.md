@@ -39,6 +39,20 @@ The final one-hot encoding section lists the categorical predictors used by
 the model, the number of generated indicator columns, and examples of those
 indicators. Categories with fewer than 25 training examples are grouped.
 
+Run `python3 neural_networks_clustering.py` for the instructor-style logistic
+regression and Keras neural-network comparison, SHAP feature summaries,
+numeric-feature exploration, K-means and hierarchical clustering, listing
+similarities, and KNN RMSE analysis. Results are saved in
+`outputs/neural_networks_clustering/`. The neural-network comparison uses a
+stratified 80/20 holdout; K-means uses up to 5,000 listings, hierarchical
+clustering and pairwise distances use up to 750, and KNN uses up to 7,500 so
+the similarity analyses remain practical. Clustering and similarity results
+are descriptive; the target measures absence from the September snapshot, not
+bookings or confirmed listing removals.
+The SHAP charts use 50 training listings as the background and limit each
+Kernel SHAP fit to five active one-hot/continuous features to keep explanations
+stable for the expanded feature matrix.
+
 To open the dashboard locally, start a static server from the project root:
 
 ```sh

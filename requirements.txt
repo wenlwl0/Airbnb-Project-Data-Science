@@ -6,3 +6,6 @@ six==1.17.0
 tzdata==2026.4
 matplotlib==3.9.4
 scikit-learn==1.6.1
+seaborn==0.13.2
+shap==0.48.0
+tensorflow==2.18.0

@@ -1,0 +1,4 @@
+model,roc_auc
+Logistic Regression,0.8580212767075063
+Simple NN,0.8728975924640905
+Extra NN,0.8737440618539858

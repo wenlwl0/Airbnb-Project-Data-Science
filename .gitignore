@@ -15,3 +15,6 @@ __pycache__/
 test.ipynb
 missing-id.ipynb
 todo
+
+# fatass file
+Datasets\cleaned.csv

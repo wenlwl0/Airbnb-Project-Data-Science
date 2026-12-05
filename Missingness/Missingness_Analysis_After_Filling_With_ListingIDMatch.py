@@ -10,7 +10,8 @@ import pandas as pd
 
 
 ROOT = Path(__file__).resolve().parent
-DEFAULT_DATASET_DIR = ROOT / "outputs" / "filled_datasets"
+PROJECT_ROOT = ROOT.parent
+DEFAULT_DATASET_DIR = PROJECT_ROOT / "Datasets" / "filled_datasets"
 DEFAULT_OUTPUT_DIR = DEFAULT_DATASET_DIR / "analysis"
 SNAPSHOTS = (
     ("Dec 2025", "listings_dec25_filled.csv"),

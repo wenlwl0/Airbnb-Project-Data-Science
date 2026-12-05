@@ -8,8 +8,9 @@ import pandas as pd
 
 
 ROOT = Path(__file__).resolve().parent
-RAW_DIR = ROOT / "Datasets"
-FILLED_DIR = ROOT / "outputs" / "filled_datasets"
+PROJECT_ROOT = ROOT.parent
+RAW_DIR = PROJECT_ROOT / "Datasets"
+FILLED_DIR = RAW_DIR / "filled_datasets"
 SNAPSHOTS = (
     ("Dec 2025", "listings_dec25.csv", "listings_dec25_filled.csv"),
     ("Mar 2026", "listings_march26.csv", "listings_march26_filled.csv"),

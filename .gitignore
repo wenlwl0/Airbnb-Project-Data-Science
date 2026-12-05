@@ -11,3 +11,7 @@ __pycache__/
 # Environment variables and secrets
 .env
 
+# chris's stuff
+test.ipynb
+missing-id.ipynb
+todo

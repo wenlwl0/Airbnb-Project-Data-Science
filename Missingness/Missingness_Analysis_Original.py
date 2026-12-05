@@ -67,6 +67,7 @@ def main() -> None:
     filled_all_null_columns: set[str] = set()
     new_column_nulls = 0
     per_snapshot: list[tuple[str, int, int, int, float]] = []
+    column_details: dict[str, list[dict[str, str]]] = {}
 
     for name, _, _ in SNAPSHOTS:
         raw_names, raw_counts, raw_rows = before_metrics[name]
@@ -86,6 +87,48 @@ def main() -> None:
             )
 
         newly_added = filled_set - raw_set
+        detail_rows: list[dict[str, str]] = []
+        for column in sorted(raw_set | filled_set):
+            raw_present = column in raw_set
+            filled_present = column in filled_set
+            raw_missing = int(raw_counts[column]) if raw_present else None
+            filled_missing = int(filled_counts[column]) if filled_present else None
+            if (
+                raw_missing == 0
+                and filled_missing == 0
+                and raw_present
+                and filled_present
+            ):
+                continue
+
+            if raw_missing is None:
+                change = "new column"
+                raw_rate = "ABSENT"
+            else:
+                change = f"{raw_missing - filled_missing:+,}"
+                raw_rate = f"{raw_missing / raw_rows:.3%}" if raw_rows else "N/A"
+            detail_rows.append(
+                {
+                    "column": column,
+                    "raw_missing": (
+                        f"{raw_missing:,}" if raw_missing is not None else "ABSENT"
+                    ),
+                    "raw_rate": raw_rate,
+                    "filled_missing": (
+                        f"{filled_missing:,}"
+                        if filled_missing is not None
+                        else "ABSENT"
+                    ),
+                    "filled_rate": (
+                        f"{filled_missing / filled_rows:.3%}"
+                        if filled_missing is not None and filled_rows
+                        else "N/A"
+                    ),
+                    "net_fewer": change,
+                }
+            )
+        column_details[name] = detail_rows
+
         raw_columns.update(raw_set)
         filled_columns.update(filled_set)
 
@@ -169,6 +212,15 @@ def main() -> None:
             f"{snapshot_reduced:>16,}{snapshot_rate:>14.1%}"
         )
 
+    print("\nMISSINGNESS BY SNAPSHOT AND COLUMN")
+    for name, _, _ in SNAPSHOTS:
+        print(f"\n{name}")
+        details = column_details[name]
+        if not details:
+            print("No missing values or schema differences.")
+        else:
+            print(pd.DataFrame(details).to_string(index=False))
+
     print(
         "\nSchema note: the filled snapshots now share "
         f"{len(filled_columns)} columns (raw union: {len(raw_columns)})."
@@ -178,6 +230,7 @@ def main() -> None:
             "Null cells in columns newly added to a snapshot are excluded "
             f"from the like-for-like totals: {new_column_nulls:,}."
         )
+    print("\nThis comparison is printed to the terminal; no report files were written.")
 
 
 if __name__ == "__main__":

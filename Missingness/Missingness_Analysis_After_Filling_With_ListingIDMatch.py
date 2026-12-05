@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import argparse
-import json
 from pathlib import Path
 
 import pandas as pd
@@ -12,7 +11,6 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent
 PROJECT_ROOT = ROOT.parent
 DEFAULT_DATASET_DIR = PROJECT_ROOT / "Datasets" / "filled_datasets"
-DEFAULT_OUTPUT_DIR = DEFAULT_DATASET_DIR / "analysis"
 SNAPSHOTS = (
     ("Dec 2025", "listings_dec25_filled.csv"),
     ("Mar 2026", "listings_march26_filled.csv"),
@@ -32,20 +30,12 @@ def parse_args() -> argparse.ArgumentParser:
         default=DEFAULT_DATASET_DIR,
         help="Directory containing the four filled listing CSVs.",
     )
-    parser.add_argument(
-        "--output-dir",
-        type=Path,
-        default=DEFAULT_OUTPUT_DIR,
-        help="Directory where analysis tables and summary are written.",
-    )
     return parser
 
 
 def main() -> None:
     args = parse_args().parse_args()
     dataset_dir = args.dataset_dir.resolve()
-    output_dir = args.output_dir.resolve()
-    output_dir.mkdir(parents=True, exist_ok=True)
 
     snapshot_columns: dict[str, list[str]] = {}
     snapshot_row_counts: dict[str, int] = {}
@@ -190,12 +180,6 @@ def main() -> None:
             ascending=[False, False, True],
         )
 
-    null_path = output_dir / "filled_dataset_null_analysis.csv"
-    mismatch_path = output_dir / "filled_dataset_column_mismatch_analysis.csv"
-    summary_path = output_dir / "filled_dataset_analysis_summary.json"
-    null_table.to_csv(null_path, index=False)
-    mismatch_table.to_csv(mismatch_path, index=False)
-
     summary = {
         "snapshots": [
             {
@@ -215,8 +199,6 @@ def main() -> None:
         "columns_absent_or_entirely_null_in_any_snapshot": len(mismatch_table),
         "remaining_null_cells": int(null_table["missing_count"].sum()),
     }
-    with summary_path.open("w", encoding="utf-8") as file:
-        json.dump(summary, file, indent=2)
 
     print("FILLED DATASET MISSINGNESS ANALYSIS")
     print("=" * 36)
@@ -245,11 +227,20 @@ def main() -> None:
                 ["column", "absent_from", "entirely_null_in"]
             ].to_string(index=False)
         )
+    else:
+        print("\nNo absent or entirely-null columns.")
 
-    print("\nAnalysis tables:")
-    print(f"- {null_path}")
-    print(f"- {mismatch_path}")
-    print(f"- {summary_path}")
+    print("\nMISSING VALUES BY SNAPSHOT AND COLUMN")
+    if null_table.empty:
+        print("No missing values found.")
+    else:
+        display_nulls = null_table.copy()
+        display_nulls["missing_rate"] = display_nulls["missing_rate"].map(
+            lambda rate: f"{rate:.3%}" if pd.notna(rate) else "N/A"
+        )
+        print(display_nulls.to_string(index=False))
+
+    print("\nThis analysis is printed to the terminal; no report files were written.")
 
 
 if __name__ == "__main__":

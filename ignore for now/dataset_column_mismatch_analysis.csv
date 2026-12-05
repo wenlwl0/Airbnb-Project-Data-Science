@@ -1,0 +1,21 @@
+column,present_count,present_in,absent_count,absent_from,entirely_null_count,entirely_null_in
+price_quote_checkin_date,3,"Mar 2026, Jun 2026, Sep 2026",1,Dec 2025,0,
+price_quote_checkout_date,3,"Mar 2026, Jun 2026, Sep 2026",1,Dec 2025,0,
+price_quote_price_per_night,3,"Mar 2026, Jun 2026, Sep 2026",1,Dec 2025,0,
+price_quote_raw,3,"Mar 2026, Jun 2026, Sep 2026",1,Dec 2025,0,
+price_quote_total_price,3,"Mar 2026, Jun 2026, Sep 2026",1,Dec 2025,0,
+calendar_updated,4,"Dec 2025, Mar 2026, Jun 2026, Sep 2026",0,,4,"Dec 2025, Mar 2026, Jun 2026, Sep 2026"
+host_acceptance_rate,4,"Dec 2025, Mar 2026, Jun 2026, Sep 2026",0,,3,"Mar 2026, Jun 2026, Sep 2026"
+host_neighbourhood,4,"Dec 2025, Mar 2026, Jun 2026, Sep 2026",0,,3,"Mar 2026, Jun 2026, Sep 2026"
+host_response_rate,4,"Dec 2025, Mar 2026, Jun 2026, Sep 2026",0,,3,"Mar 2026, Jun 2026, Sep 2026"
+host_response_time,4,"Dec 2025, Mar 2026, Jun 2026, Sep 2026",0,,3,"Mar 2026, Jun 2026, Sep 2026"
+host_since,4,"Dec 2025, Mar 2026, Jun 2026, Sep 2026",0,,3,"Mar 2026, Jun 2026, Sep 2026"
+host_thumbnail_url,4,"Dec 2025, Mar 2026, Jun 2026, Sep 2026",0,,3,"Mar 2026, Jun 2026, Sep 2026"
+host_total_listings_count,4,"Dec 2025, Mar 2026, Jun 2026, Sep 2026",0,,3,"Mar 2026, Jun 2026, Sep 2026"
+host_verifications,4,"Dec 2025, Mar 2026, Jun 2026, Sep 2026",0,,3,"Mar 2026, Jun 2026, Sep 2026"
+instant_bookable,4,"Dec 2025, Mar 2026, Jun 2026, Sep 2026",0,,3,"Mar 2026, Jun 2026, Sep 2026"
+neighborhood_overview,4,"Dec 2025, Mar 2026, Jun 2026, Sep 2026",0,,3,"Mar 2026, Jun 2026, Sep 2026"
+neighbourhood,4,"Dec 2025, Mar 2026, Jun 2026, Sep 2026",0,,3,"Mar 2026, Jun 2026, Sep 2026"
+bathrooms,4,"Dec 2025, Mar 2026, Jun 2026, Sep 2026",0,,1,Sep 2026
+estimated_revenue_l365d,4,"Dec 2025, Mar 2026, Jun 2026, Sep 2026",0,,1,Dec 2025
+price,4,"Dec 2025, Mar 2026, Jun 2026, Sep 2026",0,,1,Dec 2025

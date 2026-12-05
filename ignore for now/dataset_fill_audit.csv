@@ -1,0 +1,218 @@
+snapshot,column,column_added,missing_before,filled_count,remaining_missing,filled_from
+Dec 2025,bathrooms,False,14806,2337,12469,Mar 2026: 1633; Jun 2026: 704
+Dec 2025,bathrooms_text,False,108,15,93,Mar 2026: 1; Sep 2026: 14
+Dec 2025,bedrooms,False,6013,3603,2410,Mar 2026: 660; Jun 2026: 23; Sep 2026: 2920
+Dec 2025,beds,False,14891,8657,6234,Mar 2026: 1623; Jun 2026: 767; Sep 2026: 6267
+Dec 2025,calendar_updated,False,36261,0,36261,
+Dec 2025,description,False,1368,802,566,Mar 2026: 105; Jun 2026: 46; Sep 2026: 651
+Dec 2025,estimated_revenue_l365d,False,36261,20649,15612,Mar 2026: 19437; Jun 2026: 882; Sep 2026: 330
+Dec 2025,first_review,False,11349,890,10459,Mar 2026: 458; Jun 2026: 213; Sep 2026: 219
+Dec 2025,has_availability,False,5634,123,5511,Mar 2026: 80; Jun 2026: 25; Sep 2026: 18
+Dec 2025,host_about,False,15483,578,14905,Mar 2026: 224; Jun 2026: 271; Sep 2026: 83
+Dec 2025,host_acceptance_rate,False,14741,0,14741,
+Dec 2025,host_has_profile_pic,False,11,11,0,Mar 2026: 11
+Dec 2025,host_identity_verified,False,11,11,0,Mar 2026: 11
+Dec 2025,host_listings_count,False,11,11,0,Mar 2026: 11
+Dec 2025,host_location,False,7868,142,7726,Mar 2026: 76; Jun 2026: 41; Sep 2026: 25
+Dec 2025,host_name,False,11,11,0,Mar 2026: 11
+Dec 2025,host_neighbourhood,False,7379,0,7379,
+Dec 2025,host_picture_url,False,11,11,0,Mar 2026: 11
+Dec 2025,host_profile_id,False,405,383,22,Mar 2026: 1; Jun 2026: 2; Sep 2026: 380
+Dec 2025,host_profile_url,False,405,383,22,Mar 2026: 1; Jun 2026: 1; Sep 2026: 381
+Dec 2025,host_response_rate,False,15173,0,15173,
+Dec 2025,host_response_time,False,15173,0,15173,
+Dec 2025,host_since,False,11,0,11,
+Dec 2025,host_thumbnail_url,False,11,0,11,
+Dec 2025,host_total_listings_count,False,11,0,11,
+Dec 2025,host_verifications,False,11,0,11,
+Dec 2025,hosts_time_as_host_months,False,849,732,117,Mar 2026: 343; Jun 2026: 9; Sep 2026: 380
+Dec 2025,hosts_time_as_host_years,False,849,732,117,Mar 2026: 343; Jun 2026: 9; Sep 2026: 380
+Dec 2025,hosts_time_as_user_months,False,416,394,22,Mar 2026: 12; Jun 2026: 2; Sep 2026: 380
+Dec 2025,hosts_time_as_user_years,False,416,394,22,Mar 2026: 12; Jun 2026: 2; Sep 2026: 380
+Dec 2025,last_review,False,11349,890,10459,Mar 2026: 458; Jun 2026: 213; Sep 2026: 219
+Dec 2025,license,False,31233,82,31151,Mar 2026: 51; Jun 2026: 18; Sep 2026: 13
+Dec 2025,maximum_maximum_nights,False,4,4,0,Mar 2026: 4
+Dec 2025,maximum_minimum_nights,False,4,4,0,Mar 2026: 4
+Dec 2025,minimum_maximum_nights,False,4,4,0,Mar 2026: 4
+Dec 2025,minimum_minimum_nights,False,4,4,0,Mar 2026: 4
+Dec 2025,name,False,2,0,2,
+Dec 2025,neighborhood_overview,False,18131,0,18131,
+Dec 2025,neighbourhood,False,18130,0,18130,
+Dec 2025,price,False,36261,20649,15612,Mar 2026: 19437; Jun 2026: 882; Sep 2026: 330
+Dec 2025,price_quote_checkin_date,True,36261,21823,14438,Mar 2026: 20595; Jun 2026: 870; Sep 2026: 358
+Dec 2025,price_quote_checkout_date,True,36261,21823,14438,Mar 2026: 20595; Jun 2026: 870; Sep 2026: 358
+Dec 2025,price_quote_price_per_night,True,36261,20649,15612,Mar 2026: 19436; Jun 2026: 883; Sep 2026: 330
+Dec 2025,price_quote_raw,True,36261,21823,14438,Mar 2026: 20595; Jun 2026: 870; Sep 2026: 358
+Dec 2025,price_quote_total_price,True,36261,20649,15612,Mar 2026: 19436; Jun 2026: 883; Sep 2026: 330
+Dec 2025,review_scores_accuracy,False,11360,891,10469,Mar 2026: 459; Jun 2026: 213; Sep 2026: 219
+Dec 2025,review_scores_checkin,False,11364,891,10473,Mar 2026: 459; Jun 2026: 213; Sep 2026: 219
+Dec 2025,review_scores_cleanliness,False,11351,891,10460,Mar 2026: 459; Jun 2026: 213; Sep 2026: 219
+Dec 2025,review_scores_communication,False,11356,891,10465,Mar 2026: 459; Jun 2026: 213; Sep 2026: 219
+Dec 2025,review_scores_location,False,11367,891,10476,Mar 2026: 459; Jun 2026: 213; Sep 2026: 219
+Dec 2025,review_scores_rating,False,11349,890,10459,Mar 2026: 458; Jun 2026: 213; Sep 2026: 219
+Dec 2025,review_scores_value,False,11366,891,10475,Mar 2026: 459; Jun 2026: 213; Sep 2026: 219
+Dec 2025,reviews_per_month,False,11349,890,10459,Mar 2026: 458; Jun 2026: 213; Sep 2026: 219
+Mar 2026,bathrooms,False,15050,2895,12155,Dec 2025: 2103; Jun 2026: 792
+Mar 2026,bathrooms_text,False,106,14,92,Sep 2026: 14
+Mar 2026,bedrooms,False,6002,3732,2270,Dec 2025: 744; Jun 2026: 22; Sep 2026: 2966
+Mar 2026,beds,False,15207,9221,5986,Dec 2025: 2086; Jun 2026: 858; Sep 2026: 6277
+Mar 2026,calendar_updated,False,35979,0,35979,
+Mar 2026,description,False,1508,950,558,Dec 2025: 105; Jun 2026: 55; Sep 2026: 790
+Mar 2026,estimated_revenue_l365d,False,14544,931,13613,Jun 2026: 696; Sep 2026: 235
+Mar 2026,first_review,False,11154,764,10390,Dec 2025: 3; Jun 2026: 422; Sep 2026: 339
+Mar 2026,has_availability,False,5631,143,5488,Dec 2025: 90; Jun 2026: 32; Sep 2026: 21
+Mar 2026,host_about,False,15825,789,15036,Dec 2025: 362; Jun 2026: 313; Sep 2026: 114
+Mar 2026,host_acceptance_rate,False,35979,19515,16464,Dec 2025: 19515
+Mar 2026,host_has_profile_pic,False,590,588,2,Dec 2025: 455; Jun 2026: 1; Sep 2026: 132
+Mar 2026,host_identity_verified,False,590,588,2,Dec 2025: 455; Jun 2026: 1; Sep 2026: 132
+Mar 2026,host_is_superhost,False,590,588,2,Dec 2025: 455; Jun 2026: 1; Sep 2026: 132
+Mar 2026,host_listings_count,False,590,588,2,Dec 2025: 455; Jun 2026: 1; Sep 2026: 132
+Mar 2026,host_location,False,8061,109,7952,Dec 2025: 40; Jun 2026: 47; Sep 2026: 22
+Mar 2026,host_name,False,590,588,2,Dec 2025: 455; Jun 2026: 1; Sep 2026: 132
+Mar 2026,host_neighbourhood,False,35979,26855,9124,Dec 2025: 26855
+Mar 2026,host_picture_url,False,590,588,2,Dec 2025: 455; Jun 2026: 1; Sep 2026: 132
+Mar 2026,host_profile_id,False,590,566,24,Dec 2025: 51; Jun 2026: 3; Sep 2026: 512
+Mar 2026,host_profile_url,False,603,578,25,Dec 2025: 61; Jun 2026: 4; Sep 2026: 513
+Mar 2026,host_response_rate,False,35979,19015,16964,Dec 2025: 19015
+Mar 2026,host_response_time,False,35979,19015,16964,Dec 2025: 19015
+Mar 2026,host_since,False,35979,33801,2178,Dec 2025: 33801
+Mar 2026,host_thumbnail_url,False,35979,33801,2178,Dec 2025: 33801
+Mar 2026,host_total_listings_count,False,35979,33801,2178,Dec 2025: 33801
+Mar 2026,host_verifications,False,35979,33801,2178,Dec 2025: 33801
+Mar 2026,hosts_time_as_host_months,False,590,566,24,Dec 2025: 51; Jun 2026: 3; Sep 2026: 512
+Mar 2026,hosts_time_as_host_years,False,590,566,24,Dec 2025: 51; Jun 2026: 3; Sep 2026: 512
+Mar 2026,hosts_time_as_user_months,False,590,566,24,Dec 2025: 51; Jun 2026: 3; Sep 2026: 512
+Mar 2026,hosts_time_as_user_years,False,590,566,24,Dec 2025: 51; Jun 2026: 3; Sep 2026: 512
+Mar 2026,instant_bookable,False,35979,33812,2167,Dec 2025: 33812
+Mar 2026,last_review,False,11154,764,10390,Dec 2025: 3; Jun 2026: 422; Sep 2026: 339
+Mar 2026,license,False,30954,99,30855,Dec 2025: 47; Jun 2026: 38; Sep 2026: 14
+Mar 2026,maximum_maximum_nights,False,6,6,0,Dec 2025: 5; Sep 2026: 1
+Mar 2026,maximum_minimum_nights,False,6,6,0,Dec 2025: 5; Sep 2026: 1
+Mar 2026,maximum_nights,False,6,6,0,Dec 2025: 5; Sep 2026: 1
+Mar 2026,minimum_maximum_nights,False,6,6,0,Dec 2025: 5; Sep 2026: 1
+Mar 2026,minimum_minimum_nights,False,6,6,0,Dec 2025: 5; Sep 2026: 1
+Mar 2026,minimum_nights,False,6,6,0,Dec 2025: 5; Sep 2026: 1
+Mar 2026,name,False,2,0,2,
+Mar 2026,neighborhood_overview,False,35979,17285,18694,Dec 2025: 17285
+Mar 2026,neighbourhood,False,35979,17286,18693,Dec 2025: 17286
+Mar 2026,price,False,14544,931,13613,Jun 2026: 696; Sep 2026: 235
+Mar 2026,price_quote_checkin_date,False,13319,920,12399,Jun 2026: 669; Sep 2026: 251
+Mar 2026,price_quote_checkout_date,False,13319,920,12399,Jun 2026: 669; Sep 2026: 251
+Mar 2026,price_quote_price_per_night,False,14545,932,13613,Jun 2026: 697; Sep 2026: 235
+Mar 2026,price_quote_raw,False,13319,920,12399,Jun 2026: 669; Sep 2026: 251
+Mar 2026,price_quote_total_price,False,14545,932,13613,Jun 2026: 697; Sep 2026: 235
+Mar 2026,review_scores_accuracy,False,11164,764,10400,Dec 2025: 3; Jun 2026: 422; Sep 2026: 339
+Mar 2026,review_scores_checkin,False,11168,764,10404,Dec 2025: 3; Jun 2026: 422; Sep 2026: 339
+Mar 2026,review_scores_cleanliness,False,11155,764,10391,Dec 2025: 3; Jun 2026: 422; Sep 2026: 339
+Mar 2026,review_scores_communication,False,11160,764,10396,Dec 2025: 3; Jun 2026: 422; Sep 2026: 339
+Mar 2026,review_scores_location,False,11171,764,10407,Dec 2025: 3; Jun 2026: 422; Sep 2026: 339
+Mar 2026,review_scores_rating,False,11154,764,10390,Dec 2025: 3; Jun 2026: 422; Sep 2026: 339
+Mar 2026,review_scores_value,False,11170,764,10406,Dec 2025: 3; Jun 2026: 422; Sep 2026: 339
+Mar 2026,reviews_per_month,False,11154,764,10390,Dec 2025: 3; Jun 2026: 422; Sep 2026: 339
+Jun 2026,bathrooms,False,10112,3395,6717,Mar 2026: 2769; Dec 2025: 626
+Jun 2026,bathrooms_text,False,159,25,134,Mar 2026: 4; Sep 2026: 21
+Jun 2026,bedrooms,False,10973,10857,116,Mar 2026: 7140; Sep 2026: 3666; Dec 2025: 51
+Jun 2026,beds,False,9420,8981,439,Mar 2026: 2126; Sep 2026: 6717; Dec 2025: 138
+Jun 2026,calendar_updated,False,30259,0,30259,
+Jun 2026,description,False,902,740,162,Mar 2026: 75; Sep 2026: 665
+Jun 2026,estimated_revenue_l365d,False,8744,1025,7719,Mar 2026: 803; Sep 2026: 222
+Jun 2026,first_review,False,8559,581,7978,Mar 2026: 1; Sep 2026: 578; Dec 2025: 2
+Jun 2026,has_availability,False,347,27,320,Mar 2026: 7; Sep 2026: 9; Dec 2025: 11
+Jun 2026,host_about,False,12410,373,12037,Mar 2026: 41; Sep 2026: 313; Dec 2025: 19
+Jun 2026,host_acceptance_rate,False,30259,17693,12566,Dec 2025: 17693
+Jun 2026,host_has_profile_pic,False,349,349,0,Mar 2026: 6; Sep 2026: 343
+Jun 2026,host_identity_verified,False,349,349,0,Mar 2026: 6; Sep 2026: 343
+Jun 2026,host_is_superhost,False,349,349,0,Mar 2026: 6; Sep 2026: 343
+Jun 2026,host_listings_count,False,349,349,0,Mar 2026: 6; Sep 2026: 343
+Jun 2026,host_location,False,7162,74,7088,Mar 2026: 34; Sep 2026: 27; Dec 2025: 13
+Jun 2026,host_name,False,349,349,0,Mar 2026: 6; Sep 2026: 343
+Jun 2026,host_neighbourhood,False,30259,21196,9063,Dec 2025: 21196
+Jun 2026,host_picture_url,False,349,349,0,Mar 2026: 6; Sep 2026: 343
+Jun 2026,host_profile_id,False,349,349,0,Mar 2026: 6; Sep 2026: 343
+Jun 2026,host_profile_url,False,349,349,0,Mar 2026: 6; Sep 2026: 343
+Jun 2026,host_response_rate,False,30259,17291,12968,Dec 2025: 17291
+Jun 2026,host_response_time,False,30259,17291,12968,Dec 2025: 17291
+Jun 2026,host_since,False,30259,26470,3789,Dec 2025: 26470
+Jun 2026,host_thumbnail_url,False,30259,26470,3789,Dec 2025: 26470
+Jun 2026,host_total_listings_count,False,30259,26470,3789,Dec 2025: 26470
+Jun 2026,host_verifications,False,30259,26470,3789,Dec 2025: 26470
+Jun 2026,hosts_time_as_host_months,False,349,349,0,Mar 2026: 6; Sep 2026: 343
+Jun 2026,hosts_time_as_host_years,False,349,349,0,Mar 2026: 6; Sep 2026: 343
+Jun 2026,hosts_time_as_user_months,False,349,349,0,Mar 2026: 6; Sep 2026: 343
+Jun 2026,hosts_time_as_user_years,False,349,349,0,Mar 2026: 6; Sep 2026: 343
+Jun 2026,instant_bookable,False,30259,26477,3782,Dec 2025: 26477
+Jun 2026,last_review,False,8559,581,7978,Mar 2026: 1; Sep 2026: 578; Dec 2025: 2
+Jun 2026,license,False,24973,83,24890,Mar 2026: 19; Sep 2026: 35; Dec 2025: 29
+Jun 2026,maximum_maximum_nights,False,2,2,0,Mar 2026: 2
+Jun 2026,maximum_minimum_nights,False,2,2,0,Mar 2026: 2
+Jun 2026,maximum_nights,False,2,2,0,Mar 2026: 2
+Jun 2026,minimum_maximum_nights,False,2,2,0,Mar 2026: 2
+Jun 2026,minimum_minimum_nights,False,2,2,0,Mar 2026: 2
+Jun 2026,minimum_nights,False,2,2,0,Mar 2026: 2
+Jun 2026,name,False,1,0,1,
+Jun 2026,neighborhood_overview,False,30259,14156,16103,Dec 2025: 14156
+Jun 2026,neighbourhood,False,30259,14157,16102,Dec 2025: 14157
+Jun 2026,price,False,8744,1025,7719,Mar 2026: 803; Sep 2026: 222
+Jun 2026,price_quote_checkin_date,False,7581,1032,6549,Mar 2026: 798; Sep 2026: 234
+Jun 2026,price_quote_checkout_date,False,7581,1032,6549,Mar 2026: 798; Sep 2026: 234
+Jun 2026,price_quote_price_per_night,False,8745,1026,7719,Mar 2026: 804; Sep 2026: 222
+Jun 2026,price_quote_raw,False,7581,1032,6549,Mar 2026: 798; Sep 2026: 234
+Jun 2026,price_quote_total_price,False,8745,1026,7719,Mar 2026: 804; Sep 2026: 222
+Jun 2026,review_scores_accuracy,False,8565,581,7984,Mar 2026: 1; Sep 2026: 578; Dec 2025: 2
+Jun 2026,review_scores_checkin,False,8567,581,7986,Mar 2026: 1; Sep 2026: 578; Dec 2025: 2
+Jun 2026,review_scores_cleanliness,False,8559,581,7978,Mar 2026: 1; Sep 2026: 578; Dec 2025: 2
+Jun 2026,review_scores_communication,False,8562,581,7981,Mar 2026: 1; Sep 2026: 578; Dec 2025: 2
+Jun 2026,review_scores_location,False,8568,581,7987,Mar 2026: 1; Sep 2026: 578; Dec 2025: 2
+Jun 2026,review_scores_rating,False,8559,581,7978,Mar 2026: 1; Sep 2026: 578; Dec 2025: 2
+Jun 2026,review_scores_value,False,8568,581,7987,Mar 2026: 1; Sep 2026: 578; Dec 2025: 2
+Jun 2026,reviews_per_month,False,8559,581,7978,Mar 2026: 1; Sep 2026: 578; Dec 2025: 2
+Sep 2026,bathrooms,False,29918,21746,8172,Jun 2026: 18183; Mar 2026: 2865; Dec 2025: 698
+Sep 2026,bathrooms_text,False,107,4,103,Mar 2026: 4
+Sep 2026,bedrooms,False,39,36,3,Mar 2026: 32; Dec 2025: 4
+Sep 2026,beds,False,1154,581,573,Jun 2026: 112; Mar 2026: 402; Dec 2025: 67
+Sep 2026,calendar_updated,False,29918,0,29918,
+Sep 2026,description,False,146,7,139,Jun 2026: 7
+Sep 2026,estimated_revenue_l365d,False,10512,2754,7758,Jun 2026: 2280; Mar 2026: 474
+Sep 2026,first_review,False,8114,2,8112,Dec 2025: 2
+Sep 2026,has_availability,False,347,34,313,Jun 2026: 20; Mar 2026: 3; Dec 2025: 11
+Sep 2026,host_about,False,12024,63,11961,Jun 2026: 16; Mar 2026: 29; Dec 2025: 18
+Sep 2026,host_acceptance_rate,False,29918,16841,13077,Dec 2025: 16841
+Sep 2026,host_location,False,7239,44,7195,Jun 2026: 20; Mar 2026: 14; Dec 2025: 10
+Sep 2026,host_neighbourhood,False,29918,20218,9700,Dec 2025: 20218
+Sep 2026,host_response_rate,False,29918,16423,13495,Dec 2025: 16423
+Sep 2026,host_response_time,False,29918,16423,13495,Dec 2025: 16423
+Sep 2026,host_since,False,29918,25384,4534,Dec 2025: 25384
+Sep 2026,host_thumbnail_url,False,29918,25384,4534,Dec 2025: 25384
+Sep 2026,host_total_listings_count,False,29918,25384,4534,Dec 2025: 25384
+Sep 2026,host_verifications,False,29918,25384,4534,Dec 2025: 25384
+Sep 2026,hosts_time_as_host_months,False,2,2,0,Jun 2026: 2
+Sep 2026,hosts_time_as_host_years,False,2,2,0,Jun 2026: 2
+Sep 2026,hosts_time_as_user_months,False,2,2,0,Jun 2026: 2
+Sep 2026,hosts_time_as_user_years,False,2,2,0,Jun 2026: 2
+Sep 2026,instant_bookable,False,29918,25391,4527,Dec 2025: 25391
+Sep 2026,last_review,False,8114,2,8112,Dec 2025: 2
+Sep 2026,license,False,24791,79,24712,Jun 2026: 20; Mar 2026: 19; Dec 2025: 40
+Sep 2026,maximum_maximum_nights,False,8,8,0,Jun 2026: 7; Mar 2026: 1
+Sep 2026,maximum_minimum_nights,False,8,8,0,Jun 2026: 7; Mar 2026: 1
+Sep 2026,maximum_nights,False,8,8,0,Jun 2026: 7; Mar 2026: 1
+Sep 2026,minimum_maximum_nights,False,8,8,0,Jun 2026: 7; Mar 2026: 1
+Sep 2026,minimum_minimum_nights,False,8,8,0,Jun 2026: 7; Mar 2026: 1
+Sep 2026,minimum_nights,False,8,8,0,Jun 2026: 7; Mar 2026: 1
+Sep 2026,name,False,1,0,1,
+Sep 2026,neighborhood_overview,False,29918,13571,16347,Dec 2025: 13571
+Sep 2026,neighbourhood,False,29918,13572,16346,Dec 2025: 13572
+Sep 2026,price,False,10512,2754,7758,Jun 2026: 2280; Mar 2026: 474
+Sep 2026,price_quote_checkin_date,False,7718,1279,6439,Jun 2026: 922; Mar 2026: 357
+Sep 2026,price_quote_checkout_date,False,7718,1279,6439,Jun 2026: 922; Mar 2026: 357
+Sep 2026,price_quote_price_per_night,False,10513,2755,7758,Jun 2026: 2281; Mar 2026: 474
+Sep 2026,price_quote_raw,False,7718,1279,6439,Jun 2026: 922; Mar 2026: 357
+Sep 2026,price_quote_total_price,False,10513,2755,7758,Jun 2026: 2281; Mar 2026: 474
+Sep 2026,review_scores_accuracy,False,8120,2,8118,Dec 2025: 2
+Sep 2026,review_scores_checkin,False,8122,2,8120,Dec 2025: 2
+Sep 2026,review_scores_cleanliness,False,8114,2,8112,Dec 2025: 2
+Sep 2026,review_scores_communication,False,8117,2,8115,Dec 2025: 2
+Sep 2026,review_scores_location,False,8123,2,8121,Dec 2025: 2
+Sep 2026,review_scores_rating,False,8114,2,8112,Dec 2025: 2
+Sep 2026,review_scores_value,False,8123,2,8121,Dec 2025: 2
+Sep 2026,reviews_per_month,False,8114,2,8112,Dec 2025: 2
+Sep 2026,source,False,21012,19627,1385,Jun 2026: 19166; Mar 2026: 355; Dec 2025: 106

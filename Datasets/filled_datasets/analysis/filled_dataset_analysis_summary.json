@@ -1,0 +1,33 @@
+{
+  "snapshots": [
+    {
+      "name": "Dec 2025",
+      "filename": "listings_dec25_filled.csv",
+      "row_count": 36261,
+      "column_count": 90
+    },
+    {
+      "name": "Mar 2026",
+      "filename": "listings_march26_filled.csv",
+      "row_count": 35979,
+      "column_count": 90
+    },
+    {
+      "name": "Jun 2026",
+      "filename": "listings_june26_filled.csv",
+      "row_count": 30259,
+      "column_count": 90
+    },
+    {
+      "name": "Sep 2026",
+      "filename": "listings_sep26_filled.csv",
+      "row_count": 29918,
+      "column_count": 90
+    }
+  ],
+  "union_column_count": 90,
+  "common_column_count": 90,
+  "snapshot_columns_with_nulls": 174,
+  "columns_absent_or_entirely_null_in_any_snapshot": 1,
+  "remaining_null_cells": 1469073
+}

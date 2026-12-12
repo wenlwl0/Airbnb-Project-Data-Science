@@ -1,4 +1,4 @@
-"""Analyze missing values and column consistency in the filled listing datasets."""
+"""Analyze missing values and column consistency in the original listing datasets."""
 
 from __future__ import annotations
 
@@ -10,25 +10,25 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent
 PROJECT_ROOT = ROOT.parent
-DEFAULT_DATASET_DIR = PROJECT_ROOT / "Datasets" / "filled_datasets"
+DEFAULT_DATASET_DIR = PROJECT_ROOT / "Datasets"
 SNAPSHOTS = (
-    ("Dec 2025", "listings_dec25_filled.csv"),
-    ("Mar 2026", "listings_march26_filled.csv"),
-    ("Jun 2026", "listings_june26_filled.csv"),
-    ("Sep 2026", "listings_sep26_filled.csv"),
+    ("Dec 2025", "listings_dec25.csv"),
+    ("Mar 2026", "listings_march26.csv"),
+    ("Jun 2026", "listings_june26.csv"),
+    ("Sep 2026", "listings_sep26.csv"),
 )
 NA_VALUES = ["", " ", "NA", "N/A", "null", "None", "NaN", "nan"]
 
 
 def parse_args() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="Analyze null values and schema consistency in filled datasets."
+        description="Analyze null values and schema consistency in original datasets."
     )
     parser.add_argument(
         "--dataset-dir",
         type=Path,
         default=DEFAULT_DATASET_DIR,
-        help="Directory containing the four filled listing CSVs.",
+        help="Directory containing the four original listing CSVs.",
     )
     return parser
 
@@ -44,7 +44,7 @@ def main() -> None:
     for snapshot_name, filename in SNAPSHOTS:
         path = dataset_dir / filename
         if not path.is_file():
-            raise FileNotFoundError(f"Required filled snapshot not found: {path}")
+            raise FileNotFoundError(f"Required original snapshot not found: {path}")
 
         columns = [
             str(column).strip()
@@ -200,8 +200,8 @@ def main() -> None:
         "remaining_null_cells": int(null_table["missing_count"].sum()),
     }
 
-    print("FILLED DATASET MISSINGNESS ANALYSIS")
-    print("=" * 36)
+    print("ORIGINAL DATASET MISSINGNESS ANALYSIS")
+    print("=" * 39)
     for snapshot in summary["snapshots"]:
         print(
             f"- {snapshot['name']}: {snapshot['row_count']:,} rows, "

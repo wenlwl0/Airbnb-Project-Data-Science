@@ -6,6 +6,14 @@ generate the top-20 and all-feature importance charts, feature-distribution
 report, geography charts, amenity charts, dashboard data, and listing-pattern
 frequency CSV in `outputs/`.
 
+Run `python3 text_analysis.py` to compare host-grouped June-to-September
+disappearance models using structured predictors, June descriptions with
+TF-IDF, and both together. It writes held-out ROC-AUC/average-precision
+metrics and per-term coefficients/stability across host-grouped training folds
+to `outputs/text_analysis/`. TF-IDF is fitted on training hosts only. The
+outcome means absent from the September snapshot, not confirmed permanent
+removal.
+
 All analyses share one listing-level cohort built by
 `01_feature_engineering.ipynb` and `listing_churn_analysis.py`. A listing is
 excluded if it disappears and later reappears, or if it first appears in the
@@ -85,4 +93,5 @@ To open the dashboard locally, start a static server from the project root:
 python3 -m http.server 8000
 ```
 
-Then visit `http://localhost:8000/`.
+Then visit `http://localhost:8000/` for the full dashboard or
+`http://localhost:8000/text-analysis.html` for the TF-IDF description analysis.

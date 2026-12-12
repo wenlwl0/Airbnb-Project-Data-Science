@@ -1,0 +1,241 @@
+model,fold,direction,term,coefficient
+text_only,1,lower_absence_association,chelsea,-3.006962812606825
+text_only,1,lower_absence_association,east,-2.310215203028329
+text_only,1,lower_absence_association,studio apartment,-1.9261875725918194
+text_only,1,lower_absence_association,line,-1.803357340009653
+text_only,1,lower_absence_association,nice,-1.7999651162691066
+text_only,1,lower_absence_association,rooms,-1.7905242905324033
+text_only,1,lower_absence_association,hosting,-1.7790755731865404
+text_only,1,lower_absence_association,welcome home,-1.7473231810156213
+text_only,1,lower_absence_association,home,-1.6961396333676895
+text_only,1,lower_absence_association,away,-1.6711987639766186
+text_only,1,lower_absence_association,cooking,-1.6483761830751695
+text_only,1,lower_absence_association,property,-1.6326561964414295
+text_only,1,lower_absence_association,furnished studio,-1.6315923194423751
+text_only,1,lower_absence_association,airy,-1.5912102129458645
+text_only,1,lower_absence_association,south,-1.579166900805019
+text_only,1,lower_absence_association,townhouse,-1.5724093966161001
+text_only,1,lower_absence_association,booking,-1.5617316499324172
+text_only,1,lower_absence_association,br bedroom,-1.524434313073495
+text_only,1,lower_absence_association,heart brooklyn,-1.4814227217473075
+text_only,1,lower_absence_association,east home,-1.4531337148672194
+text_only,1,lower_absence_association,doorman,-1.4504419250732037
+text_only,1,lower_absence_association,stay br,-1.4446079288319649
+text_only,1,lower_absence_association,traveler,-1.3996527323841508
+text_only,1,lower_absence_association,conveniently located,-1.3954086866978577
+text_only,1,lower_absence_association,hidden,-1.3896901451595238
+text_only,1,lower_absence_association,home br,-1.3711010301996405
+text_only,1,lower_absence_association,vibe,-1.3708633761515678
+text_only,1,lower_absence_association,facing,-1.3679439844541563
+text_only,1,lower_absence_association,relaxing,-1.3604759655892178
+text_only,1,lower_absence_association,light filled,-1.357720111674879
+text_only,1,higher_absence_association,room available,5.627705661645965
+text_only,1,higher_absence_association,luxury,2.935597331256764
+text_only,1,higher_absence_association,need,2.4811319402813576
+text_only,1,higher_absence_association,perfect,2.353184267946405
+text_only,1,higher_absence_association,practical,2.3050873840980928
+text_only,1,higher_absence_association,hill home,2.271209247053956
+text_only,1,higher_absence_association,date,2.2358815957234195
+text_only,1,higher_absence_association,landmarks,2.194150339938847
+text_only,1,higher_absence_association,furnished unfurnished,2.151495121622854
+text_only,1,higher_absence_association,comes,2.1214507931600353
+text_only,1,higher_absence_association,time date,2.060580870551283
+text_only,1,higher_absence_association,unfurnished time,2.060580870551283
+text_only,1,higher_absence_association,apartment rent,2.005526199827012
+text_only,1,higher_absence_association,bedroom ridgewood,1.9904622237164558
+text_only,1,higher_absence_association,unfurnished,1.987626547091885
+text_only,1,higher_absence_association,workspace,1.9875013879569292
+text_only,1,higher_absence_association,private studio,1.9603362339824346
+text_only,1,higher_absence_association,additional,1.9317085334123603
+text_only,1,higher_absence_association,signature memory,1.9290817841218681
+text_only,1,higher_absence_association,rules,1.9241636384496343
+text_only,1,higher_absence_association,like,1.912712428486382
+text_only,1,higher_absence_association,fee,1.9026355162257622
+text_only,1,higher_absence_association,ridgewood,1.8684019120566757
+text_only,1,higher_absence_association,glossy room,1.852781885814237
+text_only,1,higher_absence_association,glossy,1.821822946323682
+text_only,1,higher_absence_association,alphabet city,1.8065593855922133
+text_only,1,higher_absence_association,adorable,1.7969711155771602
+text_only,1,higher_absence_association,train block,1.79584955152151
+text_only,1,higher_absence_association,basement,1.7927504142156805
+text_only,1,higher_absence_association,apartment shared,1.7876405767801713
+text_only,2,lower_absence_association,apt,-2.0245029739498372
+text_only,2,lower_absence_association,come,-2.005198887651237
+text_only,2,lower_absence_association,apartment,-1.8857818482528448
+text_only,2,lower_absence_association,line,-1.8595330833182455
+text_only,2,lower_absence_association,queens,-1.8079926911454554
+text_only,2,lower_absence_association,away,-1.7437613994209924
+text_only,2,lower_absence_association,br room,-1.7290281610849638
+text_only,2,lower_absence_association,rooms,-1.6631124508114372
+text_only,2,lower_absence_association,decor,-1.6259013657512495
+text_only,2,lower_absence_association,bedford,-1.5791583602559942
+text_only,2,lower_absence_association,nice,-1.5624867053589604
+text_only,2,lower_absence_association,amenities,-1.5541885259023283
+text_only,2,lower_absence_association,express,-1.5481359488100093
+text_only,2,lower_absence_association,little,-1.5349205504936083
+text_only,2,lower_absence_association,cable,-1.501939219981566
+text_only,2,lower_absence_association,excellent,-1.489856099328565
+text_only,2,lower_absence_association,traveler,-1.4612962989217244
+text_only,2,lower_absence_association,studio apartment,-1.45064567400949
+text_only,2,lower_absence_association,tub,-1.4375358218943655
+text_only,2,lower_absence_association,young,-1.4008675533069053
+text_only,2,lower_absence_association,heart bushwick,-1.3705814409444539
+text_only,2,lower_absence_association,enjoy stylish,-1.3634342088580795
+text_only,2,lower_absence_association,towels,-1.3564285935316704
+text_only,2,lower_absence_association,welcome home,-1.3240831919154628
+text_only,2,lower_absence_association,hosting,-1.3175363512401543
+text_only,2,lower_absence_association,gardens,-1.3109063132895644
+text_only,2,lower_absence_association,large living,-1.3065568037182758
+text_only,2,lower_absence_association,separate entrance,-1.2982729957293488
+text_only,2,lower_absence_association,library,-1.2813117722414211
+text_only,2,lower_absence_association,facing,-1.2640683258713596
+text_only,2,higher_absence_association,room available,4.723939992983353
+text_only,2,higher_absence_association,luxury,2.886938169828567
+text_only,2,higher_absence_association,practical,2.471823774463267
+text_only,2,higher_absence_association,additional,2.3454220112575
+text_only,2,higher_absence_association,park br,2.2618272110624598
+text_only,2,higher_absence_association,professional,2.236459488917419
+text_only,2,higher_absence_association,date,2.225867810519912
+text_only,2,higher_absence_association,available,2.18684010963785
+text_only,2,higher_absence_association,alive,2.1678814065379055
+text_only,2,higher_absence_association,flushing,2.061611500005811
+text_only,2,higher_absence_association,fast wi,2.0102009830023118
+text_only,2,higher_absence_association,apartment rent,1.9726608166033373
+text_only,2,higher_absence_association,br close,1.9326897331653674
+text_only,2,higher_absence_association,furnished unfurnished,1.9244299916204448
+text_only,2,higher_absence_association,workspace,1.921303752641546
+text_only,2,higher_absence_association,retreat,1.8882772390575329
+text_only,2,higher_absence_association,know,1.8705934914921805
+text_only,2,higher_absence_association,unfurnished,1.8675152138670852
+text_only,2,higher_absence_association,storage,1.8546128067376502
+text_only,2,higher_absence_association,quintessential,1.848672246070786
+text_only,2,higher_absence_association,time date,1.8254364541902277
+text_only,2,higher_absence_association,unfurnished time,1.8254364541902277
+text_only,2,higher_absence_association,high,1.8164508190185173
+text_only,2,higher_absence_association,safe neighborhood,1.7814069788262543
+text_only,2,higher_absence_association,bright,1.7730588851296412
+text_only,2,higher_absence_association,layout,1.7127377905530266
+text_only,2,higher_absence_association,furnishing,1.6919797796964657
+text_only,2,higher_absence_association,summer,1.6917439739989848
+text_only,2,higher_absence_association,welcoming,1.6871347858440016
+text_only,2,higher_absence_association,dekalb,1.6528232807832002
+text_only,3,lower_absence_association,away,-2.2524856469748156
+text_only,3,lower_absence_association,rooms,-2.1969814295980687
+text_only,3,lower_absence_association,rental,-1.9987583636980255
+text_only,3,lower_absence_association,downtown,-1.9859701697431131
+text_only,3,lower_absence_association,couch,-1.7712669915574346
+text_only,3,lower_absence_association,apartment,-1.721671960931282
+text_only,3,lower_absence_association,public,-1.691007931565799
+text_only,3,lower_absence_association,amenities,-1.6675765164876566
+text_only,3,lower_absence_association,subway,-1.6484023917056048
+text_only,3,lower_absence_association,sized,-1.6185121664660398
+text_only,3,lower_absence_association,furnished studio,-1.6119142398539574
+text_only,3,lower_absence_association,express,-1.600687712317733
+text_only,3,lower_absence_association,south,-1.566371684414694
+text_only,3,lower_absence_association,young,-1.5542809508241089
+text_only,3,lower_absence_association,views city,-1.5383175609639528
+text_only,3,lower_absence_association,east home,-1.5108861786428647
+text_only,3,lower_absence_association,nice,-1.4566871476418202
+text_only,3,lower_absence_association,lovely,-1.4200068900999159
+text_only,3,lower_absence_association,cozy apartment,-1.4051058177249245
+text_only,3,lower_absence_association,skyline views,-1.396472732238135
+text_only,3,lower_absence_association,property,-1.3811671459840016
+text_only,3,lower_absence_association,outdoor,-1.3661291255481638
+text_only,3,lower_absence_association,elegant,-1.365040557107611
+text_only,3,lower_absence_association,mile,-1.3493487145947534
+text_only,3,lower_absence_association,balcony views,-1.3478889783648194
+text_only,3,lower_absence_association,shop,-1.3331647431371296
+text_only,3,lower_absence_association,restored,-1.3256417821575432
+text_only,3,lower_absence_association,welcome home,-1.3163706076265265
+text_only,3,lower_absence_association,large living,-1.311254123420477
+text_only,3,lower_absence_association,cable,-1.3060302848651033
+text_only,3,higher_absence_association,room available,5.17862838771872
+text_only,3,higher_absence_association,luxury,2.680419043755614
+text_only,3,higher_absence_association,hill home,2.3672331101106105
+text_only,3,higher_absence_association,need,2.345725382314896
+text_only,3,higher_absence_association,storage,2.25009494083035
+text_only,3,higher_absence_association,date,2.2235782980299645
+text_only,3,higher_absence_association,alive,2.1405035038231572
+text_only,3,higher_absence_association,bedroom ridgewood,2.0835886522420894
+text_only,3,higher_absence_association,beautifully decorated,2.0610500875937494
+text_only,3,higher_absence_association,adorable,2.051014265989257
+text_only,3,higher_absence_association,workspace,2.0325932018259882
+text_only,3,higher_absence_association,apartment rent,1.997014266882344
+text_only,3,higher_absence_association,unfurnished,1.9919764229955779
+text_only,3,higher_absence_association,astoria,1.9616559379805396
+text_only,3,higher_absence_association,layout,1.9538295097724927
+text_only,3,higher_absence_association,furnished unfurnished,1.9347623012826645
+text_only,3,higher_absence_association,private studio,1.9060003981300118
+text_only,3,higher_absence_association,min manhattan,1.891354344592683
+text_only,3,higher_absence_association,twin,1.8851397300807444
+text_only,3,higher_absence_association,time date,1.8510920420003871
+text_only,3,higher_absence_association,unfurnished time,1.8510920420003871
+text_only,3,higher_absence_association,nolita,1.8223966377176986
+text_only,3,higher_absence_association,international,1.7727530760476633
+text_only,3,higher_absence_association,genuinely,1.7548777724977822
+text_only,3,higher_absence_association,foot,1.7543379281788751
+text_only,3,higher_absence_association,alphabet,1.753696843042055
+text_only,3,higher_absence_association,alphabet city,1.753696843042055
+text_only,3,higher_absence_association,traveling,1.7497162308118113
+text_only,3,higher_absence_association,retreat,1.7494426399951115
+text_only,3,higher_absence_association,complete,1.731239803231379
+text_only,4,lower_absence_association,rooms,-2.6870170982133357
+text_only,4,lower_absence_association,nice,-1.951799403485826
+text_only,4,lower_absence_association,east,-1.832304569809491
+text_only,4,lower_absence_association,cable,-1.7996744070115014
+text_only,4,lower_absence_association,provides,-1.7738963727200838
+text_only,4,lower_absence_association,studio,-1.752018160024876
+text_only,4,lower_absence_association,accessible,-1.6903097705212122
+text_only,4,lower_absence_association,facing,-1.671608509273197
+text_only,4,lower_absence_association,subway,-1.6692734777334295
+text_only,4,lower_absence_association,share,-1.6640540453697594
+text_only,4,lower_absence_association,couples,-1.6578307937323458
+text_only,4,lower_absence_association,br bedroom,-1.6569707905825195
+text_only,4,lower_absence_association,sized,-1.6469847775913782
+text_only,4,lower_absence_association,10 minute,-1.6298801696567617
+text_only,4,lower_absence_association,furnished studio,-1.6135324821126058
+text_only,4,lower_absence_association,east home,-1.5932245098686462
+text_only,4,lower_absence_association,visiting,-1.565841799603132
+text_only,4,lower_absence_association,studio apartment,-1.5411631249239126
+text_only,4,lower_absence_association,chelsea,-1.5092905593114738
+text_only,4,lower_absence_association,comforts,-1.5032276199025505
+text_only,4,lower_absence_association,suite,-1.4496688861044111
+text_only,4,lower_absence_association,manhattan br,-1.4268331245096735
+text_only,4,lower_absence_association,west historic,-1.367704297912611
+text_only,4,lower_absence_association,excellent,-1.3486036296064572
+text_only,4,lower_absence_association,little,-1.3477100964047248
+text_only,4,lower_absence_association,away subway,-1.3437638706014385
+text_only,4,lower_absence_association,gardens,-1.3346695042925207
+text_only,4,lower_absence_association,vintage,-1.3346609101729066
+text_only,4,lower_absence_association,away,-1.3343432505146935
+text_only,4,lower_absence_association,soho,-1.3324042775025187
+text_only,4,higher_absence_association,need,2.6825674820151515
+text_only,4,higher_absence_association,luxury,2.638417962334203
+text_only,4,higher_absence_association,hill home,2.465723057916791
+text_only,4,higher_absence_association,flushing,2.310043103100019
+text_only,4,higher_absence_association,nolita,2.101676067071711
+text_only,4,higher_absence_association,practical,2.083271373764768
+text_only,4,higher_absence_association,beautifully decorated,2.0318300857788603
+text_only,4,higher_absence_association,layout,1.9844411003953462
+text_only,4,higher_absence_association,apartment heart,1.983021267766235
+text_only,4,higher_absence_association,bedroom ridgewood,1.977455859472988
+text_only,4,higher_absence_association,stylish,1.9766926338806847
+text_only,4,higher_absence_association,ridgewood,1.9239163322328974
+text_only,4,higher_absence_association,complete,1.8935477708425834
+text_only,4,higher_absence_association,short,1.876153554708398
+text_only,4,higher_absence_association,alphabet city,1.866736563043318
+text_only,4,higher_absence_association,rockefeller center,1.8467609628516863
+text_only,4,higher_absence_association,closet br,1.8418419681769063
+text_only,4,higher_absence_association,alphabet,1.8411275624506642
+text_only,4,higher_absence_association,freshly,1.8186153207884583
+text_only,4,higher_absence_association,apartment luxury,1.7983337727101913
+text_only,4,higher_absence_association,seeking,1.7965347016214352
+text_only,4,higher_absence_association,freshly renovated,1.7931449222351126
+text_only,4,higher_absence_association,basement,1.7640542160598498
+text_only,4,higher_absence_association,enjoy nyc,1.7569162841903974
+text_only,4,higher_absence_association,bedroom unit,1.7386971507609195
+text_only,4,higher_absence_association,apartment west,1.7384895890740342
+text_only,4,higher_absence_association,jmz train,1.7335311817276684
+text_only,4,higher_absence_association,station 15,1.7253802255264628
+text_only,4,higher_absence_association,views located,1.7183633207103013
+text_only,4,higher_absence_association,details,1.7159573585551755

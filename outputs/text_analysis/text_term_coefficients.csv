@@ -1,0 +1,121 @@
+model,term,coefficient
+text_only,rooms,-2.4131611429954605
+text_only,away,-1.9994467288267832
+text_only,nice,-1.9437134108161132
+text_only,furnished studio,-1.8429212382195164
+text_only,chelsea,-1.782180739301164
+text_only,studio apartment,-1.7564276327752426
+text_only,cable,-1.7527129319530745
+text_only,welcome home,-1.6925351571131888
+text_only,east,-1.6640623372862604
+text_only,line,-1.6217192124716102
+text_only,hosting,-1.609929654915351
+text_only,facing,-1.60716310280995
+text_only,sized,-1.5984499927244293
+text_only,express,-1.578651255560848
+text_only,elegant,-1.5758284057509466
+text_only,br room,-1.571634143352991
+text_only,east home,-1.5674957259267244
+text_only,young,-1.5654877683080295
+text_only,apartment,-1.55737176184317
+text_only,subway,-1.555150599776954
+text_only,little,-1.5467663885393275
+text_only,br bedroom,-1.5222183024262796
+text_only,excellent,-1.4977563023880962
+text_only,mile,-1.4930585491281816
+text_only,downtown,-1.485724445120366
+text_only,traveler,-1.4722080680006757
+text_only,south,-1.4617775011956935
+text_only,visiting,-1.4600415325848268
+text_only,bedford,-1.4589372604677948
+text_only,amenities,-1.455724862490779
+text_only,room available,5.3241886604550395
+text_only,luxury,3.133404635700968
+text_only,hill home,2.5006423552578405
+text_only,need,2.4418754932957887
+text_only,practical,2.361633795236426
+text_only,date,2.275653122456984
+text_only,apartment rent,2.2321251528429253
+text_only,alive,2.222229747436888
+text_only,bedroom ridgewood,2.165245010099773
+text_only,workspace,2.150194755896478
+text_only,flushing,2.12724511957041
+text_only,storage,2.1111121067083065
+text_only,additional,2.1043388946659753
+text_only,layout,2.083998370712913
+text_only,furnished unfurnished,2.020680319883228
+text_only,signature memory,2.015576917645996
+text_only,beautifully decorated,1.996390679885547
+text_only,professional,1.970063188161105
+text_only,time date,1.9609458194359002
+text_only,unfurnished time,1.9609458194359002
+text_only,fast wi,1.9220866136042307
+text_only,retreat,1.9092817877901518
+text_only,adorable,1.8829889393179748
+text_only,unfurnished,1.8778947167365145
+text_only,renovated kitchen,1.817852941635899
+text_only,fee,1.8089261308691402
+text_only,genuinely,1.8007279994933467
+text_only,ridgewood,1.7740517075994113
+text_only,glossy room,1.7737616528359368
+text_only,fully equipped,1.7704904243733102
+combined,rooms,-2.5663441959201165
+combined,chelsea,-1.662446167450847
+combined,home,-1.634345901621015
+combined,downtown,-1.5877586924389988
+combined,express,-1.5496995997577758
+combined,br room,-1.4847522354457534
+combined,share,-1.4788599526983257
+combined,bath,-1.461892180391136
+combined,subway,-1.363999353838212
+combined,away,-1.3503945238836772
+combined,welcome home,-1.3228408357303636
+combined,hosting,-1.3082248251194024
+combined,br bedroom,-1.3080884026972028
+combined,gardens,-1.3068892432622112
+combined,line,-1.2906052232606855
+combined,south,-1.2723896476001098
+combined,amenities,-1.2706678443915675
+combined,visiting,-1.2435096061337592
+combined,nice,-1.2284330947576867
+combined,heart,-1.2213756445945914
+combined,shared apartment,-1.2133038211579128
+combined,large living,-1.1827690494004612
+combined,sized,-1.1762482853015073
+combined,riverside,-1.1742698076166143
+combined,booking,-1.1733345775416923
+combined,library,-1.1684471422816833
+combined,memorial,-1.1552645649755613
+combined,vibe,-1.1550460633583068
+combined,rental,-1.1501376562198184
+combined,mile,-1.140214090387218
+combined,room available,3.5641863647662073
+combined,luxury,2.5971096013607045
+combined,sunlight,2.1162777586324535
+combined,need,2.0228335288075137
+combined,bedroom ridgewood,1.8475898965887905
+combined,professional,1.7946596423531351
+combined,renovated kitchen,1.792555892024976
+combined,relax peaceful,1.7516867117579031
+combined,genuinely,1.720314675753328
+combined,date,1.6605673594833021
+combined,spacious modern,1.653737922191377
+combined,room quiet,1.648992156066595
+combined,storage,1.64191418653065
+combined,apartment rent,1.6271466180510958
+combined,fully equipped,1.6208787849813862
+combined,practical,1.6091867969125129
+combined,retreat,1.599813388034398
+combined,alive,1.5880098697414748
+combined,safe neighborhood,1.5843706282138195
+combined,district furnished,1.569437563556845
+combined,financial district,1.5448113330901396
+combined,station 15,1.5307384264653598
+combined,beautifully decorated,1.5282896427723798
+combined,hill home,1.5235116539316955
+combined,additional,1.5136838860422033
+combined,financial,1.5051942949873742
+combined,located close,1.5032618746686934
+combined,nestled,1.494904800148977
+combined,train block,1.4937535337399506
+combined,25,1.4873539360174635

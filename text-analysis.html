@@ -183,6 +183,44 @@
         margin-top: -1px;
       }
 
+      .period-selector {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin: 24px 0 14px;
+      }
+
+      .period-selector p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .period-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+      }
+
+      .period-tab {
+        padding: 8px 11px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fff;
+        color: var(--muted);
+        cursor: pointer;
+        font: inherit;
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      .period-tab[aria-selected="true"] {
+        border-color: var(--navy);
+        background: var(--navy);
+        color: #fff;
+      }
+
       .metric,
       .panel {
         border: 1px solid var(--line);
@@ -502,6 +540,11 @@
         .terms-grid {
           grid-template-columns: 1fr;
         }
+
+        .period-selector {
+          align-items: flex-start;
+          flex-direction: column;
+        }
       }
 
       @media (max-width: 480px) {
@@ -567,14 +610,14 @@
         <div class="hero-content">
           <div>
             <p class="eyebrow">Description signals / TF-IDF</p>
-            <h1>Can listing descriptions signal disappearance?</h1>
+            <h1>Do listing descriptions signal disappearance?</h1>
             <p class="hero-copy">
-              We used June listing descriptions to test whether wording predicts
-              which listing IDs are missing from the September snapshot. Hosts
-              stay together when splitting the data.
+              Compare descriptions from three baseline snapshots to determine
+              whether wording predicts which listing IDs are missing in
+              September. Hosts stay together when splitting the data.
             </p>
             <div class="period">
-              June 2026 <span aria-hidden="true">→</span> September 2026
+              <span id="periodLabel">December, March, or June 2026 → September 2026</span>
             </div>
           </div>
           <aside class="hero-note">
@@ -587,15 +630,21 @@
     </header>
 
     <main class="shell">
+      <div class="period-selector">
+        <p>Choose a baseline to inspect its cohort and stable text terms:</p>
+        <div class="period-tabs" id="periodTabs" role="tablist" aria-label="Baseline snapshot">
+          <span class="loading">Loading baseline periods…</span>
+        </div>
+      </div>
       <section class="metrics" aria-label="Analysis summary">
         <article class="metric">
-          <span class="metric-label">June listing cohort</span>
-          <strong class="metric-value" id="cohortCount">30,259</strong>
-          <span class="metric-note">Listings observed in June</span>
+          <span class="metric-label">Baseline listing cohort</span>
+          <strong class="metric-value" id="cohortCount">--</strong>
+          <span class="metric-note" id="cohortNote">Listings observed at selected baseline</span>
         </article>
         <article class="metric metric-risk">
           <span class="metric-label">Absent in September</span>
-          <strong class="metric-value" id="absenceRate">8.2%</strong>
+          <strong class="metric-value" id="absenceRate">--</strong>
           <span class="metric-note">Snapshot absence, not confirmed removal</span>
         </article>
         <article class="metric metric-text">
@@ -606,7 +655,7 @@
         <article class="metric">
           <span class="metric-label">Description-only average precision</span>
           <strong class="metric-value" id="textAp">--</strong>
-          <span class="metric-note">Compared with the 8.2% absence rate</span>
+          <span class="metric-note" id="textApNote">Compared with the selected period's absence rate</span>
         </article>
       </section>
 
@@ -614,31 +663,33 @@
         <div class="section-heading">
           <div>
             <h2 id="model-heading">Does text improve the model?</h2>
-            <p>All scores are measured on the same host-grouped holdout.</p>
+            <p>All nine scores use the same host-grouped holdout within each baseline window.</p>
           </div>
         </div>
         <article class="panel">
           <div class="panel-head">
-            <h3>Model comparison</h3>
-            <p>Average precision is especially useful here because disappearance is the minority outcome.</p>
+            <h3>Model comparison across all baseline windows</h3>
+            <p>Average precision is especially useful when disappearance is the minority outcome.</p>
           </div>
           <div class="model-table-wrap">
             <table class="model-table">
               <thead>
                 <tr>
+                  <th scope="col">Baseline</th>
+                  <th scope="col">Absent in Sep</th>
                   <th scope="col">Model</th>
                   <th scope="col">ROC-AUC</th>
                   <th scope="col">Average precision</th>
                 </tr>
               </thead>
               <tbody id="modelRows">
-                <tr><td class="loading" colspan="3">Loading model results…</td></tr>
+                <tr><td class="loading" colspan="5">Loading model results…</td></tr>
               </tbody>
             </table>
           </div>
           <div class="base-rate">
             <span class="base-dot" aria-hidden="true"></span>
-            <span>Average precision reference: the 8.2% outcome prevalence.</span>
+            <span id="baseRateText">Average precision reference: the outcome prevalence shown in the table.</span>
           </div>
         </article>
       </section>
@@ -647,7 +698,7 @@
         <div class="section-heading">
           <div>
             <h2 id="terms-heading">Words that recur across folds</h2>
-            <p>Top TF-IDF terms from the text-only model, shown only when they appeared in at least two training folds.</p>
+            <p id="termWindowLabel">Top TF-IDF terms from the selected baseline, shown when they recur across training folds.</p>
           </div>
         </div>
         <div class="terms-grid">
@@ -688,7 +739,7 @@
           <div class="explain">
             <div class="explain-card">
               <strong>Consistent timing</strong>
-              <p>Every description comes from June. The target is whether that June listing ID is absent in September.</p>
+              <p id="baselineMethod">Each description is taken from its selected baseline snapshot. The target is whether that listing ID is absent in September.</p>
             </div>
             <div class="explain-card">
               <strong>Leakage-aware evaluation</strong>
@@ -703,7 +754,7 @@
     </main>
 
     <footer>
-      <div class="shell">Airbnb listing presence analysis · June and September 2026 snapshots</div>
+      <div class="shell">Airbnb listing presence analysis · December, March, and June baselines compared with September 2026</div>
     </footer>
 
     <script>
@@ -797,10 +848,64 @@
             track.append(fill);
             const meta = document.createElement("span");
             meta.className = "term-meta";
-            meta.textContent = `${term.fold_count}/4 folds`;
+            meta.textContent = `${term.fold_count}/3 folds`;
             meta.title = `Mean coefficient in top-ranked folds: ${Number(term.mean_top_fold_coefficient).toFixed(2)}`;
             row.append(name, track, meta);
             return row;
+          }),
+        );
+      }
+
+      const periodLabels = {
+        "Dec 2025": "December 2025",
+        "Mar 2026": "March 2026",
+        "Jun 2026": "June 2026",
+      };
+      const modelLabels = {
+        structured_only: "Structured only",
+        text_only: "TF-IDF text only",
+        combined: "Structured + text",
+      };
+      const periodOrder = ["Dec 2025", "Mar 2026", "Jun 2026"];
+
+      function renderModelRows(models) {
+        const modelRows = document.querySelector("#modelRows");
+        modelRows.replaceChildren(
+          ...models.map((model) => {
+            const row = document.createElement("tr");
+            const baseline = document.createElement("td");
+            baseline.textContent = periodLabels[model.baseline_snapshot];
+            const absence = document.createElement("td");
+            absence.textContent = `${(Number(model.absence_rate) * 100).toFixed(1)}%`;
+            const name = document.createElement("td");
+            name.className = "model-name";
+            name.textContent = modelLabels[model.model] || model.model;
+            row.append(baseline, absence, name);
+            const rocCell = document.createElement("td");
+            rocCell.append(renderMetricBar(model.roc_auc, 1));
+            const averagePrecisionCell = document.createElement("td");
+            averagePrecisionCell.append(
+              renderMetricBar(model.average_precision, 0.2, "ap"),
+            );
+            row.append(rocCell, averagePrecisionCell);
+            return row;
+          }),
+        );
+      }
+
+      function renderPeriodTabs(periods, onSelect) {
+        const container = document.querySelector("#periodTabs");
+        container.replaceChildren(
+          ...periods.map((period) => {
+            const button = document.createElement("button");
+            button.className = "period-tab";
+            button.type = "button";
+            button.role = "tab";
+            button.dataset.period = period;
+            button.setAttribute("aria-selected", "false");
+            button.textContent = `${periodLabels[period]} → September 2026`;
+            button.addEventListener("click", () => onSelect(period));
+            return button;
           }),
         );
       }
@@ -811,56 +916,104 @@
             loadCsv("outputs/text_analysis/model_comparison.csv"),
             loadCsv("outputs/text_analysis/text_term_stability.csv"),
           ]);
-          const modelLabels = {
-            structured_only: "Structured only",
-            text_only: "TF-IDF text only",
-            combined: "Structured + text",
-          };
-          const modelRows = document.querySelector("#modelRows");
-          modelRows.replaceChildren(
-            ...models.map((model) => {
-              const row = document.createElement("tr");
-              const name = document.createElement("td");
-              name.className = "model-name";
-              name.textContent = modelLabels[model.model] || model.model;
-              row.append(name);
-              row.append(renderMetricBar(model.roc_auc, 1));
-              row.append(renderMetricBar(model.average_precision, 0.2, "ap"));
-              return row;
-            }),
+          const periods = periodOrder.filter((period) =>
+            models.some((model) => model.baseline_snapshot === period),
           );
-          const textModel = models.find((model) => model.model === "text_only");
-          const structuredModel = models.find(
-            (model) => model.model === "structured_only",
+          if (!periods.length) {
+            throw new Error("No baseline period results were found.");
+          }
+          const modelOrder = ["structured_only", "text_only", "combined"];
+          models.sort(
+            (left, right) =>
+              periodOrder.indexOf(left.baseline_snapshot) -
+                periodOrder.indexOf(right.baseline_snapshot) ||
+              modelOrder.indexOf(left.model) - modelOrder.indexOf(right.model),
           );
-          if (textModel && structuredModel) {
-            document.querySelector("#textAuc").textContent = metricFormat(textModel.roc_auc);
-            document.querySelector("#textAp").textContent = metricFormat(
-              textModel.average_precision,
+          renderModelRows(models);
+
+          function selectPeriod(period) {
+            const periodModels = models.filter(
+              (model) => model.baseline_snapshot === period,
             );
+            const textModel = periodModels.find(
+              (model) => model.model === "text_only",
+            );
+            const structuredModel = periodModels.find(
+              (model) => model.model === "structured_only",
+            );
+            if (!textModel || !structuredModel) {
+              throw new Error(`Incomplete model results for ${period}.`);
+            }
+
+            const dateLabel = periodLabels[period];
+            document.querySelector("#periodLabel").textContent =
+              `${dateLabel} → September 2026`;
+            document.querySelector("#cohortCount").textContent =
+              Number(textModel.cohort_count).toLocaleString("en-US");
+            document.querySelector("#cohortNote").textContent =
+              `Listings observed in ${dateLabel}`;
+            document.querySelector("#absenceRate").textContent =
+              `${(Number(textModel.absence_rate) * 100).toFixed(1)}%`;
+            document.querySelector("#textAuc").textContent =
+              metricFormat(textModel.roc_auc);
+            document.querySelector("#textAp").textContent =
+              metricFormat(textModel.average_precision);
+            document.querySelector("#textApNote").textContent =
+              `Compared with ${(
+                Number(textModel.absence_rate) * 100
+              ).toFixed(1)}% absence prevalence`;
+            document.querySelector("#termWindowLabel").textContent =
+              `Top TF-IDF terms from the ${dateLabel} baseline, shown when they recur across training folds.`;
+            document.querySelector("#baselineMethod").textContent =
+              `Each description is taken from the ${dateLabel} snapshot. The target is whether that listing ID is absent in September.`;
+
+            const combinedModel = periodModels.find(
+              (model) => model.model === "combined",
+            );
+            if (!combinedModel) {
+              throw new Error(`Combined model results are missing for ${period}.`);
+            }
             const difference =
-              Number(textModel.average_precision) -
+              Number(combinedModel.average_precision) -
               Number(structuredModel.average_precision);
             document.querySelector("#heroFinding").textContent =
-              difference < 0 ? "Text adds little signal" : "Text adds useful signal";
+              `${difference >= 0 ? "+" : ""}${difference.toFixed(3)} AP`;
             document.querySelector("#heroFindingDetail").textContent =
-              `${Math.abs(difference).toFixed(3)} average-precision ${difference < 0 ? "below" : "above"} the structured model on held-out hosts.`;
+              `Change from adding TF-IDF to structured features for ${dateLabel}.`;
+
+            document.querySelectorAll(".period-tab").forEach((button) => {
+              button.setAttribute(
+                "aria-selected",
+                String(button.dataset.period === period),
+              );
+            });
+            renderTermList(
+              "higherTerms",
+              terms.filter(
+                (term) =>
+                  term.baseline_snapshot === period &&
+                  term.direction === "higher_absence_association",
+              ),
+              "up",
+            );
+            renderTermList(
+              "lowerTerms",
+              terms.filter(
+                (term) =>
+                  term.baseline_snapshot === period &&
+                  term.direction === "lower_absence_association",
+              ),
+              "down",
+            );
           }
-          renderTermList(
-            "higherTerms",
-            terms.filter((term) => term.direction === "higher_absence_association"),
-            "up",
-          );
-          renderTermList(
-            "lowerTerms",
-            terms.filter((term) => term.direction === "lower_absence_association"),
-            "down",
-          );
+
+          renderPeriodTabs(periods, selectPeriod);
+          selectPeriod(periods.includes("Jun 2026") ? "Jun 2026" : periods[0]);
         } catch (error) {
           const errorRow = document.createElement("tr");
           const errorCell = document.createElement("td");
           errorCell.className = "error";
-          errorCell.colSpan = 3;
+          errorCell.colSpan = 5;
           errorCell.textContent = error.message;
           errorRow.append(errorCell);
           document.querySelector("#modelRows").replaceChildren(errorRow);

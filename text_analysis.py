@@ -1,4 +1,4 @@
-"""Analyze whether June listing descriptions predict September disappearance."""
+"""Analyze whether listing descriptions predict September disappearance."""
 
 from __future__ import annotations
 
@@ -20,7 +20,11 @@ import listing_churn_analysis as churn_analysis
 
 
 ROOT = Path(__file__).resolve().parent
-JUNE_PATH = ROOT / "Datasets" / "listings_june26.csv"
+BASELINE_SNAPSHOTS = (
+    ("Dec 2025", ROOT / "Datasets" / "listings_dec25.csv"),
+    ("Mar 2026", ROOT / "Datasets" / "listings_march26.csv"),
+    ("Jun 2026", ROOT / "Datasets" / "listings_june26.csv"),
+)
 SEPTEMBER_PATH = ROOT / "Datasets" / "listings_sep26.csv"
 DEFAULT_OUTPUT_DIR = ROOT / "outputs" / "text_analysis"
 RANDOM_STATE = 42
@@ -35,21 +39,23 @@ def _validated_ids(values: pd.Series, snapshot_name: str) -> pd.Series:
     return ids
 
 
-def build_june_september_cohort(
-    june_data: pd.DataFrame,
+def build_baseline_followup_cohort(
+    baseline_data: pd.DataFrame,
     september_ids: pd.Series,
+    *,
+    baseline_name: str,
 ) -> pd.DataFrame:
-    """Label June listings by whether their IDs are absent from September."""
+    """Label baseline listings by whether their IDs are absent in September."""
     required_columns = {"id", "host_id", "description"}
-    missing_columns = required_columns - set(june_data.columns)
+    missing_columns = required_columns - set(baseline_data.columns)
     if missing_columns:
         raise ValueError(
-            "June snapshot is missing required columns: "
+            f"{baseline_name} snapshot is missing required columns: "
             f"{', '.join(sorted(missing_columns))}"
         )
 
-    cohort = june_data.copy()
-    cohort["id"] = _validated_ids(cohort["id"], "June")
+    cohort = baseline_data.copy()
+    cohort["id"] = _validated_ids(cohort["id"], baseline_name)
     followup_ids = _validated_ids(september_ids, "September")
     cohort["churn"] = (~cohort["id"].isin(set(followup_ids))).astype("int8")
     return cohort
@@ -71,9 +77,9 @@ def _build_model(
                     strip_accents="unicode",
                     stop_words="english",
                     ngram_range=(1, 2),
-                    min_df=5,
+                    min_df=10,
                     max_df=0.95,
-                    max_features=50_000,
+                    max_features=20_000,
                     sublinear_tf=True,
                 ),
                 "description",
@@ -179,9 +185,10 @@ def _cross_validated_text_terms(
     x_train: pd.DataFrame,
     y_train: pd.Series,
     groups_train: pd.Series,
+    baseline_snapshot: str,
 ) -> pd.DataFrame:
     splitter = StratifiedGroupKFold(
-        n_splits=4,
+        n_splits=3,
         shuffle=True,
         random_state=RANDOM_STATE,
     )
@@ -198,33 +205,36 @@ def _cross_validated_text_terms(
             include_text=True,
         )
         model.fit(fold_x[["description"]], fold_y)
-        fold_tables.append(_top_text_coefficients(model, "text_only", fold))
+        coefficients = _top_text_coefficients(model, "text_only", fold)
+        coefficients.insert(0, "baseline_snapshot", baseline_snapshot)
+        fold_tables.append(coefficients)
     return pd.concat(fold_tables, ignore_index=True)
 
 
-def run_analysis(output_dir: Path = DEFAULT_OUTPUT_DIR) -> pd.DataFrame:
-    """Train and evaluate text-only, structured-only, and combined models."""
-    for path in (JUNE_PATH, SEPTEMBER_PATH):
-        if not path.is_file():
-            raise FileNotFoundError(f"Required listing snapshot not found: {path}")
-
-    june_data = pd.read_csv(
-        JUNE_PATH,
+def _analyze_baseline(
+    baseline_snapshot: str,
+    baseline_path: Path,
+    september_ids: pd.Series,
+) -> tuple[list[dict[str, object]], pd.DataFrame]:
+    baseline_data = pd.read_csv(
+        baseline_path,
         dtype={"id": "string", "host_id": "string"},
         low_memory=False,
     )
-    september_ids = pd.read_csv(
-        SEPTEMBER_PATH,
-        usecols=["id"],
-        dtype={"id": "string"},
-    )["id"]
-    cohort = build_june_september_cohort(june_data, september_ids)
+    cohort = build_baseline_followup_cohort(
+        baseline_data,
+        september_ids,
+        baseline_name=baseline_snapshot,
+    )
     if cohort["churn"].nunique() != 2:
-        raise ValueError("June-to-September cohort must contain both outcome classes.")
+        raise ValueError(
+            f"{baseline_snapshot}-to-September cohort must contain both "
+            "outcome classes."
+        )
 
     cohort, _ = churn_analysis.clean_listing_snapshot(
         cohort,
-        snapshot_name="Jun 2026",
+        snapshot_name=baseline_snapshot,
     )
     cohort = cohort.reset_index(drop=True)
     cohort["description"] = (
@@ -281,17 +291,53 @@ def run_analysis(output_dir: Path = DEFAULT_OUTPUT_DIR) -> pd.DataFrame:
         else:
             model.fit(x_train, y_train)
             probabilities = model.predict_proba(x_test)[:, 1]
-        results.append(_metrics(model_name, y_test, probabilities))
+        results.append(
+            {
+                "baseline_snapshot": baseline_snapshot,
+                "cohort_count": len(cohort),
+                "absence_rate": float(target.mean()),
+                "train_count": len(train_indices),
+                "test_count": len(test_indices),
+                **_metrics(model_name, y_test, probabilities),
+            }
+        )
 
     groups = churn_analysis.listing_host_groups(cohort)
     fold_coefficients = _cross_validated_text_terms(
         x_train,
         y_train,
         groups.iloc[train_indices].reset_index(drop=True),
+        baseline_snapshot,
     )
+    return results, fold_coefficients
+
+
+def run_analysis(output_dir: Path = DEFAULT_OUTPUT_DIR) -> pd.DataFrame:
+    """Compare December, March, and June baseline snapshots against September."""
+    for _, path in (*BASELINE_SNAPSHOTS, ("Sep 2026", SEPTEMBER_PATH)):
+        if not path.is_file():
+            raise FileNotFoundError(f"Required listing snapshot not found: {path}")
+
+    september_ids = pd.read_csv(
+        SEPTEMBER_PATH,
+        usecols=["id"],
+        dtype={"id": "string"},
+    )["id"]
+    results: list[dict[str, object]] = []
+    coefficient_tables: list[pd.DataFrame] = []
+    for baseline_snapshot, baseline_path in BASELINE_SNAPSHOTS:
+        baseline_results, fold_coefficients = _analyze_baseline(
+            baseline_snapshot,
+            baseline_path,
+            september_ids,
+        )
+        results.extend(baseline_results)
+        coefficient_tables.append(fold_coefficients)
+
+    fold_coefficients = pd.concat(coefficient_tables, ignore_index=True)
     term_stability = (
         fold_coefficients.groupby(
-            ["model", "direction", "term"],
+            ["baseline_snapshot", "model", "direction", "term"],
             as_index=False,
         )
         .agg(
@@ -304,14 +350,24 @@ def run_analysis(output_dir: Path = DEFAULT_OUTPUT_DIR) -> pd.DataFrame:
             term_stability.loc[
                 term_stability["direction"] == "higher_absence_association"
             ].sort_values(
-                ["model", "fold_count", "mean_top_fold_coefficient"],
-                ascending=[True, False, False],
+                [
+                    "baseline_snapshot",
+                    "model",
+                    "fold_count",
+                    "mean_top_fold_coefficient",
+                ],
+                ascending=[True, True, False, False],
             ),
             term_stability.loc[
                 term_stability["direction"] == "lower_absence_association"
             ].sort_values(
-                ["model", "fold_count", "mean_top_fold_coefficient"],
-                ascending=[True, False, True],
+                [
+                    "baseline_snapshot",
+                    "model",
+                    "fold_count",
+                    "mean_top_fold_coefficient",
+                ],
+                ascending=[True, True, False, True],
             ),
         ],
         ignore_index=True,
@@ -329,14 +385,8 @@ def run_analysis(output_dir: Path = DEFAULT_OUTPUT_DIR) -> pd.DataFrame:
         index=False,
     )
 
-    print("JUNE DESCRIPTION -> SEPTEMBER LISTING PRESENCE")
-    print("=" * 47)
-    print(f"June listings: {len(cohort):,}")
-    print(f"Churn rate (absent in September): {target.mean():.1%}")
-    print(
-        f"Host-grouped holdout: {len(train_indices):,} train / "
-        f"{len(test_indices):,} test listings"
-    )
+    print("BASELINE DESCRIPTION -> SEPTEMBER LISTING PRESENCE")
+    print("=" * 52)
     print("\nHeld-out model comparison")
     print(
         results_frame.to_string(
@@ -351,8 +401,8 @@ def run_analysis(output_dir: Path = DEFAULT_OUTPUT_DIR) -> pd.DataFrame:
 def parse_args() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description=(
-            "Test whether June listing descriptions predict absence "
-            "from the September snapshot."
+            "Compare December, March, and June listing descriptions as "
+            "predictors of absence from the September snapshot."
         )
     )
     parser.add_argument(

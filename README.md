@@ -6,13 +6,13 @@ generate the top-20 and all-feature importance charts, feature-distribution
 report, geography charts, amenity charts, dashboard data, and listing-pattern
 frequency CSV in `outputs/`.
 
-Run `python3 text_analysis.py` to compare host-grouped June-to-September
-disappearance models using structured predictors, June descriptions with
-TF-IDF, and both together. It writes held-out ROC-AUC/average-precision
-metrics and per-term coefficients/stability across host-grouped training folds
-to `outputs/text_analysis/`. TF-IDF is fitted on training hosts only. The
-outcome means absent from the September snapshot, not confirmed permanent
-removal.
+Run `python3 text_analysis.py` to compare December-, March-, and June-to-
+September disappearance models using structured predictors, descriptions with
+TF-IDF, and both together. Each baseline uses its own snapshot and host-grouped
+holdout; TF-IDF is fitted on training hosts only. Held-out ROC-AUC/average-
+precision metrics and per-term coefficient stability across host-grouped
+training folds are written to `outputs/text_analysis/`. Absence means not
+observed in the September snapshot, not confirmed permanent removal.
 
 All analyses share one listing-level cohort built by
 `01_feature_engineering.ipynb` and `listing_churn_analysis.py`. A listing is

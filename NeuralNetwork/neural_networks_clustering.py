@@ -11,6 +11,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from matplotlib.patches import Patch
 from scipy.cluster.hierarchy import dendrogram, linkage
 from sklearn.cluster import AgglomerativeClustering, KMeans
 from sklearn.compose import ColumnTransformer
@@ -308,32 +309,112 @@ def _plot_feature_exploration(
         figsize=(21, row_count * 2.6),
     )
     for axis, column in zip(axes.flat, columns):
-        numeric_features[column].dropna().hist(ax=axis, bins=30)
-        axis.set_title(column, fontsize=8)
+        observed_counts = []
+        for outcome, label in ((0, "Retained"), (1, "Churned")):
+            values = numeric_features.loc[target.eq(outcome), column].dropna()
+            observed_counts.append(len(values))
+            if values.empty:
+                continue
+            axis.hist(
+                values,
+                bins=30,
+                density=True,
+                alpha=0.42,
+                color=churn_analysis.CLASS_COLORS[outcome],
+                label=f"{label} (n={len(values):,})",
+            )
+            axis.axvline(
+                values.median(),
+                color=churn_analysis.CLASS_COLORS[outcome],
+                linestyle=":",
+                linewidth=1.1,
+            )
+        axis.set_title(
+            f"{column}\nRetained n={observed_counts[0]:,}; "
+            f"Churned n={observed_counts[1]:,}",
+            fontsize=8,
+        )
         axis.tick_params(labelsize=7)
+        axis.grid(axis="y", alpha=0.18)
     for axis in axes.flat[len(columns) :]:
         axis.axis("off")
-    figure.suptitle("Selected Pre-September Listing Feature Distributions")
-    figure.tight_layout()
+    figure.suptitle(
+        "Numeric features by September outcome · eligible four-snapshot cohort\n"
+        "Selected pre-September rows; dotted lines show outcome-group medians",
+    )
+    figure.legend(
+        handles=[
+            Patch(
+                color=churn_analysis.CLASS_COLORS[0],
+                alpha=0.5,
+                label="Retained (green)",
+            ),
+            Patch(
+                color=churn_analysis.CLASS_COLORS[1],
+                alpha=0.5,
+                label="Churned (red)",
+            ),
+        ],
+        loc="upper right",
+        ncol=2,
+    )
+    figure.tight_layout(rect=(0, 0, 1, 0.94))
     figure.savefig(OUTPUT_DIR / "numeric_feature_histograms.png", dpi=160)
     plt.close(figure)
 
-    correlations = numeric_features.corr().fillna(0)
+    correlation_columns = [
+        column
+        for column in columns
+        if numeric_features[column].nunique(dropna=True) > 1
+    ]
+    if not correlation_columns:
+        raise ValueError("No varying numeric features are available for correlation analysis.")
+    correlations = numeric_features[correlation_columns].corr()
     figure, axis = plt.subplots(figsize=(15, 12))
-    image = axis.imshow(correlations, cmap="RdBu_r", vmin=-1, vmax=1)
-    axis.set_xticks(range(len(columns)), labels=columns, rotation=90, fontsize=6)
-    axis.set_yticks(range(len(columns)), labels=columns, fontsize=6)
-    axis.set_title("Correlations Between Numeric Listing Features")
+    image = axis.imshow(correlations.fillna(0), cmap="RdBu_r", vmin=-1, vmax=1)
+    axis.set_xticks(
+        range(len(correlation_columns)),
+        labels=correlation_columns,
+        rotation=90,
+        fontsize=6,
+    )
+    axis.set_yticks(
+        range(len(correlation_columns)),
+        labels=correlation_columns,
+        fontsize=6,
+    )
+    axis.set_title(
+        "Pearson correlations · numeric features from the eligible "
+        "four-snapshot cohort",
+    )
     figure.colorbar(image, ax=axis, shrink=0.75)
     figure.tight_layout()
     figure.savefig(OUTPUT_DIR / "numeric_feature_correlations.png", dpi=160)
     plt.close(figure)
 
     figure, axis = plt.subplots(figsize=(7, 4))
-    target.value_counts().sort_index().plot(kind="bar", ax=axis)
-    axis.set_xticks([0, 1], labels=["Retained", "Absent in Sep 2026"], rotation=0)
+    counts = target.value_counts().reindex([0, 1], fill_value=0)
+    axis.bar(
+        [0, 1],
+        counts.to_numpy(),
+        color=[
+            churn_analysis.CLASS_COLORS[0],
+            churn_analysis.CLASS_COLORS[1],
+        ],
+    )
+    axis.set_xticks([0, 1], labels=["Retained", "Churned"], rotation=0)
     axis.set_ylabel("Listings")
-    axis.set_title("September 2026 Listing Presence Outcome")
+    axis.set_title("September 2026 outcome · eligible four-snapshot cohort")
+    for outcome, count in counts.items():
+        axis.text(
+            outcome,
+            count,
+            f"{count:,} ({count / len(target):.1%})",
+            ha="center",
+            va="bottom",
+        )
+    axis.set_ylim(0, max(counts.to_numpy()) * 1.12)
+    axis.grid(axis="y", alpha=0.2)
     figure.tight_layout()
     figure.savefig(OUTPUT_DIR / "listing_churn_distribution.png", dpi=160)
     plt.close(figure)
@@ -572,7 +653,17 @@ def _run_similarity_and_hierarchical_analysis(
     figure.savefig(OUTPUT_DIR / "listing_dendrogram.png", dpi=160)
     plt.close(figure)
 
-    correlations = numeric_features.corr().fillna(0)
+    correlation_columns = [
+        column
+        for column in numeric_features
+        if numeric_features[column].nunique(dropna=True) > 1
+    ]
+    if len(correlation_columns) < 2:
+        raise ValueError(
+            "At least two varying numeric features are required for "
+            "feature-correlation clustering.",
+        )
+    correlations = numeric_features[correlation_columns].corr().fillna(0)
     feature_linkage = linkage(correlations.to_numpy(), method="ward")
     figure, axis = plt.subplots(figsize=(9, 12))
     dendrogram(

@@ -587,34 +587,84 @@
           <p class="eyebrow">Airbnb · Churn analysis</p>
           <h1>Group A8</h1>
           <div class="period">
-            December 2025 <span aria-hidden="true">→</span> September 2026
+            Four snapshots · Dec 2025 / Mar 2026 / Jun 2026 / Sep 2026
           </div>
         </div>
       </div>
     </header>
 
     <main class="shell">
+      <section aria-label="EDA scope and report downloads">
+        <article class="panel">
+          <p>
+            Snapshot metrics and the raw-snapshot section describe each complete source
+            dataset. Outcome comparisons use the eligible four-snapshot cohort: reappeared IDs and IDs first
+            observed in September are excluded. Retained listings use June predictors;
+            churned listings use their last observed pre-September row. This is retrospective
+            and outcome-conditioned, not a leakage-free prospective forecast.
+          </p>
+          <p>
+            <a class="text-link" href="/outputs/eda_report.md">EDA report ↗</a>
+            &nbsp;·&nbsp;
+            <a class="text-link" href="/outputs/data_preparation_summary.md">Data preparation ↗</a>
+            &nbsp;·&nbsp;
+            <a class="text-link" href="/outputs/eda_summary.csv">Numeric summary CSV ↗</a>
+          </p>
+        </article>
+      </section>
+
       <section class="metrics" aria-label="Listing counts by snapshot">
         <article class="metric">
           <span class="metric-label">December 2025 listings</span>
-          <strong class="metric-value" id="snapshotCount0">36,261</strong>
+          <strong class="metric-value" id="snapshotCount0">Loading…</strong>
           <span class="metric-note">Unique listings in snapshot</span>
         </article>
         <article class="metric">
           <span class="metric-label">March 2026 listings</span>
-          <strong class="metric-value" id="snapshotCount1">35,979</strong>
+          <strong class="metric-value" id="snapshotCount1">Loading…</strong>
           <span class="metric-note">Unique listings in snapshot</span>
         </article>
         <article class="metric">
           <span class="metric-label">June 2026 listings</span>
-          <strong class="metric-value" id="snapshotCount2">30,259</strong>
+          <strong class="metric-value" id="snapshotCount2">Loading…</strong>
           <span class="metric-note">Unique listings in snapshot</span>
         </article>
         <article class="metric">
           <span class="metric-label">September 2026 listings</span>
-          <strong class="metric-value" id="snapshotCount3">29,918</strong>
+          <strong class="metric-value" id="snapshotCount3">Loading…</strong>
           <span class="metric-note">Unique listings in snapshot</span>
         </article>
+      </section>
+
+      <section aria-labelledby="cohort-summary-heading">
+        <div class="section-heading">
+          <div>
+            <h2 id="cohort-summary-heading">Eligible modeling cohort</h2>
+            <p>
+              One row per eligible listing ID; all outcome percentages use the eligible
+              cohort as denominator unless a category denominator is stated.
+            </p>
+          </div>
+        </div>
+        <article class="panel">
+          <div class="stats-table-wrap">
+            <table class="stats-table">
+              <thead><tr><th>Measure</th><th>Count / rate</th><th>Population or denominator</th></tr></thead>
+              <tbody id="cohortSummaryBody">
+                <tr><td colspan="3" class="loading-message">Loading cohort summary…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section aria-labelledby="raw-eda-heading">
+        <div class="section-heading">
+          <div>
+            <h2 id="raw-eda-heading">Raw snapshot-level EDA</h2>
+            <p>These counts and missingness rates use each complete source snapshot, not the modeling cohort.</p>
+          </div>
+        </div>
       </section>
 
       <section aria-labelledby="dataset-size-heading">
@@ -641,8 +691,8 @@
       <section aria-labelledby="interval-churn-heading">
         <div class="section-heading">
           <div>
-            <h2 id="interval-churn-heading">Listings disappeared between snapshots</h2>
-            <p>Disappearance is the number of IDs present in the first snapshot but absent from the next, divided by the first snapshot count.</p>
+            <h2 id="interval-churn-heading">Listing-ID presence transitions</h2>
+            <p>Each interval denominator is the full starting snapshot; this raw snapshot-level rate is not the modeling-cohort churn rate.</p>
           </div>
         </div>
         <article class="panel">
@@ -688,10 +738,19 @@
         </article>
       </section>
 
+      <section aria-labelledby="model-eda-heading">
+        <div class="section-heading">
+          <div>
+            <h2 id="model-eda-heading">Modeling-cohort EDA</h2>
+            <p>All outcome comparisons below use the same eligible IDs and churn labels as the feature-engineering and modeling pipelines.</p>
+          </div>
+        </div>
+      </section>
+
       <section aria-labelledby="importance-heading">
         <div class="section-heading">
           <div>
-            <h2 id="importance-heading">Feature importance</h2>
+            <h2 id="importance-heading">Modeling-cohort feature importance</h2>
             <p>Random forest importance aggregated to the original feature level.</p>
           </div>
         </div>
@@ -745,7 +804,7 @@
           </div>
           <div class="legend" aria-label="Chart color key">
             <span><i class="swatch" style="background: #2F9D68"></i>Retained through Sep 2026</span>
-            <span><i class="swatch" style="background: #E45756"></i>Disappeared by Sep 2026</span>
+            <span><i class="swatch" style="background: #E45756"></i>Churned / absent in Sep 2026</span>
           </div>
           <div id="relationshipCharts" class="chart-grid" aria-live="polite">
             <p class="loading-message">Loading feature relationship charts…</p>
@@ -756,8 +815,8 @@
       <section class="price-density-section" aria-labelledby="price-density-heading">
         <div class="section-heading">
           <div>
-            <h2 id="price-density-heading">Price and churn density (Mar → Sep 2026)</h2>
-            <p>Comparing March listing prices against September survival status across the same inventory.</p>
+            <h2 id="price-density-heading">Price distribution · selected pre-September rows</h2>
+            <p>Retained listings use June 2026 predictors; churned listings use their last observed pre-September predictors.</p>
           </div>
         </div>
         <article class="panel">
@@ -768,8 +827,8 @@
           </div>
           <img
             class="importance-image"
-            src="/outputs/price_churn_density_mar_sep.svg"
-            alt="Density chart showing listing price in March 2026 for retained versus disappeared listings by September 2026."
+            src="/outputs/eda/price_churn_distribution.svg"
+            alt="Nightly price density by September outcome in the eligible four-snapshot cohort, with group medians."
           />
         </article>
       </section>
@@ -777,8 +836,8 @@
       <section aria-labelledby="geography-heading">
         <div class="section-heading">
           <div>
-            <h2 id="geography-heading">Geographical analysis</h2>
-            <p>Listing locations and disappearance rates across New York City.</p>
+            <h2 id="geography-heading">Modeling-cohort geography</h2>
+            <p>Selected pre-September listing locations and churn rates across New York City.</p>
           </div>
         </div>
         <article class="panel">
@@ -792,11 +851,48 @@
           </div>
           <div class="legend" aria-label="Geography chart color key">
             <span><i class="swatch" style="background: #2F9D68"></i>Retained</span>
-            <span><i class="swatch" style="background: #E45756"></i>Disappeared</span>
+            <span><i class="swatch" style="background: #E45756"></i>Churned</span>
             <span><i class="swatch" style="background: #E8A33A"></i>Higher local disappearance rate</span>
           </div>
           <div id="geographyCharts" class="geo-grid" aria-live="polite">
             <p class="loading-message">Loading location and area charts…</p>
+          </div>
+        </article>
+      </section>
+
+      <section aria-labelledby="eda-charts-heading">
+        <div class="section-heading">
+          <div>
+            <h2 id="eda-charts-heading">Additional cohort comparisons</h2>
+            <p>Distributions show observed-value sample sizes and medians; missingness bars use the retained/churned group as denominator.</p>
+          </div>
+        </div>
+        <div id="edaCharts" class="geo-grid" aria-live="polite">
+          <p class="loading-message">Loading updated cohort EDA charts…</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="availability-audit-heading">
+        <div class="section-heading">
+          <div>
+            <h2 id="availability-audit-heading">Availability missingness and model sensitivity</h2>
+            <p>
+              Missingness denominators are retained/churned cohort counts. AUC values use
+              the same stratified host-group holdout and unchanged Random Forest settings.
+            </p>
+          </div>
+        </div>
+        <article class="panel">
+          <p id="availabilityAuditNote">
+            Loading availability audit. The selected feature date for churned listings is retrospective and outcome-conditioned.
+          </p>
+          <div class="stats-table-wrap">
+            <table class="stats-table">
+              <thead><tr><th>Measure</th><th>Result</th><th>Denominator / evaluation</th></tr></thead>
+              <tbody id="availabilityAuditBody">
+                <tr><td colspan="3" class="loading-message">Loading availability audit…</td></tr>
+              </tbody>
+            </table>
           </div>
         </article>
       </section>
@@ -863,7 +959,7 @@
         <div class="section-heading">
           <div>
             <h2 id="descriptive-heading">Descriptive statistics</h2>
-            <p>Compare the strongest model signals across disappeared and retained listings.</p>
+            <p>Compare the strongest model signals across churned and retained eligible listings.</p>
           </div>
         </div>
         <article class="panel">
@@ -881,10 +977,10 @@
                     <th>Feature</th>
                     <th>Model importance</th>
                     <th>Retained mean</th>
-                    <th>Disappeared mean</th>
+                    <th>Churned mean</th>
                     <th>Mean difference</th>
                     <th>Retained median [IQR]</th>
-                    <th>Disappeared median [IQR]</th>
+                    <th>Churned median [IQR]</th>
                     <th>Median difference</th>
                   </tr>
                 </thead>
@@ -932,19 +1028,19 @@
         <div class="section-heading">
           <div>
             <h2 id="host-persistence-heading">Host portfolio persistence</h2>
-            <p>For each exact December portfolio size, the chart shows the percentage of listing IDs not observed in September. Absence from a snapshot does not confirm a listing was removed.</p>
+            <p>For each exact host portfolio size within the eligible modeling cohort, the chart shows the share of selected-cohort IDs absent in September. Absence does not confirm permanent removal.</p>
           </div>
         </div>
         <article class="panel">
           <div class="stats-block">
-            <div id="hostPersistenceChart" class="host-persistence-chart" role="img" aria-label="Listing-ID disappearance percentage by exact December host portfolio size">
+            <div id="hostPersistenceChart" class="host-persistence-chart" role="img" aria-label="Listing-ID churn percentage by exact host portfolio size in the eligible cohort">
               <p class="loading-message">Loading host portfolio chart…</p>
             </div>
             <p class="stats-intro">Each point is an exact portfolio size, not a size range. The horizontal axis is logarithmic; points represent sizes with at least 10 hosts in blue and fewer than 10 hosts in coral.</p>
             <div class="stats-table-wrap">
               <table class="stats-table">
                 <thead>
-                  <tr><th>Exact Dec listings per host</th><th>Hosts</th><th>Dec listing IDs</th><th>IDs absent in Sep</th><th>Listing-ID disappearance</th></tr>
+                  <tr><th>Eligible listings per host</th><th>Hosts</th><th>Eligible listing IDs</th><th>IDs absent in Sep</th><th>Churn rate</th></tr>
                 </thead>
                 <tbody id="hostPortfolioEdaBody"><tr><td colspan="5" class="loading-message">Loading host portfolio details…</td></tr></tbody>
               </table>
@@ -958,6 +1054,7 @@
     <script>
       const chartGrid = document.querySelector("#relationshipCharts");
       const geographyCharts = document.querySelector("#geographyCharts");
+      const edaCharts = document.querySelector("#edaCharts");
       const amenityChart = document.querySelector("#amenityChart");
       const formatCount = (value) => Number(value).toLocaleString("en-US");
       const formatPercent = (value) => `${(Number(value) * 100).toFixed(1)}%`;
@@ -989,7 +1086,8 @@
 
             const subtitle = document.createElement("p");
             subtitle.textContent =
-              `Random forest importance: ${(chart.importance * 100).toFixed(2)}%`;
+              `Random forest importance: ${(chart.importance * 100).toFixed(2)}%; ` +
+              "dotted lines show outcome-group medians; legends show observed n.";
 
             const link = document.createElement("a");
             link.href = chart.image;
@@ -1000,7 +1098,7 @@
             const image = document.createElement("img");
             image.src = chart.image;
             image.alt =
-              `Density curves for ${chart.feature}: red is disappeared, green is retained.`;
+              `Density curves for ${chart.feature}: red is churned, green is retained.`;
             image.loading = "lazy";
 
             link.append(image);
@@ -1013,33 +1111,33 @@
           const geographyChartDefinitions = [
             {
               title: "Where listings were located",
-              subtitle: `${formatCount(geography.coordinate_listing_count)} baseline listings mapped by outcome.`,
+              subtitle: `${formatCount(geography.coordinate_listing_count)} coordinate-valid eligible cohort listings mapped by outcome.`,
               image: geography.coordinate_chart,
-              alt: "Longitude and latitude map of retained and disappeared NYC listings.",
+              alt: "Longitude and latitude map of retained and churned eligible NYC listings.",
             },
             {
-              title: "Local disappearance rates",
-              subtitle: `Hex cells show the disappeared share; cells with fewer than ${geography.minimum_spatial_cell_count} listings are omitted.`,
+              title: "Local churn rates",
+              subtitle: `Hex cells show the churned share; cells with fewer than ${geography.minimum_spatial_cell_count} eligible listings are omitted.`,
               image: geography.spatial_churn_chart,
-              alt: "Spatial hexbin map of listing disappearance rate in New York City.",
+              alt: "Spatial hexbin map of churn rate in the eligible New York City cohort.",
             },
             {
-              title: "Disappearance rate by borough",
-              subtitle: "Bar labels show the rate and baseline listing count.",
+              title: "Churn rate by borough",
+              subtitle: "Bar labels show churn rate and eligible category n.",
               image: geography.borough_chart,
-              alt: "Listing disappearance rate by New York City borough.",
+              alt: "Listing churn rate by New York City borough.",
             },
             {
-              title: "Highest and lowest neighborhood rates",
-              subtitle: `Only neighborhoods with at least ${geography.minimum_neighborhood_count} baseline listings are included.`,
+              title: "Highest and lowest neighborhood churn rates",
+              subtitle: `Only neighborhoods with at least ${geography.minimum_neighborhood_count} eligible listings are included.`,
               image: geography.neighborhood_chart,
-              alt: "Highest and lowest listing disappearance rates by neighborhood.",
+              alt: "Highest and lowest churn rates by neighborhood in the eligible cohort.",
             },
             {
               title: "Borough and room type",
-              subtitle: "Room-type differences can contribute to geographic variation.",
+              subtitle: "Selected pre-September cohort rows; category sample sizes are labeled.",
               image: geography.borough_room_type_chart,
-              alt: "Listing disappearance rates by borough and room type.",
+              alt: "Listing churn rates by borough and room type.",
             },
           ];
           const geographyCards = geographyChartDefinitions.map((definition) => {
@@ -1084,7 +1182,7 @@
             image.src = amenity.image;
             image.alt =
               `Density curves for the ${amenity.amenity} indicator: ` +
-              "red is disappeared and green is retained.";
+              "red is churned and green is retained.";
             image.loading = "lazy";
 
             link.append(image);
@@ -1113,6 +1211,9 @@
       const hostPersistenceChart = document.querySelector(
         "#hostPersistenceChart",
       );
+      const cohortSummaryBody = document.querySelector("#cohortSummaryBody");
+      const availabilityAuditBody = document.querySelector("#availabilityAuditBody");
+      const availabilityAuditNote = document.querySelector("#availabilityAuditNote");
 
       fetch("/outputs/listing_churn_dashboard.json")
         .then((response) => {
@@ -1123,6 +1224,126 @@
         })
         .then((dashboard) => {
           const history = dashboard.listing_history;
+          const publication = dashboard.publication_eda;
+          const cohort = publication.cohort;
+          const outcomes = publication.outcome_counts;
+          const ablation = publication.availability_ablation;
+          availabilityAuditNote.textContent =
+            "Churn means the listing ID is absent from September, not confirmed removal or booking. " +
+            "Churned rows use their last observed pre-September snapshot, so this is a retrospective, " +
+            "outcome-conditioned sensitivity audit—not prospective model validation.";
+          const availabilityRows = [
+            [
+              "Missing has_availability · retained",
+              `${formatCount(ablation.missing_count_retained)} (${formatPercent(ablation.missing_rate_retained)})`,
+              `n=${formatCount(ablation.retained_count)}`,
+            ],
+            [
+              "Missing has_availability · churned",
+              `${formatCount(ablation.missing_count_churned)} (${formatPercent(ablation.missing_rate_churned)})`,
+              `n=${formatCount(ablation.churned_count)}`,
+            ],
+            [
+              "Holdout ROC-AUC · with has_availability",
+              Number(ablation.with_feature_auc).toFixed(4),
+              `test n=${formatCount(ablation.test_count)}`,
+            ],
+            [
+              "Holdout ROC-AUC · without has_availability",
+              Number(ablation.without_feature_auc).toFixed(4),
+              `test n=${formatCount(ablation.test_count)}`,
+            ],
+            [
+              "ROC-AUC difference (with − without)",
+              Number(ablation.auc_difference).toFixed(4),
+              "Identical split and model settings",
+            ],
+            ["Host-group split", ablation.split, ablation.model_settings],
+            ...dashboard.supplemental_eda.availability_audit.status_counts.map((item) => [
+              `has_availability = ${item.status}`,
+              `${formatCount(item.disappeared_count)} churned / ${formatCount(item.listing_count)} (${formatPercent(item.disappearance_rate)})`,
+              `category n=${formatCount(item.listing_count)}`,
+            ]),
+          ];
+          availabilityAuditBody.replaceChildren(
+            ...availabilityRows.map((values) => {
+              const row = document.createElement("tr");
+              values.forEach((value) => {
+                const cell = document.createElement("td");
+                cell.textContent = value;
+                row.append(cell);
+              });
+              return row;
+            }),
+          );
+          const cohortRows = [
+            ["Unique IDs across all snapshots", cohort.unique_listing_count,
+              "Union of Dec/Mar/Jun/Sep ID sets"],
+            ["Reappeared IDs excluded", cohort.reappeared_listings_excluded,
+              "Presence gap followed by reappearance"],
+            ["September-only IDs excluded", cohort.september_only_listings_excluded,
+              "First observed in Sep 2026"],
+            ["Final eligible listings", outcomes.eligible,
+              "One row per eligible listing ID"],
+            ["Retained in September", outcomes.retained,
+              `${formatPercent(outcomes.retained / outcomes.eligible)} of eligible cohort`],
+            ["Churned / absent in September", outcomes.churned,
+              `${formatPercent(outcomes.churn_rate)} of eligible cohort`],
+          ];
+          cohortSummaryBody.replaceChildren(
+            ...cohortRows.map(([label, count, denominator]) => {
+              const row = document.createElement("tr");
+              [label, formatCount(count), denominator].forEach((value) => {
+                const cell = document.createElement("td");
+                cell.textContent = value;
+                row.append(cell);
+              });
+              return row;
+            }),
+          );
+          const visualization = publication.visualizations;
+          const edaImageDefinitions = [
+            ...(visualization.numerical_distributions || []).map((image) => ({
+              title: "Numerical feature distributions",
+              subtitle: "Observed values by outcome; labels show sample sizes and medians.",
+              image,
+            })),
+            ...(visualization.availability_missingness
+              ? [{
+                  title: "Availability and booking missingness",
+                  subtitle: "Missing percentages use each outcome group as denominator.",
+                  image: visualization.availability_missingness,
+                }]
+              : []),
+            ...(visualization.category_churn_rates || []).map((image) => ({
+              title: image.split("/").pop().replaceAll("_", " ").replace(".png", ""),
+              subtitle: "Churn counts and within-category denominators are shown.",
+              image,
+            })),
+            ...(publication.correlation.chart
+              ? [{
+                  title: "Numeric feature correlations",
+                  subtitle: "Pearson correlations use pairwise complete eligible-cohort values.",
+                  image: publication.correlation.chart,
+                }]
+              : []),
+          ];
+          edaCharts.replaceChildren(
+            ...edaImageDefinitions.map((definition) => {
+              const card = document.createElement("article");
+              card.className = "panel geo-card";
+              const heading = document.createElement("h3");
+              heading.textContent = definition.title;
+              const subtitle = document.createElement("p");
+              subtitle.textContent = definition.subtitle;
+              const image = document.createElement("img");
+              image.src = definition.image;
+              image.alt = definition.title;
+              image.loading = "lazy";
+              card.append(heading, subtitle, image);
+              return card;
+            }),
+          );
           datasetSizesBody.replaceChildren(
             ...history.snapshots.map((snapshot, index) => {
               const row = document.createElement("tr");
@@ -1266,7 +1487,7 @@
             "text-anchor": "middle",
             fill: "#1d2735",
             "font-size": 13,
-          }, "Exact December listings per host (log scale)");
+          }, "Eligible listings per host (log scale)");
           addSvgElement("text", {
             x: 16,
             y: margin.top + plotHeight / 2,
@@ -1274,7 +1495,7 @@
             "text-anchor": "middle",
             fill: "#1d2735",
             "font-size": 13,
-          }, "Listing IDs absent in September");
+          }, "Share of eligible listing IDs absent in September");
           portfolioSizes.forEach((item) => {
             const point = addSvgElement("circle", {
               cx: xPosition(item.listings_per_host),

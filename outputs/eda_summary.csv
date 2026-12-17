@@ -1,0 +1,109 @@
+feature,unit,population,outcome,cohort_n,n_non_missing,missing_n,missing_rate,mean,median,std,q1,q3
+hosts_time_as_user_years,source units,eligible four-snapshot modeling cohort,Retained,27591,27242,349,0.012649052227175528,8.396446663240585,9.0,3.884488935133872,5.0,11.0
+hosts_time_as_user_years,source units,eligible four-snapshot modeling cohort,Churned,12225,12196,29,0.0023721881390593048,8.372007215480485,9.0,3.775421725541133,6.0,11.0
+hosts_time_as_user_months,source units,eligible four-snapshot modeling cohort,Retained,27591,27242,349,0.012649052227175528,5.615850524924748,5.0,3.483824267084743,3.0,9.0
+hosts_time_as_user_months,source units,eligible four-snapshot modeling cohort,Churned,12225,12196,29,0.0023721881390593048,5.530993768448671,5.0,3.3504515475393597,3.0,8.0
+hosts_time_as_host_years,source units,eligible four-snapshot modeling cohort,Retained,27591,27242,349,0.012649052227175528,6.787460538873797,7.0,3.864939257123735,3.0,10.0
+hosts_time_as_host_years,source units,eligible four-snapshot modeling cohort,Churned,12225,12101,124,0.010143149284253578,6.85430956119329,8.0,3.458396749801847,4.0,9.0
+hosts_time_as_host_months,source units,eligible four-snapshot modeling cohort,Retained,27591,27242,349,0.012649052227175528,5.620475735995889,5.0,3.372024320907909,3.0,8.0
+hosts_time_as_host_months,source units,eligible four-snapshot modeling cohort,Churned,12225,12101,124,0.010143149284253578,5.201801504007933,5.0,3.4017642569849276,2.0,8.0
+host_response_rate,source units,eligible four-snapshot modeling cohort,Retained,27591,0,27591,1.0,,,,,
+host_response_rate,source units,eligible four-snapshot modeling cohort,Churned,12225,1729,10496,0.8585685071574642,93.09658762290341,100.0,19.463773178862397,98.0,100.0
+host_acceptance_rate,source units,eligible four-snapshot modeling cohort,Retained,27591,0,27591,1.0,,,,,
+host_acceptance_rate,source units,eligible four-snapshot modeling cohort,Churned,12225,1646,10579,0.865357873210634,63.16524908869988,77.0,34.7337861170219,20.0,98.0
+host_listings_count,listings,eligible four-snapshot modeling cohort,Retained,27591,27242,349,0.012649052227175528,248.3627854048895,2.0,947.9047382192932,1.0,13.0
+host_listings_count,listings,eligible four-snapshot modeling cohort,Churned,12225,12196,29,0.0023721881390593048,180.1658740570679,1.0,791.1757153123073,1.0,12.0
+host_total_listings_count,listings,eligible four-snapshot modeling cohort,Retained,27591,0,27591,1.0,,,,,
+host_total_listings_count,listings,eligible four-snapshot modeling cohort,Churned,12225,2071,10154,0.8305930470347648,604.9159826170932,15.0,1287.9562797101908,3.0,522.0
+latitude,source units,eligible four-snapshot modeling cohort,Retained,27591,27591,0,0.0,40.72837856045873,40.72784,0.056569687440151055,40.687265,40.76189
+latitude,source units,eligible four-snapshot modeling cohort,Churned,12225,12225,0,0.0,40.73001523165031,40.72668,0.05485786116308637,40.69093,40.763262026227096
+longitude,source units,eligible four-snapshot modeling cohort,Retained,27591,27591,0,0.0,-73.94608399996974,-73.95537,0.05764930273948464,-73.98405944999999,-73.926095
+longitude,source units,eligible four-snapshot modeling cohort,Churned,12225,12225,0,0.0,-73.9506078560723,-73.95579,0.04869295162835229,-73.9827291,-73.93413
+accommodates,source units,eligible four-snapshot modeling cohort,Retained,27591,27591,0,0.0,2.8539741219963033,2.0,1.9297997099527293,2.0,4.0
+accommodates,source units,eligible four-snapshot modeling cohort,Churned,12225,12225,0,0.0,2.586584867075665,2.0,1.911546102285185,1.0,3.0
+bathrooms,source units,eligible four-snapshot modeling cohort,Retained,27591,18058,9533,0.34551121742597224,1.1963672610477352,1.0,0.5125755160475057,1.0,1.0
+bathrooms,source units,eligible four-snapshot modeling cohort,Churned,12225,5318,6907,0.5649897750511248,1.2463332079729221,1.0,0.6952109882193733,1.0,1.5
+bedrooms,source units,eligible four-snapshot modeling cohort,Retained,27591,17262,10329,0.3743612047406763,1.565172054223149,1.0,0.893435024001307,1.0,2.0
+bedrooms,source units,eligible four-snapshot modeling cohort,Churned,12225,9192,3033,0.24809815950920244,1.5615752828546563,1.0,1.0765069414879447,1.0,2.0
+beds,source units,eligible four-snapshot modeling cohort,Retained,27591,18662,8929,0.3236200210213475,1.711927981995499,1.0,1.2008366773834425,1.0,2.0
+beds,source units,eligible four-snapshot modeling cohort,Churned,12225,5389,6836,0.5591820040899795,1.632028205604008,1.0,1.3444676111135858,1.0,2.0
+minimum_nights,source units,eligible four-snapshot modeling cohort,Retained,27591,27589,2,7.24874053133268e-05,26.91840951103701,30.0,27.969730668865925,30.0,30.0
+minimum_nights,source units,eligible four-snapshot modeling cohort,Churned,12225,12225,0,0.0,31.134233128834357,30.0,28.76035370622604,30.0,30.0
+maximum_nights,source units,eligible four-snapshot modeling cohort,Retained,27591,27560,31,0.0011235547823565655,628.6171262699564,365.0,445.7892576805511,365.0,1125.0
+maximum_nights,source units,eligible four-snapshot modeling cohort,Churned,12225,12222,3,0.000245398773006135,659.6189657993782,365.0,442.5619693102777,365.0,1125.0
+minimum_minimum_nights,source units,eligible four-snapshot modeling cohort,Retained,27591,27589,2,7.24874053133268e-05,26.91840951103701,30.0,27.969730668865925,30.0,30.0
+minimum_minimum_nights,source units,eligible four-snapshot modeling cohort,Churned,12225,12225,0,0.0,31.086298568507157,30.0,28.307472284844685,30.0,30.0
+maximum_minimum_nights,source units,eligible four-snapshot modeling cohort,Retained,27591,27589,2,7.24874053133268e-05,36.85704447424698,30.0,63.69066326087642,30.0,30.0
+maximum_minimum_nights,source units,eligible four-snapshot modeling cohort,Churned,12225,12225,0,0.0,36.680490797546014,30.0,47.280382345460374,30.0,30.0
+minimum_maximum_nights,source units,eligible four-snapshot modeling cohort,Retained,27591,27573,18,0.0006523866478199413,598.4639683748595,365.0,455.8039778948647,175.0,1125.0
+minimum_maximum_nights,source units,eligible four-snapshot modeling cohort,Churned,12225,12222,3,0.000245398773006135,660.6159384716086,365.0,447.16832103925645,365.0,1125.0
+maximum_maximum_nights,source units,eligible four-snapshot modeling cohort,Retained,27591,27560,31,0.0011235547823565655,628.6171262699564,365.0,445.7892576805511,365.0,1125.0
+maximum_maximum_nights,source units,eligible four-snapshot modeling cohort,Churned,12225,12222,3,0.000245398773006135,679.3963344788087,365.0,442.31381194384704,365.0,1125.0
+minimum_nights_avg_ntm,source units,eligible four-snapshot modeling cohort,Retained,27591,27591,0,0.0,27.809611829944547,30.0,31.518845528484203,30.0,30.0
+minimum_nights_avg_ntm,source units,eligible four-snapshot modeling cohort,Churned,12225,12225,0,0.0,32.11263803680981,30.0,29.793963344150125,30.0,30.0
+maximum_nights_avg_ntm,source units,eligible four-snapshot modeling cohort,Retained,27591,27562,29,0.0010510673770432388,607.4263406138887,365.0,449.50490753437805,180.0,1125.0
+maximum_nights_avg_ntm,source units,eligible four-snapshot modeling cohort,Churned,12225,12222,3,0.000245398773006135,670.6358042873508,365.0,442.0116127276629,365.0,1125.0
+availability_30,days,eligible four-snapshot modeling cohort,Retained,27591,27591,0,0.0,9.719546228842738,1.0,11.986536256212029,0.0,22.0
+availability_30,days,eligible four-snapshot modeling cohort,Churned,12225,12225,0,0.0,7.518118609406953,0.0,11.748441179628017,0.0,14.0
+availability_60,days,eligible four-snapshot modeling cohort,Retained,27591,27591,0,0.0,22.978000072487404,13.0,23.924733711112903,0.0,48.0
+availability_60,days,eligible four-snapshot modeling cohort,Churned,12225,12225,0,0.0,17.52245398773006,0.0,24.160387411912126,0.0,42.0
+availability_90,days,eligible four-snapshot modeling cohort,Retained,27591,27591,0,0.0,39.24218042115182,35.0,35.36421471129597,0.0,76.0
+availability_90,days,eligible four-snapshot modeling cohort,Churned,12225,12225,0,0.0,28.976768916155418,0.0,36.781521859827244,0.0,67.0
+availability_365,days,eligible four-snapshot modeling cohort,Retained,27591,27591,0,0.0,183.95788481751296,205.0,140.4461524900654,8.0,318.0
+availability_365,days,eligible four-snapshot modeling cohort,Churned,12225,12225,0,0.0,117.97063394683026,2.0,143.94383995955712,0.0,269.0
+number_of_reviews,reviews,eligible four-snapshot modeling cohort,Retained,27591,27591,0,0.0,33.470044579754266,5.0,80.99136405080421,0.0,31.0
+number_of_reviews,reviews,eligible four-snapshot modeling cohort,Churned,12225,12225,0,0.0,12.086053169734152,1.0,37.06651888153083,0.0,5.0
+number_of_reviews_ltm,reviews in trailing year,eligible four-snapshot modeling cohort,Retained,27591,27591,0,0.0,4.519408502772643,0.0,18.88150355229466,0.0,2.0
+number_of_reviews_ltm,reviews in trailing year,eligible four-snapshot modeling cohort,Churned,12225,12225,0,0.0,1.5622085889570552,0.0,9.949516469413924,0.0,0.0
+number_of_reviews_l30d,reviews in trailing 30 days,eligible four-snapshot modeling cohort,Retained,27591,27591,0,0.0,0.36240078286397737,0.0,1.6025459376056568,0.0,0.0
+number_of_reviews_l30d,reviews in trailing 30 days,eligible four-snapshot modeling cohort,Churned,12225,12225,0,0.0,0.09987730061349694,0.0,0.8461033361017299,0.0,0.0
+availability_eoy,source units,eligible four-snapshot modeling cohort,Retained,27591,27591,0,0.0,99.47874306839186,114.0,78.4637063739305,0.0,176.0
+availability_eoy,source units,eligible four-snapshot modeling cohort,Churned,12225,12225,0,0.0,56.67312883435583,0.0,88.70133695674554,0.0,98.0
+number_of_reviews_ly,source units,eligible four-snapshot modeling cohort,Retained,27591,27591,0,0.0,4.441919466492697,0.0,18.846979885740883,0.0,1.0
+number_of_reviews_ly,source units,eligible four-snapshot modeling cohort,Churned,12225,12225,0,0.0,1.4883435582822087,0.0,9.16150264100384,0.0,0.0
+estimated_occupancy_l365d,source units,eligible four-snapshot modeling cohort,Retained,27591,27591,0,0.0,53.05153854517778,0.0,87.86381945281076,0.0,60.0
+estimated_occupancy_l365d,source units,eligible four-snapshot modeling cohort,Churned,12225,12225,0,0.0,20.944458077709612,0.0,58.06909874996408,0.0,0.0
+review_scores_rating,score (0-5),eligible four-snapshot modeling cohort,Retained,27591,20195,7396,0.26805842484868253,4.739879673186431,4.86,0.42734576593754164,4.67,5.0
+review_scores_rating,score (0-5),eligible four-snapshot modeling cohort,Churned,12225,6274,5951,0.48678936605316975,4.642134204654128,4.84,0.6046476990355101,4.53,5.0
+review_scores_accuracy,source units,eligible four-snapshot modeling cohort,Retained,27591,20189,7402,0.2682758870646225,4.773114072019416,4.89,0.4174240093252092,4.73,5.0
+review_scores_accuracy,source units,eligible four-snapshot modeling cohort,Churned,12225,6270,5955,0.48711656441717793,4.698015948963317,4.91,0.5859840747356974,4.67,5.0
+review_scores_cleanliness,source units,eligible four-snapshot modeling cohort,Retained,27591,20195,7396,0.26805842484868253,4.6816271354295615,4.83,0.4710379729159636,4.57,5.0
+review_scores_cleanliness,source units,eligible four-snapshot modeling cohort,Churned,12225,6273,5952,0.48687116564417177,4.56632552207875,4.78,0.6380964850616819,4.42,5.0
+review_scores_checkin,source units,eligible four-snapshot modeling cohort,Retained,27591,20187,7404,0.26834837446993587,4.8429296081636695,4.95,0.3583388681478788,4.83,5.0
+review_scores_checkin,source units,eligible four-snapshot modeling cohort,Churned,12225,6268,5957,0.487280163599182,4.789002871729419,5.0,0.4940678037740109,4.797499999999999,5.0
+review_scores_communication,source units,eligible four-snapshot modeling cohort,Retained,27591,20192,7399,0.2681671559566525,4.826191561014262,4.96,0.40589322565858443,4.82,5.0
+review_scores_communication,source units,eligible four-snapshot modeling cohort,Churned,12225,6271,5954,0.48703476482617586,4.772479668314463,5.0,0.5337631354019762,4.78,5.0
+review_scores_location,source units,eligible four-snapshot modeling cohort,Retained,27591,20186,7405,0.2683846181725925,4.747122262954524,4.85,0.3762573295181138,4.66,5.0
+review_scores_location,source units,eligible four-snapshot modeling cohort,Churned,12225,6266,5959,0.4874437627811861,4.721702840727738,4.9,0.5004768565167906,4.64,5.0
+review_scores_value,source units,eligible four-snapshot modeling cohort,Retained,27591,20186,7405,0.2683846181725925,4.640459724561577,4.76,0.47974666823257983,4.54,4.92
+review_scores_value,source units,eligible four-snapshot modeling cohort,Churned,12225,6267,5958,0.48736196319018404,4.57929631402585,4.76,0.6291219640881959,4.5,5.0
+calculated_host_listings_count,source units,eligible four-snapshot modeling cohort,Retained,27591,27591,0,0.0,54.816606864557286,2.0,173.72544361224803,1.0,10.0
+calculated_host_listings_count,source units,eligible four-snapshot modeling cohort,Churned,12225,12225,0,0.0,66.3879754601227,1.0,204.97183691754213,1.0,10.0
+calculated_host_listings_count_entire_homes,source units,eligible four-snapshot modeling cohort,Retained,27591,27591,0,0.0,45.598129824942916,1.0,172.1334542222059,0.0,3.0
+calculated_host_listings_count_entire_homes,source units,eligible four-snapshot modeling cohort,Churned,12225,12225,0,0.0,38.43721881390593,1.0,183.82758229356628,0.0,1.0
+calculated_host_listings_count_private_rooms,source units,eligible four-snapshot modeling cohort,Retained,27591,27591,0,0.0,8.223152477257077,0.0,34.63741513698946,0.0,2.0
+calculated_host_listings_count_private_rooms,source units,eligible four-snapshot modeling cohort,Churned,12225,12225,0,0.0,27.305521472392638,1.0,100.25441616790059,0.0,2.0
+calculated_host_listings_count_shared_rooms,source units,eligible four-snapshot modeling cohort,Retained,27591,27591,0,0.0,0.06252038708274438,0.0,0.7739682847802475,0.0,0.0
+calculated_host_listings_count_shared_rooms,source units,eligible four-snapshot modeling cohort,Churned,12225,12225,0,0.0,0.20171779141104296,0.0,2.1402204360578985,0.0,0.0
+reviews_per_month,reviews per month,eligible four-snapshot modeling cohort,Retained,27591,20195,7396,0.26805842484868253,0.8474795741520178,0.27,1.8858124918974923,0.09,0.96
+reviews_per_month,reviews per month,eligible four-snapshot modeling cohort,Churned,12225,6274,5951,0.48678936605316975,0.4943210073318457,0.12,1.2268723808576845,0.03,0.41
+price,currency per night,eligible four-snapshot modeling cohort,Retained,27591,19203,8388,0.3040121778840926,280.6289433942613,176.0,550.2615852452429,98.92500000000001,302.645
+price,currency per night,eligible four-snapshot modeling cohort,Churned,12225,3883,8342,0.6823721881390593,233.36499613700747,147.4,322.0109670714497,81.445,264.565
+price_quote_total_price,source units,eligible four-snapshot modeling cohort,Retained,27591,19202,8389,0.30404842158674933,5480.08834340173,3297.0,13118.650782603843,1516.0,6234.3075
+price_quote_total_price,source units,eligible four-snapshot modeling cohort,Churned,12225,3883,8342,0.6823721881390593,5189.9553747102755,3253.0,7496.921137560892,1866.4850000000001,6271.195
+price_quote_price_per_night,source units,eligible four-snapshot modeling cohort,Retained,27591,19202,8389,0.30404842158674933,280.6320346838871,176.0,550.2757472931538,98.9225,302.6475
+price_quote_price_per_night,source units,eligible four-snapshot modeling cohort,Churned,12225,3883,8342,0.6823721881390593,233.36499613700747,147.4,322.0109670714497,81.445,264.565
+estimated_revenue_l365d,source units,eligible four-snapshot modeling cohort,Retained,27591,19203,8388,0.3040121778840926,18555.963026610425,0.0,44098.13569339464,0.0,20930.0
+estimated_revenue_l365d,source units,eligible four-snapshot modeling cohort,Churned,12225,3883,8342,0.6823721881390593,10660.679886685552,0.0,31342.408214501746,0.0,6270.5
+age,months (3 per observed snapshot),eligible four-snapshot modeling cohort,Retained,27591,27591,0,0.0,8.520060889420463,9.0,1.4919701259572964,9.0,9.0
+age,months (3 per observed snapshot),eligible four-snapshot modeling cohort,Churned,12225,12225,0,0.0,5.561717791411043,6.0,1.817186438307604,3.0,6.0
+host_verification_count,source units,eligible four-snapshot modeling cohort,Retained,27591,0,27591,1.0,,,,,
+host_verification_count,source units,eligible four-snapshot modeling cohort,Churned,12225,2071,10154,0.8305930470347648,2.0333172380492517,2.0,0.44216262040823956,2.0,2.0
+amenity_count,amenities,eligible four-snapshot modeling cohort,Retained,27591,27591,0,0.0,28.462940814033562,28.0,14.96223088035618,16.0,39.0
+amenity_count,amenities,eligible four-snapshot modeling cohort,Churned,12225,12225,0,0.0,21.18642126789366,16.0,13.851777491958222,11.0,30.0
+host_tenure_days,days,eligible four-snapshot modeling cohort,Retained,27591,0,27591,1.0,,,,,
+host_tenure_days,days,eligible four-snapshot modeling cohort,Churned,12225,2071,10154,0.8305930470347648,3122.4495412844035,3284.0,1568.8121249283654,1527.0,4663.5
+last_review_age_days,days,eligible four-snapshot modeling cohort,Retained,27591,20195,7396,0.26805842484868253,952.8730378806636,476.0,1117.2961347343598,67.0,1318.0
+last_review_age_days,days,eligible four-snapshot modeling cohort,Churned,12225,6274,5951,0.48678936605316975,1525.0092445011157,1156.0,1283.1219232143235,225.25,2631.0
+first_review_age_days,days,eligible four-snapshot modeling cohort,Retained,27591,20195,7396,0.26805842484868253,2021.1076008913096,1683.0,1326.5001449692757,1011.0,3090.0
+first_review_age_days,days,eligible four-snapshot modeling cohort,Churned,12225,6274,5951,0.48678936605316975,2126.686483901817,2312.5,1251.8684421994262,1002.25,3136.0

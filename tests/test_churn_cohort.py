@@ -56,6 +56,26 @@ class ChurnCohortPlanTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "duplicate listing IDs"):
             analysis.build_churn_cohort_plan(snapshot_ids)
 
+    def test_numeric_descriptive_stats_allow_an_empty_outcome_group(self):
+        features = pd.DataFrame(
+            {"host_tenure_days": [pd.NA, pd.NA, 100.0, 200.0]},
+        )
+        target = pd.Series([0, 0, 1, 1], dtype="int8")
+
+        result = analysis.build_descriptive_statistics(
+            features,
+            target,
+            pd.Series([0.5], index=["host_tenure_days"]),
+            ["host_tenure_days"],
+            [],
+        )
+
+        summary = result["numeric_features"][0]
+        self.assertEqual(summary["retained"]["count"], 0)
+        self.assertIsNone(summary["retained"]["median"])
+        self.assertEqual(summary["disappeared"]["count"], 2)
+        self.assertIsNone(summary["median_difference"])
+
 
 if __name__ == "__main__":
     unittest.main()

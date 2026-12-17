@@ -59,8 +59,8 @@ def main() -> None:
     )
     null_rows: list[dict[str, object]] = []
 
-    print("ORIGINAL DATASET NULL ANALYSIS")
-    print("=" * 31)
+    print("ORIGINAL SNAPSHOT NULL ANALYSIS (NO VALUE FILLING)")
+    print("=" * 49)
     for snapshot_name, frame in snapshot_frames.items():
         row_count = len(frame)
         for column in all_columns:
@@ -115,6 +115,10 @@ def main() -> None:
             lambda rate: f"{rate:.3%}" if pd.notna(rate) else "N/A"
         )
         print(display.to_string(index=False))
+    print(
+        "\nThis script is a source-data diagnostic only; it does not fill or "
+        "transfer values between snapshots."
+    )
 
 if __name__ == "__main__":
     main()

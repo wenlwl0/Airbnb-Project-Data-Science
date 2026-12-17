@@ -77,7 +77,7 @@ LIST_FEATURE_NAMES = {
     "amenities": "amenity_count",
     "host_verifications": "host_verification_count",
 }
-CLASS_NAMES = {0: "Retained", 1: "Disappeared"}
+CLASS_NAMES = {0: "Retained", 1: "Churned"}
 CLASS_COLORS = {0: "#2F9D68", 1: "#E45756"}
 
 NUMERIC_COLUMNS = {
@@ -723,18 +723,22 @@ def build_descriptive_statistics(
                 .dropna()
             )
             if values.empty:
-                raise ValueError(
-                    f"No numeric values available for {feature!r} "
-                    f"among {label} listings.",
-                )
-            quartiles = values.quantile([0.25, 0.5, 0.75])
-            group_summaries[label] = {
-                "count": int(values.size),
-                "mean": float(values.mean()),
-                "q1": float(quartiles.loc[0.25]),
-                "median": float(quartiles.loc[0.5]),
-                "q3": float(quartiles.loc[0.75]),
-            }
+                group_summaries[label] = {
+                    "count": 0,
+                    "mean": None,
+                    "q1": None,
+                    "median": None,
+                    "q3": None,
+                }
+            else:
+                quartiles = values.quantile([0.25, 0.5, 0.75])
+                group_summaries[label] = {
+                    "count": int(values.size),
+                    "mean": float(values.mean()),
+                    "q1": float(quartiles.loc[0.25]),
+                    "median": float(quartiles.loc[0.5]),
+                    "q3": float(quartiles.loc[0.75]),
+                }
 
         label, unit = feature_labels.get(
             feature,
@@ -751,10 +755,16 @@ def build_descriptive_statistics(
                 "mean_difference": (
                     group_summaries["disappeared"]["mean"]
                     - group_summaries["retained"]["mean"]
+                    if group_summaries["disappeared"]["mean"] is not None
+                    and group_summaries["retained"]["mean"] is not None
+                    else None
                 ),
                 "median_difference": (
                     group_summaries["disappeared"]["median"]
                     - group_summaries["retained"]["median"]
+                    if group_summaries["disappeared"]["median"] is not None
+                    and group_summaries["retained"]["median"] is not None
+                    else None
                 ),
             },
         )
@@ -886,10 +896,13 @@ def _draw_density_curves(
     categorical: bool = False,
 ) -> None:
     for class_value in (0, 1):
-        sample = values[target.to_numpy() == class_value]
-        sample = sample[np.isfinite(sample)]
-        if sample.size == 0:
+        class_values = values[target.to_numpy() == class_value]
+        class_values = class_values[np.isfinite(class_values)]
+        if class_values.size == 0:
             continue
+        class_count = class_values.size
+        class_median = float(np.median(class_values))
+        sample = class_values
         if sample.size > 5000:
             sample = np.random.default_rng(
                 RANDOM_STATE + class_value,
@@ -912,8 +925,16 @@ def _draw_density_curves(
             density,
             color=CLASS_COLORS[class_value],
             linewidth=2,
-            label=CLASS_NAMES[class_value],
+            label=f"{CLASS_NAMES[class_value]} (n={class_count:,})",
         )
+        if not categorical:
+            axis.axvline(
+                class_median,
+                color=CLASS_COLORS[class_value],
+                linewidth=1.2,
+                linestyle=":",
+                alpha=0.9,
+            )
         axis.fill_between(
             grid,
             density,
@@ -953,11 +974,25 @@ def _add_feature_density(
         x_values = categories.map(level_positions).to_numpy(dtype=float)
         grid = np.linspace(-0.6, len(levels) - 0.4, 400)
         categorical = True
-        axis.set_xticks(np.arange(len(levels)), levels, rotation=35, ha="right")
+        tick_labels = []
+        for level in levels:
+            label = str(level).replace("$", "USD ")
+            tick_labels.append(
+                f"{label[:37]}…" if len(label) > 40 else label,
+            )
+        axis.set_xticks(
+            np.arange(len(levels)),
+            tick_labels,
+            rotation=35,
+            ha="right",
+        )
         axis.set_xlabel(f"{feature} (top categories; remaining grouped)")
 
     _draw_density_curves(axis, x_values, target, grid, categorical)
-    axis.set_title(f"{feature} (importance {importance:.2%})", fontsize=10)
+    axis.set_title(
+        f"{feature} (importance {importance:.2%})",
+        fontsize=10,
+    )
     axis.set_ylabel("Density")
     axis.grid(alpha=0.25, linestyle="--")
     axis.legend(fontsize=8, loc="upper left", title="Status")
@@ -1071,7 +1106,7 @@ def build_geography_analysis(
     highest_cell_rate = float(displayed_cell_rates.max())
     displayed_cell_count = int(displayed_cell_rates.size)
     colorbar = figure.colorbar(mesh, ax=axis, shrink=0.82)
-    colorbar.set_label("Listings absent in Sep 2026 (%)")
+    colorbar.set_label("Eligible listings absent in Sep 2026 (%)")
     colorbar.set_ticks(np.arange(0, 0.61, 0.1))
     colorbar.set_ticklabels([f"{value:.0%}" for value in np.arange(0, 0.61, 0.1)])
     axis.set_aspect("equal", adjustable="datalim")
@@ -1119,7 +1154,7 @@ def build_geography_analysis(
             fontsize=9,
         )
     axis.set_xlim(0, max(ordered_boroughs["churn_rate"] * 100) + 10)
-    axis.set_xlabel("Baseline listings absent by Sep 2026 (%)")
+    axis.set_xlabel("Eligible selected-cohort listings absent by Sep 2026 (%)")
     axis.set_title("Listing disappearance rate by borough")
     axis.grid(axis="x", alpha=0.2)
     axis.legend()
@@ -1172,7 +1207,7 @@ def build_geography_analysis(
             fontsize=8,
         )
     axis.set_xlim(0, max(ordered_neighborhoods["churn_rate"] * 100) + 12)
-    axis.set_xlabel("Baseline listings absent by Sep 2026 (%)")
+    axis.set_xlabel("Eligible selected-cohort listings absent by Sep 2026 (%)")
     axis.set_title(
         "Neighborhoods with highest and lowest disappearance rates\n"
         "Only neighborhoods with at least 100 cohort listings"
@@ -1332,7 +1367,7 @@ def build_geography_analysis(
 
     geography_captions = {
         "coordinate_chart": (
-            f"The map plots all {len(data):,} coordinate-valid baseline "
+            f"The map plots all {len(data):,} coordinate-valid eligible cohort "
             f"listings, including {int(data['disappeared'].sum()):,} that were "
             f"absent in September ({overall_rate:.1%}). "
             "For Airbnb, the overlapping dots indicate citywide supply "
@@ -2243,7 +2278,7 @@ def main() -> None:
                 f"Feature distributions by churn outcome "
                 f"(features {start + 1}–{start + len(page_features)} of 20)\n"
                 "Selected pre-September features → September 2026; "
-                "red = disappeared, "
+                "red = churned, "
                 "green = retained",
                 fontsize=14,
             )
@@ -2251,12 +2286,60 @@ def main() -> None:
             report.savefig(figure, bbox_inches="tight")
             plt.close(figure)
 
+    from eda_analysis import build_publication_eda
+
+    missingness_by_outcome = {
+        row["outcome"]: row
+        for row in supplemental_eda["availability_audit"]["missing_by_outcome"]
+    }
+    publication_eda = build_publication_eda(
+        cohort,
+        cohort_report,
+        listing_history,
+        availability_ablation={
+            "with_feature_auc": float(auc),
+            "without_feature_auc": float(auc_without_availability),
+            "auc_difference": float(auc - auc_without_availability),
+            "missing_rate_retained": float(
+                missingness_by_outcome["Retained in Sep"]["missing_share"],
+            ),
+            "missing_rate_churned": float(
+                missingness_by_outcome["Absent in Sep"]["missing_share"],
+            ),
+            "missing_count_retained": int(
+                missingness_by_outcome["Retained in Sep"]["missing_has_availability"],
+            ),
+            "missing_count_churned": int(
+                missingness_by_outcome["Absent in Sep"]["missing_has_availability"],
+            ),
+            "retained_count": int((target == 0).sum()),
+            "churned_count": int((target == 1).sum()),
+            "test_count": int(len(y_test)),
+            "test_churned_count": int(y_test.sum()),
+            "test_retained_count": int((y_test == 0).sum()),
+            "train_count": int(len(y_train)),
+            "split": (
+                "First split from StratifiedGroupKFold(n_splits=4, "
+                "shuffle=True, random_state=42); hosts are kept on one side."
+            ),
+            "model_settings": (
+                "RandomForestClassifier(n_estimators=300, min_samples_leaf=10, "
+                "class_weight='balanced_subsample', random_state=42, n_jobs=-1)"
+            ),
+        },
+        supplemental_eda=supplemental_eda,
+    )
     dashboard_data_path = OUTPUT_DIR / "listing_churn_dashboard.json"
     dashboard_data = {
         "cohort_count": int(len(cohort)),
         "cohort_definition": cohort_report,
+        "excluded_count": int(
+            cohort_report["unique_listing_count"]
+            - cohort_report["eligible_listing_count"],
+        ),
         "retained_count": int((target == 0).sum()),
         "churned_count": int((target == 1).sum()),
+        "overall_churn_rate": float(target.mean()),
         "holdout_auc": float(auc),
         "cleaning": cohort_report["cleaning"],
         "geography": geography_analysis,
@@ -2272,6 +2355,7 @@ def main() -> None:
         "amenity_indicator_column_count": len(amenity_indicators.columns) - 2,
         "amenity_indicator_csv": "/outputs/listing_amenity_indicators.csv",
         "amenity_churn_rankings": amenity_rankings[:20],
+        "publication_eda": publication_eda,
     }
     with dashboard_data_path.open("w", encoding="utf-8") as file:
         json.dump(dashboard_data, file, indent=2)

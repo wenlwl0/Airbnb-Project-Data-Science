@@ -1,4 +1,4 @@
-"""Analyze missing values and column consistency in the original listing datasets."""
+"""Audit source-snapshot nulls and schema consistency; this script does not fill values."""
 
 from __future__ import annotations
 
@@ -22,7 +22,10 @@ NA_VALUES = ["", " ", "NA", "N/A", "null", "None", "NaN", "nan"]
 
 def parse_args() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="Analyze null values and schema consistency in original datasets."
+        description=(
+            "Audit null values and schema consistency in the original snapshots; "
+            "no cross-snapshot filling is performed."
+        )
     )
     parser.add_argument(
         "--dataset-dir",
@@ -200,8 +203,8 @@ def main() -> None:
         "remaining_null_cells": int(null_table["missing_count"].sum()),
     }
 
-    print("ORIGINAL DATASET MISSINGNESS ANALYSIS")
-    print("=" * 39)
+    print("ORIGINAL SNAPSHOT MISSINGNESS AND SCHEMA AUDIT (NO FILLING)")
+    print("=" * 59)
     for snapshot in summary["snapshots"]:
         print(
             f"- {snapshot['name']}: {snapshot['row_count']:,} rows, "
@@ -240,7 +243,10 @@ def main() -> None:
         )
         print(display_nulls.to_string(index=False))
 
-    print("\nThis analysis is printed to the terminal; no report files were written.")
+    print(
+        "\nThis script only reports source-snapshot missingness and schema differences. "
+        "It does not match listing IDs to transfer/fill values."
+    )
 
 
 if __name__ == "__main__":
